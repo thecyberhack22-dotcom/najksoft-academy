@@ -21,7 +21,7 @@ header{background:var(--nuit);color:var(--clair)}
 .haut{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;color:inherit;text-decoration:none;min-width:0;overflow-wrap:anywhere}
 header button{background:none;border:0;color:inherit;padding:6px}
-main{padding-block:22px 110px}
+main{padding-block:22px 150px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:center;z-index:5}
 nav a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;font-size:.75rem;color:var(--muted);text-decoration:none}
 nav a.on{color:var(--accent);font-weight:600}
@@ -75,6 +75,15 @@ fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:600;m
 kbd{display:inline-block;min-width:32px;text-align:center;padding:2px 8px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);font:600 .85rem ui-monospace,monospace}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}details p{margin:8px 0 0}
 .retenir{background:var(--soft);border-radius:14px;padding:14px;margin:16px 0}.retenir strong{display:flex;gap:8px;align-items:center}.retenir ul{margin:8px 0 0}
+.grand{display:flex;width:100%;min-height:52px;font-size:1.05rem;text-align:center}
+a.bouton.grand{text-decoration:none}
+button.simple.grand{border:2px solid var(--accent);color:var(--accent)}
+.actions.bas{flex-direction:column;gap:12px;margin-top:20px}
+.actions.bas:empty{display:none}
+.onglets button{border:0;min-height:44px}
+button,.bouton{box-shadow:0 2px 6px rgb(11 23 54/.25)}
+.simple,.onglets button{box-shadow:none}
+form .grand.simple{margin-top:12px}
 </style>
 </head>
 <body>
@@ -906,16 +915,23 @@ function examen(c, k) {
 }
 
 let onglet = "cours", derniere = "";
+function suite(c, l) {
+  const suivante = DOMAINES[l.domaine].lecons[l.rang + 1];
+  if (reussie(c, l.id)) return `<a class="bouton grand" href="#${suivante ? "lecon-" + suivante.id : "cours-" + l.domaine}">${suivante ? "Leçon suivante →" : "Terminer ce domaine →"}</a>`;
+  const e = etat(c, l.id);
+  if (e.score >= seuil(l.quiz.length) && !e.pratique) return `<button type="button" class="grand" data-onglet="pratique">Quiz réussi : faire le travail pratique →</button>`;
+  return "";
+}
 function lecon(c, l) {
   if (derniere !== l.id) { onglet = "cours"; derniere = l.id; }
   const e = etat(c, l.id), suivante = DOMAINES[l.domaine].lecons[l.rang + 1];
   let corps;
-  if (onglet === "cours") corps = mise(l.cours) + `<h2>Mes notes</h2><textarea id="notes" rows="4" placeholder="Écris ce que tu retiens">${esc(e.notes || "")}</textarea><div class="actions"><button data-onglet="pratique">Passer à la pratique</button></div>`;
-  else if (onglet === "pratique") corps = `<div class="carte"><h3>Travail pratique sur ton PC</h3><p>${esc(l.exercice)}</p><label><input type="checkbox" id="pratique" ${e.pratique ? "checked" : ""}> J'ai réalisé le travail</label></div><div class="actions"><button data-onglet="quiz">Passer au quiz</button></div>`;
+  if (onglet === "cours") corps = mise(l.cours) + `<h2>Mes notes</h2><textarea id="notes" rows="4" placeholder="Écris ce que tu retiens">${esc(e.notes || "")}</textarea><div class="actions bas"><button type="button" class="grand" data-onglet="pratique">Passer à la pratique →</button></div>`;
+  else if (onglet === "pratique") corps = `<div class="carte"><h3>Travail pratique sur ton PC</h3><p>${esc(l.exercice)}</p><label><input type="checkbox" id="pratique" ${e.pratique ? "checked" : ""}> J'ai réalisé le travail</label></div>`;
   else corps = `<form id="quiz">${questions(l.quiz)}<p id="resultat" role="status"></p><button type="button" data-envoi>Vérifier mes réponses</button></form>`;
   return `${retour("cours-" + l.domaine, DOMAINES[l.domaine].nom)}<section class="hero mini"><span class="rond">${ic(DOMAINES[l.domaine].icone)}</span><div><p>${l.module} · ${l.min} min</p><h1>${esc(l.titre)}</h1></div></section>
   <div class="onglets">${[["cours", "Cours"], ["pratique", "Pratique"], ["quiz", "Quiz"]].map(([k, n]) => `<button data-onglet="${k}" class="${onglet === k ? "on" : ""}">${n}</button>`).join("")}</div>${corps}
-  ${reussie(c, l.id) ? `<div class="actions"><a class="bouton" href="#${suivante ? "lecon-" + suivante.id : "trophees"}">${ic("coche")} ${suivante ? "Leçon suivante" : "Voir mon certificat"}</a></div>` : ""}`;
+  <div class="actions bas">${suite(c, l)}</div>`;
 }
 
 function trophees(c) {
@@ -969,8 +985,10 @@ function envoyer(f) {
     });
     if (ex) { const c = moi(), k = f.dataset.domaine; c.examens = c.examens || {}; const n = Math.round(score * 20 / sujet.length); c.examens[k] = Math.max(n, c.examens[k] || 0); sauver(); }
     else noter({ score: Math.max(score, etat(moi(), l.id).score || 0) });
-    f.querySelector("#resultat").innerHTML = `<strong>${score} / ${l.quiz.length}.</strong> ${ex ? (score >= seuil(sujet.length) ? "Examen réussi, bravo !" : "Continue à t'entraîner : les bonnes réponses sont encadrées.") : reussie(moi(), l.id) ? "Leçon validée. Retourne au programme pour continuer." : score >= seuil(l.quiz.length) ? "Quiz réussi. Il reste le travail pratique." : "Il faut au moins " + seuil(l.quiz.length) + ". Relis le cours puis recommence."}`;
-    const b = f.querySelector("[data-envoi]"); delete b.dataset.envoi; b.dataset.action = "refaire"; b.textContent = "Recommencer";
+    f.querySelector("#resultat").innerHTML = `<strong>${score} / ${l.quiz.length}.</strong> ${ex ? (score >= seuil(sujet.length) ? "Examen réussi, bravo !" : "Continue à t'entraîner : les bonnes réponses sont encadrées.") : reussie(moi(), l.id) ? "Leçon validée !" : score >= seuil(l.quiz.length) ? "Quiz réussi. Il reste le travail pratique." : "Il faut au moins " + seuil(l.quiz.length) + ". Relis le cours puis recommence."}`;
+    if (!ex) f.querySelector("#resultat").insertAdjacentHTML("afterend", `<div class="actions bas">${suite(moi(), l)}</div>`);
+    else f.querySelector("#resultat").insertAdjacentHTML("afterend", `<div class="actions bas"><a class="bouton grand" href="#cours-${f.dataset.domaine}">Retour au domaine</a></div>`);
+    const b = f.querySelector("[data-envoi]"); delete b.dataset.envoi; b.dataset.action = "refaire"; b.textContent = "Recommencer le quiz"; b.className = "simple grand";
     return;
   }
   const erreur = t => { const z = f.querySelector("#erreur"); z.className = "alerte"; z.textContent = t; z.scrollIntoView({ block: "nearest" }); };
@@ -1020,7 +1038,7 @@ vue.addEventListener("keydown", ev => {
 });
 vue.addEventListener("submit", ev => ev.preventDefault());
 vue.addEventListener("input", ev => { if (ev.target.id === "notes") noter({ notes: ev.target.value }); });
-vue.addEventListener("change", ev => { if (ev.target.id === "pratique") noter({ pratique: ev.target.checked }); });
+vue.addEventListener("change", ev => { if (ev.target.id === "pratique") { noter({ pratique: ev.target.checked }); const c = moi(), l = courante(); const z = vue.querySelector(".actions.bas"); if (z) z.innerHTML = reussie(c, l.id) ? suite(c, l) : (ev.target.checked ? `<button type="button" class="grand" data-onglet="quiz">Passer au quiz →</button>` : ""); } });
 document.getElementById("theme").innerHTML = ic("lune");
 document.getElementById("marque").innerHTML = ic("code") + " NAJKSOFT_ACADEMY";
 document.getElementById("theme").onclick = () => {
