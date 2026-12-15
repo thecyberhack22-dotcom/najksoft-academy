@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAJKSOFT_ACADEMY</title>
+<meta name="claude:search" content="Plateforme de formation en informatique en français avec comptes, cours par domaine, travaux pratiques, quiz, points, trophées et certificats. Design bleu avec icônes, adapté au téléphone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--fg:#111c36;--muted:#5a6784;--line:#dbe2f0;--accent:#2457c5;--on:#fff;--soft:#e8eefc;--nuit:#0b1736;--nuit2:#1b3372;--clair:#eef3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090f1f;--card:#111a31;--fg:#e8edfb;--muted:#99a6c6;--line:#243253;--accent:#85adff;--on:#081128;--soft:#1a2a50;--nuit:#0f1c42;--nuit2:#1d3675;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#090f1f;--card:#111a31;--fg:#e8edfb;--muted:#99a6c6;--line:#243253;--accent:#85adff;--on:#081128;--soft:#1a2a50;--nuit:#0f1c42;--nuit2:#1d3675;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo,.chiffre{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.25}
+h1{font-size:1.55rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 10px}h3{font-size:1rem;margin:0}
+p{margin:0 0 12px}a{color:var(--accent)}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--nuit);color:var(--clair)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;color:inherit;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+header button{background:none;border:0;color:inherit;padding:6px}
+main{padding-block:22px 110px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:center;z-index:5}
+nav a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;font-size:.75rem;color:var(--muted);text-decoration:none}
+nav a.on{color:var(--accent);font-weight:600}
+.hero{background:linear-gradient(135deg,var(--nuit),var(--nuit2));color:var(--clair);border-radius:18px;padding:22px}
+.hero p{opacity:.85}.hero .bouton{background:var(--clair);color:#0b1736;border-color:var(--clair)}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stats div,.carte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stats div{text-align:center;font-size:.8rem;color:var(--muted)}.chiffre{display:block;font-size:1.5rem;color:var(--fg);font-weight:700}
+.carte{display:block;color:inherit;text-decoration:none;min-width:0}
+a.carte:hover{border-color:var(--accent)}
+.ligne{display:flex;align-items:center;gap:12px}.ligne>span:nth-child(2){flex:1;min-width:0}
+.ligne small{display:block;color:var(--muted)}
+.rond{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.bloque{opacity:.55}
+.barre{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}.barre i{display:block;height:100%;background:var(--accent)}
+.liste{display:flex;flex-direction:column;gap:10px}
+.bouton,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem Inter,system-ui,sans-serif;padding:11px 18px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--on);text-decoration:none;cursor:pointer}
+.simple{background:none;color:var(--accent)}
+.onglets{display:flex;gap:6px;margin:14px 0;background:var(--soft);padding:5px;border-radius:13px}
+.onglets button{flex:1;background:none;border:0;color:var(--fg);padding:9px 4px}
+.onglets button.on{background:var(--card);color:var(--accent)}
+pre{background:var(--nuit);color:var(--clair);padding:14px;border-radius:11px;overflow-x:auto;font:.85rem/1.55 ui-monospace,Consolas,monospace}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.conseil{display:flex;gap:10px;background:var(--soft);border-radius:12px;padding:12px}
+ul{padding-left:20px}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+label{display:flex;align-items:center;gap:10px;cursor:pointer}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:600;margin-bottom:8px;padding:0}
+.champ{margin-bottom:12px}.champ>label{font-weight:600;margin-bottom:4px}
+.option{margin-bottom:8px;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--card)}
+.option:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.juste{border:2px solid var(--accent)}.faux{border:2px dashed var(--muted)}
+.certif{border:3px double var(--accent);text-align:center;padding:30px 18px;border-radius:14px;background:var(--card)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.alerte{display:block;border:2px solid var(--accent);background:var(--soft);border-radius:11px;padding:11px 13px;font-weight:600}
+.retour{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 16px 8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 3px 10px rgb(11 23 54/.1);text-decoration:none;font-weight:600}
+.retour:hover{border-color:var(--accent)}
+.hero.mini{display:flex;gap:14px;align-items:center}.hero.mini p{margin:0;font-size:.85rem}.hero.mini h1{margin:0;font-size:1.25rem}.hero.mini>div{min-width:0}
+.hero .barre{background:rgb(255 255 255/.2)}.hero .barre i{background:#fff}
+.rond.plein{background:var(--accent);color:var(--on)}
+.flux{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;align-items:stretch;gap:22px;counter-reset:f}
+.flux li{position:relative;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:10px;text-align:center;font-weight:600}
+.flux li+li::before{content:"↓";position:absolute;top:-25px;left:50%;color:var(--accent)}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px;margin:14px 0}
+.tuiles div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:11px;font-size:.88rem;min-width:0}.tuiles strong{display:block;font-size:.98rem}
+.defile{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;background:var(--card);font-size:.9rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--soft)}
+.touches>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+kbd{display:inline-block;min-width:32px;text-align:center;padding:2px 8px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);font:600 .85rem ui-monospace,monospace}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}details p{margin:8px 0 0}
+.retenir{background:var(--soft);border-radius:14px;padding:14px;margin:16px 0}.retenir strong{display:flex;gap:8px;align-items:center}.retenir ul{margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap haut"><a class="logo" id="marque" href="#accueil">NAJKSOFT_ACADEMY</a><button id="theme" aria-label="Changer de thème"></button></div></header>
+<main class="wrap" id="vue"></main>
+<nav id="nav" hidden></nav>
+<script src="config.js"></script>
+<script>
+// CONTENU DES COURS. Marques : "## titre", "- liste", "! conseil", ~~~ bloc de code ~~~, [[code]] dans une phrase.
+// Leçon : L(id, titre, minutes, cours, exercice, quiz). Quiz : "question|bonne réponse|fausse|fausse".
+const R = String.raw;
+const L = (id, titre, min, cours, exercice, quiz) => ({ id, titre, min, cours, exercice, quiz });
+
+const DOMAINES = {
+bases: { nom: "Les bases", icone: "ecran", desc: "Comprendre et utiliser un ordinateur.", lecons: [
+L("b1", "Découvrir l'ordinateur", 20, R`## Matériel et logiciel
+Le matériel, c'est ce que tu peux toucher. Le logiciel, ce sont les programmes qui le font travailler.
+- Processeur : il exécute les calculs
+- Mémoire RAM : l'espace de travail, vidé quand le PC s'éteint
+- Disque (SSD ou HDD) : il garde tes fichiers
+- Périphériques : clavier, souris, écran, imprimante
+## Le système d'exploitation
+Windows et Linux sont des systèmes d'exploitation. Ils font le lien entre toi, les programmes et le matériel.
+! Éteins toujours le PC avec le menu du système. Couper le courant peut abîmer des fichiers.`,
+"Ouvre Paramètres, Système, Informations système. Note le processeur, la quantité de RAM et la version de Windows.",
+["Qu'est-ce qui est vidé quand le PC s'éteint ?|La mémoire RAM|Le disque SSD|La clé USB","Windows est…|un système d'exploitation|un périphérique|un processeur","Où tes fichiers sont-ils conservés ?|Sur le disque|Dans le processeur|Dans l'écran","Comment éteindre correctement ?|Par le menu du système|En retirant le câble|En fermant seulement l'écran"]),
+L("b2", "Fichiers et dossiers", 25, R`## Organiser
+Un fichier contient des informations. Un dossier range des fichiers et d'autres dossiers.
+## L'extension
+La fin du nom indique le type de fichier.
+- [[.txt]] texte simple
+- [[.jpg]] image
+- [[.pdf]] document à lire
+- [[.exe]] programme (prudence)
+## Les raccourcis utiles
+- [[Ctrl + C]] copier
+- [[Ctrl + X]] couper
+- [[Ctrl + V]] coller
+- [[Ctrl + Z]] annuler
+! Affiche les extensions dans l'Explorateur : un fichier « photo.jpg.exe » est un programme.`,
+"Crée le dossier « formation » avec trois sous-dossiers : textes, images, projets. Crée moi.txt dans textes, puis copie-le dans projets.",
+["Quelle extension désigne un programme ?|.exe|.jpg|.txt","Que fait Ctrl + X ?|Couper|Copier|Annuler","Un dossier sert à…|ranger des fichiers|allumer le PC|se connecter à Internet","« photo.jpg.exe » est…|un programme|une image|un texte"]),
+L("b3", "Clavier et souris", 20, R`## La souris
+- Un clic : sélectionner
+- Double-clic : ouvrir
+- Clic droit : afficher les actions possibles
+## Le clavier
+- [[Maj]] écrit une majuscule tant qu'on la tient
+- [[Entrée]] valide ou va à la ligne
+- [[Retour arrière]] efface à gauche du curseur
+- [[Suppr]] efface à droite
+- [[Alt + Tab]] change de fenêtre
+! Pose les doigts sur F et J : les petits reliefs t'aident à taper sans regarder.`,
+"Tape un paragraphe de cinq lignes sur ta ville, avec majuscules et ponctuation. Change de fenêtre avec Alt + Tab.",
+["Le double-clic sert à…|ouvrir|sélectionner seulement|effacer","Quelle touche efface à droite ?|Suppr|Retour arrière|Maj","Alt + Tab permet de…|changer de fenêtre|éteindre|copier","Les reliefs sont sur les touches…|F et J|A et P|Q et M"]),
+L("b4", "Internet et e-mail", 25, R`## Naviguer
+Le navigateur (Chrome, Firefox, Edge) affiche les sites. Un moteur de recherche aide à les trouver.
+## Bien chercher
+- Écris des mots précis
+- Mets une expression exacte entre guillemets
+- Compare au moins deux sources
+## L'e-mail
+Un message contient un destinataire, un objet clair, un texte poli et parfois une pièce jointe.
+! Avant d'ouvrir une pièce jointe, demande-toi si tu l'attendais.`,
+"Cherche deux sources sur la culture du café au Nord-Kivu. Rédige (sans forcément envoyer) un e-mail qui résume ce que tu as trouvé.",
+["Chrome est…|un navigateur|un moteur de recherche seulement|un système","Les guillemets servent à chercher…|une expression exacte|des images|plus vite","Un bon objet d'e-mail est…|court et précis|vide|tout en majuscules","Une pièce jointe inattendue…|se vérifie avant ouverture|s'ouvre tout de suite|se transfère à tous"])]},
+
+bureautique: { nom: "Bureautique", icone: "doc", desc: "Word, Excel, PowerPoint ou LibreOffice.", lecons: [
+L("u1", "Traitement de texte : écrire", 30, R`## La page
+Règle d'abord le format A4 et les marges, puis écris sans te soucier de la forme.
+## Sélectionner et mettre en forme
+- [[Ctrl + G]] ou [[Ctrl + B]] gras, selon la langue du logiciel
+- [[Ctrl + I]] italique
+- [[Ctrl + S]] enregistrer
+## La structure d'une lettre
+- Expéditeur et date
+- Destinataire
+- Objet
+- Corps : contexte, demande, remerciement
+- Signature
+! Aligne avec les boutons d'alignement, jamais avec une série d'espaces.`,
+"Rédige une demande de stage d'une page avec toutes les parties de la lettre et enregistre-la.",
+["Ctrl + S sert à…|enregistrer|souligner|chercher","Pour aligner la date à droite, on utilise…|le bouton d'alignement|des espaces|la touche Suppr","L'objet d'une lettre…|annonce le sujet|remplace la signature|est facultatif à la fin","Le format courant est…|A4|A0|A9"]),
+L("u2", "Traitement de texte : structurer", 35, R`## Les styles
+Applique Titre 1, Titre 2 et Normal. Le document reste cohérent et la table des matières devient automatique.
+## Listes et tableaux
+Une liste numérotée convient à un ordre. Un tableau convient à des données en lignes et colonnes.
+## Finitions
+- Numéros de page dans le pied de page
+- Saut de page avec [[Ctrl + Entrée]]
+- Export en PDF pour envoyer
+! Change un style une fois : tous les titres suivent.`,
+"Crée un rapport de trois pages sur ton métier rêvé, avec styles, table des matières, numéros de page et export PDF.",
+["La table des matières automatique utilise…|les styles de titre|le gras|les espaces","Ctrl + Entrée insère…|un saut de page|un tableau|une image","Pour envoyer sans modification de mise en page…|PDF|TXT|EXE","Des étapes dans l'ordre se présentent en…|liste numérotée|image|pied de page"]),
+L("u3", "Tableur : les bases", 35, R`## Cellules
+Chaque cellule a une adresse : colonne puis ligne, par exemple [[B3]].
+## Formules
+Une formule commence par [[=]].
+~~~
+=B2*C2
+=SOMME(D2:D10)
+=MOYENNE(D2:D10)
+~~~
+## Recopier
+Tire la poignée de recopie : les adresses s'adaptent à chaque ligne.
+! Une adresse fixe s'écrit avec des dollars : $F$1.`,
+"Fais une facture : article, quantité, prix unitaire, total par ligne, total général en FC.",
+["Une formule commence par…|=|#|?","B3 désigne…|colonne B, ligne 3|ligne B, colonne 3|la feuille 3","Que fait =SOMME(A1:A3) ?|Additionne A1 à A3|Compte les lettres|Trie les cellules","$F$1 est une adresse…|fixe|effacée|cachée"]),
+L("u4", "Tableur : analyser", 40, R`## Conditions
+~~~
+=SI(B2>=50;"Réussi";"À revoir")
+=NB.SI(C2:C20;"Réussi")
+~~~
+## Trier et filtrer
+Sélectionne tout le tableau avant de trier, sinon les lignes se mélangent.
+## Graphiques
+- Colonnes : comparer
+- Courbe : suivre dans le temps
+- Secteurs : quelques parts d'un total
+! Donne toujours un titre et des unités à un graphique.`,
+"Saisis les notes de dix élèves fictifs, ajoute la moyenne, la mention avec SI et un graphique en colonnes.",
+["Quelle fonction choisit selon une condition ?|SI|SOMME|MAX","Pour suivre une évolution…|une courbe|des secteurs|une liste","Avant de trier il faut sélectionner…|tout le tableau|une seule cellule|le titre","NB.SI…|compte selon un critère|multiplie|arrondit"]),
+L("u5", "Présentations efficaces", 30, R`## La structure
+- Titre et nom
+- Problème
+- Solution
+- Conclusion
+## La lisibilité
+Une idée par diapositive, peu de texte, grands caractères, fort contraste.
+## Présenter
+[[F5]] démarre, les flèches font avancer, [[Échap]] quitte.
+! Parle au public, pas à l'écran.`,
+"Prépare cinq diapositives qui présentent NAJK_SOFT et répète à voix haute en trois minutes.",
+["Combien d'idées par diapositive ?|Une|Cinq|Dix","F5 sert à…|lancer la présentation|enregistrer|imprimer","Le texte doit être…|court et lisible|très dense|minuscule","On regarde surtout…|le public|l'écran|le sol"])]},
+
+python: { nom: "Python", icone: "code", desc: "Programmer, de zéro jusqu'aux projets.", lecons: [
+L("p1", "Installer et lancer Python", 30, R`## Les outils
+Python exécute le code. VS Code permet de l'écrire.
+## Installation sous Windows
+- Télécharge le « Python install manager » sur python.org/downloads et installe-le
+- Ouvre le Terminal et tape [[python]] : la version est téléchargée au premier lancement
+- Installe VS Code depuis code.visualstudio.com
+- Ajoute l'extension Python de Microsoft
+## Premier programme
+~~~
+print("Bonjour")
+~~~
+Enregistre sous [[bonjour.py]] puis lance :
+~~~
+python bonjour.py
+~~~
+! Sous Linux, la commande est souvent python3.`,
+"Installe les outils, crée bonjour.py dans « formation » et affiche trois lignes de présentation.",
+["Quelle est l'extension d'un fichier Python ?|.py|.pt|.exe","VS Code est…|un éditeur de code|le langage|un navigateur","Comment lancer bonjour.py ?|python bonjour.py|open python|bonjour run","print sert à…|afficher|imprimer sur papier|enregistrer"]),
+L("p2", "Variables et types", 35, R`## Variables
+Une variable est un nom qui désigne une valeur.
+~~~
+nom = "Amani"
+age = 19
+taille = 1.72
+inscrit = True
+~~~
+## Les types
+- [[str]] texte
+- [[int]] entier
+- [[float]] nombre à virgule, écrit avec un point
+- [[bool]] True ou False
+## Calculer et afficher
+~~~
+total = 5000 * 3
+print(f"Total : {total} FC")
+print(type(total))
+~~~
+! Choisis des noms clairs : prix_total plutôt que x.`,
+"Écris fiche.py : quatre variables sur toi, affichées avec des f-strings.",
+["Quel est le type de 3.5 ?|float|int|str","Quel nom de variable est valide ?|prix_total|2prix|prix total","Que vaut 7 // 2 ?|3|3.5|4","Que vaut \"2\" + \"3\" ?|\"23\"|5|une erreur"]),
+L("p3", "Saisie et conditions", 40, R`## Lire une réponse
+[[input()]] renvoie toujours du texte. Convertis avec [[int()]] ou [[float()]].
+~~~
+age = int(input("Ton âge ? "))
+if age >= 18:
+    print("Majeur")
+elif age >= 13:
+    print("Adolescent")
+else:
+    print("Enfant")
+~~~
+## Comparaisons
+- [[==]] égal
+- [[!=]] différent
+- [[>=]] supérieur ou égal
+- [[and]] [[or]] [[not]] combinent des conditions
+! L'indentation de quatre espaces fait partie du langage.`,
+"Écris mention.py : demande une note sur 20 et affiche la mention. Refuse les notes hors de 0 à 20.",
+["input() renvoie…|du texte|toujours un entier|un booléen","Pour tester l'égalité…|==|=|=>","« elif » signifie…|sinon si|fin du programme|répéter","(5 > 3) and (2 > 4) vaut…|False|True|une erreur"]),
+L("p4", "Les boucles", 40, R`## for : un nombre connu de tours
+~~~
+for i in range(1, 6):
+    print(i)
+~~~
+[[range(1, 6)]] va de 1 à 5.
+## while : tant qu'une condition est vraie
+~~~
+reponse = ""
+while reponse != "oui":
+    reponse = input("Prêt ? ")
+~~~
+## Contrôler
+[[break]] sort de la boucle, [[continue]] passe au tour suivant.
+! Dans un while, quelque chose doit finir par rendre la condition fausse. Ctrl + C arrête un programme bloqué.`,
+"Crée un jeu « devine le nombre » avec while, des indices « plus grand / plus petit » et un compteur d'essais.",
+["range(3) donne…|0, 1, 2|1, 2, 3|0, 1, 2, 3","Quel mot sort d'une boucle ?|break|stop|exit if","while continue tant que la condition est…|vraie|fausse|vide","Quelle touche arrête un programme bloqué ?|Ctrl + C|Ctrl + S|Ctrl + V"]),
+L("p5", "Listes et dictionnaires", 45, R`## Listes
+~~~
+notes = [12, 15, 9]
+notes.append(18)
+print(notes[0], len(notes), sum(notes) / len(notes))
+for n in notes:
+    print(n)
+~~~
+Le premier élément a l'indice 0.
+## Dictionnaires
+~~~
+eleve = {"nom": "Amani", "age": 19}
+eleve["ville"] = "Butembo"
+for cle, valeur in eleve.items():
+    print(cle, valeur)
+~~~
+! Liste pour une suite ordonnée, dictionnaire pour retrouver par un nom.`,
+"Crée un carnet de contacts : ajouter, chercher et afficher, avec un dictionnaire et un menu.",
+["Indice du premier élément ?|0|1|-0.5","Quelle méthode ajoute à une liste ?|append|push|plus","Un dictionnaire associe…|des clés à des valeurs|deux fichiers|des boucles","len([4, 5, 6]) vaut…|3|15|6"]),
+L("p6", "Les fonctions", 40, R`## Définir et appeler
+~~~
+def total(prix, quantite=1):
+    return prix * quantite
+
+print(total(5000, 3))
+print(total(2000))
+~~~
+## Pourquoi
+- Éviter de recopier le même code
+- Donner un nom à une action
+- Tester chaque partie séparément
+! return rend une valeur au programme. print l'affiche seulement.`,
+"Découpe ta calculatrice en fonctions : addition, soustraction, multiplication, division et menu.",
+["Quel mot définit une fonction ?|def|func|make","return sert à…|rendre un résultat|recommencer|afficher","quantite=1 est…|une valeur par défaut|une comparaison|une boucle","Appeler total(100, 2) avec le code du cours donne…|200|102|100"]),
+L("p7", "Erreurs et fichiers", 45, R`## Gérer les erreurs
+~~~
+try:
+    n = int(input("Nombre : "))
+    print(10 / n)
+except ValueError:
+    print("Ce n'est pas un nombre")
+except ZeroDivisionError:
+    print("Division par zéro impossible")
+~~~
+## Fichiers
+~~~
+with open("notes.txt", "a", encoding="utf-8") as f:
+    f.write("Nouvelle note\n")
+
+with open("notes.txt", encoding="utf-8") as f:
+    print(f.read())
+~~~
+- [[r]] lire
+- [[w]] écraser et écrire
+- [[a]] ajouter à la fin
+! Lis le message d'erreur en commençant par la dernière ligne.`,
+"Fais un journal personnel qui ajoute des entrées datées et les relit, sans planter si le fichier n'existe pas encore.",
+["Quel bloc attrape une erreur ?|except|catchall|error","Le mode « a »…|ajoute à la fin|efface tout|lit seulement","with open…|ferme le fichier automatiquement|supprime le fichier|crée un dossier","10 / 0 provoque…|ZeroDivisionError|ValueError|rien"]),
+L("p8", "Projet final : gestion d'atelier", 90, R`## Cahier des charges
+Un programme pour suivre les PC à dépanner.
+- Ajouter une réparation : client, panne, prix
+- Lister les réparations
+- Marquer comme terminée
+- Calculer le total encaissé
+- Sauvegarder dans un fichier JSON
+## Point de départ
+~~~
+import json
+
+def charger():
+    try:
+        with open("atelier.json", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+def sauver(reparations):
+    with open("atelier.json", "w", encoding="utf-8") as f:
+        json.dump(reparations, f, ensure_ascii=False, indent=2)
+~~~
+! Écris et teste une seule fonction à la fois.`,
+"Réalise le programme complet avec son menu, puis fais-le essayer par une autre personne et corrige ce qui la bloque.",
+["json.dump sert à…|écrire des données dans un fichier|supprimer|afficher un menu","Si atelier.json n'existe pas, charger() renvoie…|une liste vide|une erreur fatale|None toujours","Chaque réparation se représente bien par…|un dictionnaire|un booléen|un entier","La bonne méthode est de…|tester fonction par fonction|tout écrire sans tester|copier sans lire"])]},
+
+restauration: { nom: "Restauration de machines", icone: "outil", desc: "Diagnostiquer, installer et entretenir.", lecons: [
+L("r1", "Diagnostiquer une panne", 35, R`## La méthode
+- Écouter le client : que s'est-il passé, et depuis quand
+- Observer : voyants, bruits, messages
+- Tester une seule hypothèse à la fois
+- Noter ce qui a été changé
+## Pannes fréquentes
+- Rien ne s'allume : prise, chargeur, batterie
+- Allumé sans image : écran, câble, RAM
+- Très lent : disque plein, trop de programmes au démarrage
+! Débranche l'appareil et retire la batterie avant d'ouvrir. N'ouvre jamais un bloc d'alimentation.`,
+"Rédige une fiche de diagnostic (client, symptômes, tests, résultat) et remplis-la pour un PC d'exercice.",
+["Première étape ?|Écouter et observer|Formater|Changer le disque","On teste…|une hypothèse à la fois|tout en même temps|au hasard","Avant d'ouvrir un PC…|le débrancher|le laisser allumé|le mouiller","Un bloc d'alimentation…|ne s'ouvre pas|s'ouvre toujours|se lave"]),
+L("r2", "Sauvegarder les données", 25, R`## Toujours d'abord
+Avant une réparation logicielle ou une installation, sauvegarde.
+- Bureau, Documents, Images, Téléchargements
+- Favoris du navigateur
+- Liste des logiciels à réinstaller
+## Vérifier
+Ouvre quelques fichiers depuis la copie.
+! Les données appartiennent au client : ne les consulte pas au-delà du nécessaire.`,
+"Sauvegarde un dossier d'exercice sur une clé, puis vérifie le nombre de fichiers et ouvres-en trois.",
+["Quand sauvegarder ?|Avant d'intervenir|Après le formatage|Jamais","Comment vérifier ?|Ouvrir des fichiers de la copie|Regarder la clé|Redémarrer","Les fichiers du client…|restent confidentiels|se partagent|s'effacent","Un formatage…|efface les données|accélère sans risque|sauvegarde"]),
+L("r3", "Installer un système", 60, R`## Préparer
+- Vérifie la sauvegarde et la licence
+- Télécharge l'image depuis le site officiel
+- Crée la clé (8 Go minimum) avec l'outil officiel
+## Installer
+- Redémarre et ouvre le menu de démarrage (souvent F12, F9 ou Échap)
+- Choisis la clé
+- Sélectionne soigneusement le disque
+- Suis l'assistant
+## Après
+Mises à jour, pilotes, logiciels utiles, restauration des données.
+! Supprimer une partition efface son contenu.`,
+"Avec un formateur, installe Windows ou Linux sur un PC d'exercice et note chaque étape.",
+["La clé se crée avec…|un outil officiel|un fichier inconnu|le Bloc-notes","Après l'installation…|mettre à jour et vérifier les pilotes|rendre le PC sans test|reformater","Supprimer une partition…|efface son contenu|la sauvegarde|l'accélère","Le menu de démarrage sert à…|choisir le support de démarrage|changer le mot de passe|installer Word"]),
+L("r4", "Entretien et optimisation", 40, R`## Logiciel
+- Désinstaller ce qui ne sert pas
+- Réduire les programmes au démarrage (Gestionnaire des tâches)
+- Garder au moins 15 % d'espace libre
+## Matériel
+- Dépoussiérer, ventilateur maintenu immobile
+- Renouveler la pâte thermique si la machine chauffe
+- Ajouter de la RAM ou passer à un SSD
+! Touche une partie métallique avant de manipuler les composants, contre l'électricité statique.`,
+"Optimise un PC d'exercice et mesure le temps de démarrage avant et après.",
+["Où gérer les programmes au démarrage ?|Gestionnaire des tâches|Calculatrice|Paint","Une forte surchauffe peut venir…|de la poussière|du fond d'écran|du clavier","Un SSD apporte surtout…|de la rapidité|un plus grand écran|du Wi-Fi","Contre l'électricité statique…|toucher du métal avant|frotter un pull|mouiller les mains"])]},
+
+cybersecurite: { nom: "Cybersécurité", icone: "bouclier", desc: "Se défendre et protéger les autres.", lecons: [
+L("c1", "Principes et éthique", 30, R`## Trois objectifs
+- Confidentialité : seuls les autorisés lisent
+- Intégrité : les données ne sont pas modifiées à tort
+- Disponibilité : le service reste accessible
+## La règle d'or
+On teste uniquement ses propres systèmes, ou avec une autorisation écrite qui précise le périmètre.
+! Accéder au réseau ou au compte d'autrui sans accord est illégal.`,
+"Liste cinq biens à protéger dans votre startup et l'objectif le plus important pour chacun.",
+["L'intégrité concerne…|la modification non voulue|la vitesse|la couleur","Avant de tester un réseau…|obtenir une autorisation écrite|prévenir après|rien","La disponibilité signifie…|le service reste accessible|tout est public|rien n'est chiffré","Tester le Wi-Fi d'un voisin sans accord est…|interdit|un bon exercice|obligatoire"]),
+L("c2", "Comptes et mots de passe", 30, R`## Des mots de passe forts
+- Longs : une phrase de plusieurs mots
+- Uniques : un par compte
+- Gardés dans un gestionnaire de mots de passe
+## Double vérification
+Elle ajoute un code ou une clé au mot de passe.
+! Personne d'honnête ne te demandera ton code de vérification.`,
+"Installe un gestionnaire de mots de passe et active la double vérification sur ton e-mail.",
+["Le plus important ?|Un mot de passe différent par compte|Le même partout|Ta date de naissance","La double vérification…|ajoute une preuve|supprime le mot de passe|ralentit seulement","Un code reçu par SMS…|ne se partage jamais|se donne au support|se publie","Une bonne phrase de passe est…|longue et imprévisible|123456|ton prénom"]),
+L("c3", "Hameçonnage et arnaques", 30, R`## Les signes
+- Urgence ou menace
+- Gain inattendu
+- Demande de code, d'argent ou de mot de passe
+- Lien dont l'adresse ne correspond pas
+## Que faire
+Ne clique pas. Vérifie par un autre canal, avec un numéro que tu connaissais déjà. Signale et supprime.
+! Un ami dont le compte est volé peut t'écrire. Appelle-le.`,
+"Crée une affiche d'une page qui apprend à ta famille à reconnaître ces quatre signes.",
+["Un message urgent demandant de l'argent…|se vérifie par un autre canal|se paie vite|se transfère","Un lien se vérifie par…|son adresse réelle|sa couleur|sa longueur seulement","Le support te demande ton mot de passe :|tu refuses|tu l'envoies|tu le publies","Un gain sans avoir joué est…|suspect|normal|garanti"]),
+L("c4", "Protéger son réseau", 35, R`## La box ou le routeur
+- Changer le mot de passe d'administration
+- Chiffrement WPA2 ou WPA3
+- Désactiver WPS
+- Mettre à jour le micrologiciel
+## La machine
+Mises à jour, pare-feu actif, antivirus, sauvegardes hors ligne.
+! Sur un Wi-Fi public, évite les opérations sensibles.`,
+"Contrôle la configuration de ton propre routeur et note ce que tu as corrigé.",
+["Quel chiffrement choisir ?|WPA3 ou WPA2|WEP|Aucun","WPS est à…|désactiver|partager|afficher","Une sauvegarde hors ligne protège contre…|le rançongiciel|la poussière|la pluie","Le mot de passe d'usine…|se change|se garde|s'affiche"])]}
+};
+// Leçons supplémentaires, modules et visuels.
+// Visuels : @flux a > b · @cartes titre = texte ; … · @table a | b ; … · @touches Ctrl+C = Copier ; … · @fiches question = réponse ; … · @retenir a ; …
+const A = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A("bases",
+L("b5", "Les composants internes", 30, R`## Dans le boîtier
+@cartes Carte mère = relie tous les composants ; Processeur = fait les calculs ; RAM = mémoire de travail ; SSD ou HDD = stockage durable ; Alimentation = fournit le courant ; Ventilateur = évacue la chaleur
+## Comment ils travaillent
+@flux Stockage > RAM > Processeur > Écran
+Quand tu ouvres un programme, il est copié du stockage vers la RAM, puis le processeur l'exécute.
+@retenir Plus de RAM permet d'ouvrir plus de programmes à la fois ; Un SSD démarre bien plus vite qu'un disque dur`,
+"Dessine sur papier une carte mère et place le processeur, la RAM et le stockage.",
+["Quel composant relie les autres ?|La carte mère|La RAM|L'écran","Le processeur sert à…|calculer|stocker les photos|refroidir","Quel stockage est le plus rapide ?|SSD|HDD|CD","La chaleur est évacuée par…|le ventilateur|la RAM|le clavier","Un programme ouvert est chargé dans…|la RAM|l'alimentation|la souris"]),
+L("b6", "Les périphériques", 20, R`## Trois familles
+@table Famille | Rôle | Exemples ; Entrée | envoie au PC | clavier, souris, micro, scanner ; Sortie | reçoit du PC | écran, imprimante, haut-parleurs ; Entrée et sortie | les deux | clé USB, écran tactile
+@flux Entrée > Traitement > Sortie
+@fiches Une webcam est-elle une entrée ? = Oui, elle envoie des images au PC ; Et un casque avec micro ? = Les deux : il reçoit le son et envoie ta voix`,
+"Classe tous les périphériques autour de toi en trois colonnes.",
+["Le scanner est…|une entrée|une sortie|un stockage interne","L'imprimante est…|une sortie|une entrée|un logiciel","Un écran tactile est…|entrée et sortie|sortie seulement|entrée seulement","Le micro sert à…|envoyer du son au PC|afficher|imprimer"]),
+L("b7", "Octets et capacités", 25, R`## Mesurer l'information
+Un bit vaut 0 ou 1. Huit bits forment un octet.
+@table Unité | Environ | Exemple ; Ko | 1 000 octets | un petit texte ; Mo | 1 000 Ko | une photo, une chanson ; Go | 1 000 Mo | un film ; To | 1 000 Go | un grand disque
+@flux Octet > Ko > Mo > Go > To
+Une clé de 8 Go contient environ 2 000 photos de 4 Mo.
+! Le débit Internet se mesure souvent en bits : 8 Mb/s donnent environ 1 Mo/s.`,
+"Relève la taille de cinq fichiers et classe-les du plus petit au plus grand.",
+["Un octet contient…|8 bits|10 bits|2 bits","Le plus grand ?|1 To|1 Go|900 Mo","Une photo pèse souvent quelques…|Mo|To|bits","Combien de films de 2 Go sur 8 Go ?|4|16|2","8 Mb/s font environ…|1 Mo/s|8 Mo/s|64 Mo/s"]),
+L("b8", "Ports et branchements", 20, R`## Reconnaître les prises
+@cartes USB-A = clés, souris, imprimantes ; USB-C = petit, réversible, charge et données ; HDMI = image et son vers un écran ; Ethernet (RJ45) = réseau par câble ; Jack 3,5 mm = casque ; Alimentation = chargeur
+## Règles
+- Ne force jamais un connecteur
+- Éjecte la clé USB avant de la retirer
+@retenir Regarder la forme avant de brancher ; Utiliser le chargeur adapté à la machine`,
+"Identifie tous les ports d'un PC et note ce qu'on peut y brancher.",
+["HDMI transporte…|image et son|seulement du courant|le réseau","RJ45 sert…|au réseau|au son|à l'image","Avant de retirer une clé…|l'éjecter|éteindre l'écran|rien","Quel port est réversible ?|USB-C|USB-A|VGA"]),
+L("b9", "Le Bureau et les fenêtres", 30, R`## L'écran principal
+@cartes Bureau = l'espace d'accueil ; Barre des tâches = programmes ouverts et épinglés ; Menu Démarrer = lancer et éteindre ; Corbeille = fichiers supprimés récupérables
+## Les fenêtres
+@touches Win+D = Montrer le Bureau ; Win+E = Ouvrir l'Explorateur ; Alt+F4 = Fermer la fenêtre ; Win+L = Verrouiller
+! [[Maj + Suppr]] supprime sans passer par la Corbeille.`,
+"Ouvre deux programmes, place-les côte à côte, puis supprime un fichier d'essai et restaure-le.",
+["Un fichier supprimé va souvent…|dans la Corbeille|dans la RAM|sur Internet","Win + L…|verrouille|éteint|imprime","Win + E ouvre…|l'Explorateur|l'e-mail|Excel","Alt + F4…|ferme la fenêtre|copie|agrandit","Maj + Suppr…|supprime sans Corbeille|restaure|renomme"]),
+L("b10", "Logiciels : installer et retirer", 25, R`## Installer proprement
+@flux Site officiel > Télécharger > Lire chaque écran > Installer > Vérifier
+## Retirer
+Paramètres, Applications, puis Désinstaller. Supprimer le raccourci ne désinstalle rien.
+@fiches C'est quoi un logiciel libre ? = On peut l'utiliser, l'étudier, le modifier et le partager ; Pourquoi lire chaque écran ? = Certains installateurs ajoutent des programmes non voulus
+! Évite les « cracks » : ils sont illégaux et cachent souvent des virus.`,
+"Installe LibreOffice depuis son site officiel puis retrouve-le dans la liste des applications.",
+["Où télécharger ?|Sur le site officiel|Sur un lien reçu au hasard|N'importe où","Supprimer un raccourci…|ne désinstalle pas|désinstalle|formate","Un crack est…|risqué et illégal|recommandé|officiel","Pour désinstaller…|Paramètres puis Applications|Corbeille seulement|redémarrer"]),
+L("b11", "Imprimer et numériser", 20, R`## Imprimer
+@flux Vérifier l'aperçu > Choisir l'imprimante > Choisir les pages > Imprimer
+@touches Ctrl+P = Imprimer
+## Si rien ne sort
+@cartes Alimentation = est-elle allumée ? ; Câble ou Wi-Fi = est-elle reliée ? ; Papier et encre = en reste-t-il ? ; File d'attente = un document bloque-t-il ?`,
+"Ouvre un document, fais Ctrl + P et explique chaque réglage (tu peux annuler ensuite).",
+["Raccourci pour imprimer ?|Ctrl + P|Ctrl + I|Ctrl + M","Avant d'imprimer…|regarder l'aperçu|formater|éteindre","Rien ne sort : on vérifie…|alimentation, liaison, papier|le fond d'écran|la souris","Numériser, c'est…|transformer un papier en fichier|imprimer en couleur|supprimer"]),
+L("b12", "Les réseaux et le Wi-Fi", 30, R`## Relier des machines
+@flux Ton PC > Routeur > Fournisseur d'accès > Internet
+@cartes Wi-Fi = réseau sans fil ; Ethernet = réseau par câble, plus stable ; Adresse IP = identifie un appareil sur le réseau ; Données mobiles = Internet du réseau téléphonique
+@fiches Internet et Web, est-ce pareil ? = Non. Internet est le réseau, le Web est l'ensemble des sites ; Que faire sans connexion ? = Vérifier le Wi-Fi, redémarrer le routeur, essayer un autre appareil`,
+"Trouve le nom du réseau et l'adresse IP de ton appareil dans les paramètres.",
+["Le routeur…|relie les appareils à Internet|imprime|stocke les photos","Le plus stable ?|Ethernet|Wi-Fi éloigné|Bluetooth","Une adresse IP identifie…|un appareil sur un réseau|un fichier|un clavier","Le Web est…|l'ensemble des sites|un câble|un processeur"]),
+L("b13", "Le stockage en ligne", 20, R`## Le cloud
+Tes fichiers sont gardés sur les serveurs d'un service et accessibles avec ton compte.
+@table | Avantage | Limite ; Cloud | accessible partout | demande Internet ; Clé USB | sans Internet | se perd facilement ; Disque externe | grande capacité | peut tomber
+@retenir La règle 3-2-1 : trois copies, deux supports, une copie ailleurs`,
+"Fais un plan de sauvegarde 3-2-1 pour tes documents importants.",
+["Le cloud garde les fichiers…|sur des serveurs distants|dans la RAM|dans l'écran","La règle 3-2-1 parle de…|sauvegarde|mots de passe|impression","Sans Internet, le plus sûr d'accès est…|la clé USB|le cloud|l'e-mail","Une seule copie suffit-elle ?|Non|Oui|Toujours"]),
+L("b14", "Démarrage et pannes simples", 30, R`## Ce qui se passe à l'allumage
+@flux Bouton > BIOS/UEFI > Système > Session > Bureau
+## Premiers réflexes
+@cartes PC figé = attendre, puis Ctrl + Maj + Échap ; Pas de son = vérifier volume et sortie choisie ; Pas d'Internet = vérifier Wi-Fi et routeur ; Très lent = redémarrer, vérifier l'espace libre
+! Redémarrer règle beaucoup de problèmes, mais enregistre d'abord ton travail.`,
+"Ouvre le Gestionnaire des tâches et note les trois programmes qui utilisent le plus de mémoire.",
+["Qui démarre en premier ?|BIOS ou UEFI|Le Bureau|Word","Ctrl + Maj + Échap ouvre…|le Gestionnaire des tâches|la Corbeille|l'aide","Avant de redémarrer…|enregistrer|débrancher|formater","Pas de son : on vérifie d'abord…|le volume et la sortie|le disque|l'imprimante"]));
+
+A("bureautique",
+L("u6", "Images, tableaux et en-têtes", 30, R`## Enrichir un document
+@cartes Image = choisir son habillage ; Tableau = ranger des données ; En-tête = répété en haut ; Pied de page = numéros
+@retenir Redimensionner une image par un coin pour ne pas la déformer`,"Crée une affiche d'atelier avec image, tableau des tarifs et pied de page.",
+["Pour ne pas déformer une image, tirer…|un coin|un côté|le texte","L'en-tête apparaît…|en haut de chaque page|une seule fois à la fin|nulle part","Les numéros vont souvent…|au pied de page|dans le titre|dans le nom du fichier","Pour ranger des tarifs…|un tableau|des espaces|une image floue"]),
+L("u7", "Le publipostage", 35, R`## Une lettre, cent destinataires
+@flux Lettre type > Liste (tableur) > Champs > Aperçu > Fusion
+! Vérifie l'aperçu de plusieurs destinataires avant d'imprimer.`,"Crée une invitation personnalisée pour cinq personnes fictives.",
+["Le publipostage sert à…|personnaliser un document en série|trier des photos|installer","La liste peut venir…|d'un tableur|d'un câble|du BIOS","Avant d'imprimer…|vérifier l'aperçu|fermer le logiciel|rien","Un champ est…|un emplacement rempli automatiquement|une marge|une police"]),
+L("u8", "Tableur : références et recherche", 40, R`## Références
+@table Écriture | Effet à la recopie ; A1 | tout s'adapte ; $A$1 | rien ne bouge ; $A1 | la colonne reste
+## Chercher une valeur
+~~~
+=RECHERCHEV(E2;A2:C50;3;FAUX)
+~~~
+RECHERCHEV cherche E2 dans la première colonne et renvoie la valeur de la troisième.`,"Crée un catalogue d'articles et retrouve un prix à partir de son code.",
+["$A$1 à la recopie…|ne change pas|change tout|disparaît","RECHERCHEV cherche dans…|la première colonne de la plage|la dernière ligne|le titre","FAUX demande…|une correspondance exacte|une erreur|un tri","Dans $A1, qui est fixe ?|La colonne A|La ligne 1|Rien"]),
+L("u9", "Projet : gestion d'un atelier", 60, R`## Ton classeur
+@cartes Clients = nom et contact ; Réparations = date, panne, prix, état ; Bilan = totaux et graphique
+@flux Saisir > Calculer > Vérifier > Présenter`,"Construis ce classeur avec dix réparations fictives et un bilan automatique.",
+["Pour totaliser les prix…|SOMME|MOYENNE|GAUCHE","Compter les réparations « terminé »…|NB.SI|MAX|ARRONDI","Un bilan doit être…|calculé par formules|recopié à la main|caché","Les données d'essai sont…|fictives|celles de vrais clients sans accord|inutiles"]));
+
+A("python",
+L("p9", "Les chaînes de caractères", 35, R`## Manipuler du texte
+@table Code | Résultat ; "abc".upper() | ABC ; " a ".strip() | a ; "a,b".split(",") | ['a', 'b'] ; len("Goma") | 4 ; "Goma"[0] | G`,"Demande un nom complet et affiche les initiales en majuscules.",
+["upper() met…|en majuscules|en minuscules|à l'envers","len(\"abc\") vaut…|3|2|4","strip() enlève…|les espaces aux extrémités|toutes les lettres|les chiffres","\"Goma\"[0] vaut…|G|o|a"]),
+L("p10", "Les modules", 30, R`## Réutiliser
+~~~
+import random
+import datetime
+
+print(random.randint(1, 6))
+print(datetime.date.today())
+~~~
+@cartes random = hasard ; datetime = dates ; math = calculs ; json = enregistrer des données
+! N'appelle pas ton fichier random.py : il masquerait le module.`,"Crée un lanceur de dés qui affiche la date et cinq lancers.",
+["Quel mot charge un module ?|import|include|load","randint(1, 6) peut donner…|6|7|0","Pour les dates…|datetime|random|json","Nommer son fichier random.py…|pose problème|est conseillé|accélère"]),
+L("p11", "Les classes", 45, R`## Créer ses objets
+~~~
+class Machine:
+    def __init__(self, client, panne):
+        self.client = client
+        self.panne = panne
+        self.finie = False
+
+    def terminer(self):
+        self.finie = True
+
+pc = Machine("Amani", "écran")
+pc.terminer()
+~~~
+@flux Classe (le modèle) > Objet (l'exemplaire) > Méthode (l'action)`,"Crée une classe Eleve avec ses notes et une méthode moyenne.",
+["Une classe est…|un modèle d'objets|un fichier image|une boucle","__init__ sert à…|initialiser l'objet|quitter|importer","self désigne…|l'objet lui-même|le module|Python","Une méthode est…|une fonction de la classe|une variable globale|un dossier"]),
+L("p12", "Déboguer son code", 30, R`## La méthode
+@flux Lire l'erreur > Trouver la ligne > Formuler une idée > Tester > Corriger
+@table Erreur | Cause fréquente ; SyntaxError | parenthèse ou deux-points oublié ; NameError | nom mal écrit ; TypeError | texte et nombre mélangés ; IndentationError | espaces incorrects`,"Introduis volontairement ces quatre erreurs, lis les messages puis corrige.",
+["Un nom mal écrit donne…|NameError|ZeroDivisionError|FileNotFoundError","\"3\" + 3 donne…|TypeError|6|33","On lit d'abord…|la dernière ligne du message|rien|le nom du PC","Un deux-points oublié donne…|SyntaxError|KeyError|rien"]),
+L("p13", "Projet : contrôle de mots de passe", 60, R`## Objectif défensif
+Un programme qui évalue la solidité d'un mot de passe d'essai, sans l'enregistrer.
+@cartes Longueur = au moins 12 ; Variété = lettres, chiffres, signes ; Liste = refuser les mots trop courants
+~~~
+mot = input("Mot d'essai : ")
+print(len(mot) >= 12, any(c.isdigit() for c in mot))
+~~~`,"Donne une note sur 4 avec des conseils. Utilise uniquement des mots inventés.",
+["Quel critère compte beaucoup ?|La longueur|La couleur|La date","c.isdigit() teste…|un chiffre|une majuscule|un espace","Faut-il enregistrer le mot saisi ?|Non|Oui|Sur Internet","any(...) vaut True si…|au moins un élément est vrai|tous sont faux|la liste est vide"]));
+
+A("restauration",
+L("r5", "Les outils du technicien", 20, R`## La trousse
+@cartes Tournevis = adaptés aux vis ; Bracelet antistatique = protège les composants ; Pinceau et soufflette = dépoussiérage ; Clé d'installation = système ; Pâte thermique = refroidissement ; Fiche client = traçabilité
+@retenir Ranger les vis dans l'ordre et photographier avant de démonter`,"Prépare la liste de la trousse de NAJK_SOFT avec ce qui manque.",
+["Contre l'électricité statique…|bracelet antistatique|gants en laine|eau","Avant de démonter…|photographier|secouer|formater","La pâte thermique se met entre…|processeur et dissipateur|écran et clavier|RAM et disque","La fiche client sert à…|garder la trace|décorer|refroidir"]),
+L("r6", "BIOS, UEFI et partitions", 35, R`## Avant le système
+@cartes BIOS/UEFI = démarre la machine ; Ordre de démarrage = quel support d'abord ; Partition = une zone du disque ; Format = NTFS (Windows), ext4 (Linux)
+! Note les réglages avant de les changer. Un disque chiffré demande sa clé de récupération.`,"Entre dans l'UEFI d'un PC d'exercice et note l'ordre de démarrage sans rien modifier.",
+["L'UEFI intervient…|avant le système|après l'arrêt|dans Word","Une partition est…|une zone du disque|un câble|un virus","Windows utilise surtout…|NTFS|ext4|MP3","Un disque chiffré demande…|la clé de récupération|une imprimante|rien"]),
+L("r7", "Retirer les logiciels malveillants", 40, R`## Procédure
+@flux Déconnecter > Sauvegarder les documents > Analyser > Supprimer > Mettre à jour > Changer les mots de passe
+! Change les mots de passe depuis un appareil sain. Si le doute persiste, réinstalle.`,"Lance une analyse complète sur un PC d'exercice et rédige le rapport.",
+["D'abord sur un PC infecté…|le déconnecter|publier ses fichiers|l'ignorer","Changer les mots de passe depuis…|un appareil sain|le PC infecté|un cybercafé inconnu","Si l'infection persiste…|réinstaller|attendre|cacher","Deux antivirus en temps réel…|peuvent se gêner|sont indispensables|accélèrent"]),
+L("r8", "Accueillir un client", 25, R`## La démarche
+@flux Écouter > Diagnostiquer > Annoncer le prix > Obtenir l'accord > Réparer > Tester avec le client
+@retenir Pas de dépense sans accord ; Expliquer simplement ; Respecter la vie privée`,"Joue la scène avec un collègue : un client dont le PC ne démarre plus.",
+["Avant de réparer…|obtenir l'accord sur le prix|formater|publier","Les photos du client…|restent privées|se copient|se montrent","À la fin…|tester avec le client|partir|cacher la panne","Si on ne sait pas réparer…|le dire honnêtement|inventer|facturer quand même"]));
+
+A("cybersecurite",
+L("c5", "Les logiciels malveillants", 30, R`## Les familles
+@cartes Virus = se greffe à des fichiers ; Cheval de Troie = se fait passer pour utile ; Rançongiciel = chiffre et réclame de l'argent ; Espion = vole des informations ; Ver = se propage seul
+@retenir Mettre à jour ; Sauvegarder hors ligne ; Ne pas installer d'origine douteuse`,"Fais une fiche de prévention d'une page pour un client.",
+["Un rançongiciel…|chiffre les fichiers|nettoie le PC|accélère","Un cheval de Troie…|se fait passer pour utile|est un câble|protège","La meilleure parade au rançongiciel…|sauvegarde hors ligne|fond d'écran|payer","Un ver…|se propage seul|ne bouge jamais|imprime"]),
+L("c6", "Comprendre le chiffrement", 35, R`## Rendre illisible sans la clé
+@flux Message clair > Clé > Message chiffré > Clé > Message clair
+@table Type | Principe ; Symétrique | la même clé des deux côtés ; Asymétrique | clé publique et clé privée ; Hachage | empreinte à sens unique
+! HTTPS chiffre l'échange, mais ne prouve pas que le site est honnête.`,"Explique à un collègue la différence entre chiffrer et hacher avec un exemple.",
+["Symétrique veut dire…|même clé|aucune clé|trois clés","La clé privée…|reste secrète|se publie|s'envoie à tous","Le hachage est…|à sens unique|réversible facilement|une image","HTTPS garantit que le site est honnête ?|Non|Oui|Toujours"]),
+L("c7", "Vie privée et réseaux sociaux", 25, R`## Limiter ce qu'on montre
+@cartes Profil = réglé sur privé ; Position = désactivée si inutile ; Photos = sans documents visibles ; Applications = permissions minimales
+@fiches Puis-je publier la photo d'un client ? = Seulement avec son accord`,"Vérifie les réglages de confidentialité d'un de tes comptes.",
+["Publier une pièce d'identité…|est dangereux|est utile|est obligatoire","Une application lampe qui demande tes contacts…|est suspecte|est normale|est sûre","La photo d'autrui demande…|son accord|rien|un filtre","La localisation inutile…|se désactive|se publie|s'ignore"]),
+L("c8", "Réagir à un incident", 30, R`## Garder la tête froide
+@flux Constater > Isoler > Prévenir > Changer les accès > Restaurer > Noter la leçon
+@retenir Garder les preuves ; Prévenir les personnes concernées ; Demander de l'aide`,"Écris la procédure de l'équipe en cas de compte piraté.",
+["Première réaction utile…|isoler et constater|tout effacer|se taire","Les preuves…|se conservent|se détruisent|se publient","Compte piraté : …|changer les accès et fermer les sessions|attendre un mois|créer un faux compte","Après l'incident…|en tirer une leçon|oublier|accuser au hasard"]));
+
+// Visuels ajoutés aux premières leçons
+const VISUELS = {
+b1:"@flux Matériel > Système d'exploitation > Logiciels > Toi",
+b2:"@flux formation > textes > moi.txt", b3:"@touches Ctrl+C = Copier ; Ctrl+V = Coller ; Alt+Tab = Changer de fenêtre",
+b4:"@flux Navigateur > Recherche > Sources > Résumé",
+u1:"@flux Date > Destinataire > Objet > Corps > Signature", u3:"@table | A | B | C ; 1 | Article | Quantité | Prix ; 2 | Clavier | 2 | 15000",
+p1:"@flux Écrire > Enregistrer > Lancer > Lire le résultat", p2:"@cartes str = texte ; int = entier ; float = décimal ; bool = vrai ou faux",
+p3:"@flux Question > input() > Condition > Réponse", r1:"@flux Écouter > Observer > Tester > Noter",
+c1:"@cartes Confidentialité = qui peut lire ; Intégrité = rien n'est altéré ; Disponibilité = toujours accessible",
+c3:"@cartes Urgence = on te presse ; Cadeau = trop beau ; Secret = on demande un code ; Lien = adresse étrange"
+};
+// Modules : chaque liste d'identifiants forme un chapitre
+const MODULES = {
+bases:[["L'ordinateur","b1 b5 b6 b7 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14"],["Réseau et Internet","b4 b12 b13"]],
+bureautique:[["Documents","u1 u2 u6 u7"],["Tableur","u3 u4 u8 u9"],["Présentation","u5"]],
+python:[["Démarrer","p1 p2 p3 p4"],["Structurer","p5 p6 p9 p10"],["Aller plus loin","p7 p11 p12 p8 p13"]],
+restauration:[["Diagnostic","r5 r1 r8 r2"],["Système et entretien","r6 r3 r4 r7"]],
+cybersecurite:[["Fondations","c1 c2 c3 c7"],["Défense","c5 c4 c6 c8"]]
+};
+for (const [k, mods] of Object.entries(MODULES)) {
+  const par = Object.fromEntries(DOMAINES[k].lecons.map(l => [l.id, l]));
+  DOMAINES[k].lecons = mods.flatMap(([module, ids]) => ids.split(" ").map((id, i) => ({ ...par[id], module, debut: i === 0, cours: (VISUELS[id] ? VISUELS[id] + "\n" : "") + par[id].cours })));
+}
+// Comptes en ligne avec Firebase. Actif seulement si config.js est rempli.
+const CFG = window.CONFIG || {};
+const EN_LIGNE = Boolean(CFG.apiKey && CFG.projectId);
+let jeton = null, minuterie = null, etatSync = "";
+
+const MESSAGES = {
+  EMAIL_EXISTS: "Ce nom d'utilisateur existe déjà.",
+  INVALID_LOGIN_CREDENTIALS: "Nom d'utilisateur ou mot de passe incorrect.",
+  EMAIL_NOT_FOUND: "Nom d'utilisateur ou mot de passe incorrect.",
+  INVALID_PASSWORD: "Nom d'utilisateur ou mot de passe incorrect.",
+  TOO_MANY_ATTEMPTS_TRY_LATER: "Trop d'essais. Attends quelques minutes.",
+  OPERATION_NOT_ALLOWED: "Réglage manquant : active « Email/Password » dans Firebase.",
+  PERMISSION_DENIED: "Accès refusé : vérifie les règles Firestore."
+};
+async function appel(url, options) {
+  let r;
+  try { r = await fetch(url, options); } catch (e) { throw new Error("Pas de connexion Internet."); }
+  const corps = await r.json().catch(() => ({}));
+  if (r.ok) return corps;
+  const code = (corps.error?.status === "PERMISSION_DENIED" ? "PERMISSION_DENIED" : corps.error?.message || "").split(" ")[0];
+  const erreur = new Error(MESSAGES[code] || "Erreur du serveur (" + (code || r.status) + ")");
+  erreur.statut = r.status;
+  throw erreur;
+}
+const json = (methode, corps, idToken) => ({ method: methode, headers: { "Content-Type": "application/json", ...(idToken ? { Authorization: "Bearer " + idToken } : {}) }, body: corps ? JSON.stringify(corps) : undefined });
+const authentifier = (action, corps) => appel(`https://identitytoolkit.googleapis.com/v1/accounts:${action}?key=${CFG.apiKey}`, json("POST", corps));
+const adresse = uid => `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databases/(default)/documents/eleves/${uid}`;
+
+async function idToken(c) {
+  if (jeton && jeton.uid === c.id && jeton.fin > Date.now()) return jeton.valeur;
+  const r = await appel(`https://securetoken.googleapis.com/v1/token?key=${CFG.apiKey}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(c.renouveler) });
+  c.renouveler = r.refresh_token;
+  jeton = { uid: c.id, valeur: r.id_token, fin: Date.now() + 50 * 60000 };
+  return jeton.valeur;
+}
+async function lire(c) {
+  try {
+    const doc = await appel(adresse(c.id), json("GET", null, await idToken(c)));
+    return JSON.parse(doc.fields.donnees.stringValue);
+  } catch (e) { if (e.statut === 404) return null; throw e; }
+}
+// Réunit la progression faite sans Internet avec celle du serveur.
+function fusion(serveur, local) {
+  if (!serveur) return local;
+  const fait = { ...serveur.fait };
+  for (const [id, l] of Object.entries(local.fait || {})) {
+    const s = fait[id] || {};
+    fait[id] = { ...s, ...l, pratique: Boolean(s.pratique || l.pratique), score: Math.max(s.score || 0, l.score || 0) };
+  }
+  const examens = { ...serveur.examens };
+  for (const [k, n] of Object.entries(local.examens || {})) examens[k] = Math.max(n, examens[k] || 0);
+  return { ...serveur, domaines: local.domaines, fait, examens };
+}
+function montrerSync(texte) {
+  etatSync = texte;
+  const z = document.getElementById("sync");
+  if (z) { z.textContent = texte; z.hidden = !texte; }
+}
+let envoiEnCours = Promise.resolve();
+function envoyerEnLigne() {
+  clearTimeout(minuterie);
+  const c = moi();
+  if (!c || !c.attente) return envoiEnCours;
+  envoiEnCours = envoiEnCours.then(async () => {
+    const version = c.version;
+    const donnees = JSON.stringify({ nom: c.nom, domaines: c.domaines, fait: c.fait, examens: c.examens || {} });
+    await appel(adresse(c.id), json("PATCH", { fields: { donnees: { stringValue: donnees } } }, await idToken(c)));
+    if (c.version === version) c.attente = false;
+    ecrireLocal(); montrerSync("");
+  }).catch(e => montrerSync("Pas encore sauvegardé en ligne. " + e.message));
+  return envoiEnCours;
+}
+function planifier() {
+  const c = moi();
+  if (!c) return;
+  c.attente = true; c.version = (c.version || 0) + 1; ecrireLocal();
+  clearTimeout(minuterie);
+  minuterie = setTimeout(envoyerEnLigne, 800);
+}
+async function actualiser() {
+  const c = moi();
+  if (!EN_LIGNE || !c) return;
+  try {
+    const s = await lire(c);
+    if (s) Object.assign(c, c.attente ? fusion(s, c) : s);
+    ecrireLocal();
+    if (!/^(lecon|examen)-|^(inscription|compte)$/.test(route)) afficher();
+    await envoyerEnLigne();
+  } catch (e) { montrerSync("Hors ligne : progression gardée sur cet appareil. " + e.message); }
+}
+async function entrerEnLigne(f, nom, mdp, domaines, erreur) {
+  const bouton = f.querySelector("[data-envoi]");
+  if (bouton.disabled) return;
+  if (!/^[a-zA-Z0-9._-]{3,30}$/.test(nom)) return erreur("Nom d'utilisateur : 3 à 30 lettres ou chiffres, sans espace.");
+  bouton.disabled = true;
+  const neuf = f.id === "inscription";
+  try {
+    const r = await authentifier(neuf ? "signUp" : "signInWithPassword", { email: nom.toLowerCase() + "@najksoft-academy.example", password: mdp, returnSecureToken: true });
+    jeton = { uid: r.localId, valeur: r.idToken, fin: Date.now() + 50 * 60000 };
+    let c = { id: r.localId, nom, renouveler: r.refreshToken, domaines: domaines, fait: {}, examens: {} };
+    const ancien = data.comptes.find(x => x.id === c.id);
+    if (!neuf) {
+      const s = await lire(c);
+      if (s) Object.assign(c, ancien && ancien.attente ? fusion(s, ancien) : s);
+    }
+    c.attente = neuf || Boolean(ancien && ancien.attente);
+    // Un compte créé mais jamais enregistré choisit ses domaines ensuite
+    if (!c.domaines.length) c.domaines = Object.keys(DOMAINES).slice(0, 1);
+    data.comptes = data.comptes.filter(x => x.id !== c.id).concat(c);
+    data.actif = c.id;
+    ecrireLocal(); aller("accueil"); envoyerEnLigne();
+  } catch (e) { bouton.disabled = false; erreur(e.message); }
+}
+async function sortirEnLigne() {
+  await envoyerEnLigne();
+  const c = moi();
+  if (c && !c.attente) data.comptes = data.comptes.filter(x => x !== c);
+  data.actif = null; jeton = null; montrerSync(""); ecrireLocal(); aller("connexion");
+}
+async function supprimerEnLigne() {
+  const c = moi();
+  try {
+    clearTimeout(minuterie); await envoiEnCours;
+    const t = await idToken(c);
+    await appel(adresse(c.id), json("DELETE", null, t));
+    await authentifier("delete", { idToken: t });
+    data.comptes = data.comptes.filter(x => x !== c); data.actif = null; jeton = null; ecrireLocal(); aller("connexion");
+  } catch (e) { montrerSync("Suppression impossible : " + e.message + " Déconnecte-toi puis reconnecte-toi."); }
+}
+addEventListener("online", () => envoyerEnLigne());
+// Comptes et progression gardés dans ce navigateur. Ce n'est pas une vraie sécurité.
+const CLE = "najk-v3";
+let data = { comptes: [], actif: null, theme: "" };
+try { data = JSON.parse(localStorage.getItem(CLE)) || data; } catch (e) {}
+const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(data)); } catch (e) {} };
+function sauver() { ecrireLocal(); if (EN_LIGNE) planifier(); }
+
+const ICONES = {
+  retour: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  ecran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  code: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+  outil: '<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-4-4l9-9zM14 6l3-3a5 5 0 0 1 4 6l-2 2"/>',
+  bouclier: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/>',
+  maison: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  livre: '<path d="M4 5a3 3 0 0 1 3-2h13v15H7a3 3 0 0 0-3 3zM4 21V5"/>',
+  medaille: '<circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/>',
+  compte: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+  coche: '<path d="M5 12l5 5 9-10"/>',
+  cadenas: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  lecture: '<path d="M8 5l11 7-11 7z"/>',
+  lune: '<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
+const vue = document.getElementById("vue"), nav = document.getElementById("nav");
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const moi = () => data.comptes.find(c => c.id === data.actif);
+let route = location.hash.slice(1);
+const aller = h => { route = h; try { history.replaceState(null, "", "#" + h); } catch (e) {} afficher(); scrollTo(0, 0); };
+let stockage = true;
+try { localStorage.setItem("najk-test", "1"); localStorage.removeItem("najk-test"); } catch (e) { stockage = false; }
+// Empreinte simple : fonctionne aussi quand le fichier est ouvert depuis le téléphone.
+function empreinte(t) { let h = 2166136261; for (let n = 0; n < 2000; n++) for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(16); }
+
+const toutes = Object.entries(DOMAINES).flatMap(([k, d]) => d.lecons.map((l, i) => ({ ...l, domaine: k, rang: i })));
+const etat = (c, id) => c.fait[id] || {};
+const seuil = n => Math.ceil(n * .75);
+const reussie = (c, id) => etat(c, id).pratique && etat(c, id).score >= seuil(toutes.find(l => l.id === id).quiz.length);
+const ouverte = (c, l) => l.debut || reussie(c, l.id) || reussie(c, DOMAINES[l.domaine].lecons[l.rang - 1].id);
+const avance = (c, k) => DOMAINES[k].lecons.filter(l => reussie(c, l.id)).length;
+const mes = c => Object.keys(DOMAINES).filter(k => c.domaines.includes(k));
+const barre = (n, t) => `<div class="barre" role="progressbar" aria-valuenow="${n}" aria-valuemax="${t}" aria-label="Progression"><i style="width:${100 * n / t}%"></i></div>`;
+const xp = c => toutes.reduce((s, l) => s + (etat(c, l.id).pratique ? 20 : 0) + (etat(c, l.id).score || 0) * 10, 0);
+
+function visuel(t, ligne) {
+  const i = t.indexOf(" "), type = t.slice(1, i), brut = t.slice(i + 1);
+  const items = brut.split(" ; ").map(x => x.trim());
+  const paire = x => { const j = x.indexOf(" = "); return j < 0 ? [x, ""] : [x.slice(0, j), x.slice(j + 3)]; };
+  if (type === "flux") return `<ol class="flux">${brut.split(" > ").map(x => `<li>${ligne(x)}</li>`).join("")}</ol>`;
+  if (type === "cartes") return `<div class="tuiles">${items.map(x => { const [a, b] = paire(x); return `<div><strong>${ligne(a)}</strong>${ligne(b)}</div>`; }).join("")}</div>`;
+  if (type === "touches") return `<div class="touches">${items.map(x => { const [a, b] = paire(x); return `<div><span>${a.split("+").map(k => `<kbd>${esc(k)}</kbd>`).join(" + ")}</span><span>${ligne(b)}</span></div>`; }).join("")}</div>`;
+  if (type === "fiches") return items.map(x => { const [a, b] = paire(x); return `<details><summary>${ligne(a)}</summary><p>${ligne(b)}</p></details>`; }).join("");
+  if (type === "retenir") return `<div class="retenir"><strong>${ic("coche")} À retenir</strong><ul>${items.map(x => `<li>${ligne(x)}</li>`).join("")}</ul></div>`;
+  if (type === "table") return `<div class="defile"><table>${items.map((r, n) => `<tr>${(" " + r + " ").split("|").map(c => n ? `<td>${ligne(c.trim())}</td>` : `<th>${ligne(c.trim())}</th>`).join("")}</tr>`).join("")}</table></div>`;
+  return "";
+}
+function mise(texte) {
+  const ligne = t => esc(t).replace(/\[\[(.+?)\]\]/g, "<code>$1</code>");
+  return texte.split("~~~").map((bloc, i) => {
+    if (i % 2) return `<pre>${esc(bloc.trim())}</pre>`;
+    let html = "", liste = false;
+    for (const t of bloc.split("\n").filter(x => x.trim())) {
+      if (t.startsWith("- ")) { if (!liste) html += "<ul>"; liste = true; html += `<li>${ligne(t.slice(2))}</li>`; continue; }
+      if (liste) html += "</ul>"; liste = false;
+      if (t.startsWith("@")) html += visuel(t, ligne);
+      else if (t.startsWith("## ")) html += `<h2>${ligne(t.slice(3))}</h2>`;
+      else if (t.startsWith("! ")) html += `<p class="conseil">${ic("info")}<span>${ligne(t.slice(2))}</span></p>`;
+      else html += `<p>${ligne(t)}</p>`;
+    }
+    return html + (liste ? "</ul>" : "");
+  }).join("");
+}
+
+const retour = (h, t) => `<a class="retour" href="#${h}">${ic("retour")}<span>${t}</span></a>`;
+const carteDomaine = (c, k) => { const d = DOMAINES[k], n = avance(c, k); return `<a class="carte" href="#cours-${k}"><span class="ligne"><span class="rond">${ic(d.icone)}</span><span><h3>${d.nom}</h3><small>${n} / ${d.lecons.length} leçons</small></span></span>${barre(n, d.lecons.length)}</a>`; };
+
+function accueil(c) {
+  const liste = mes(c).flatMap(k => toutes.filter(l => l.domaine === k));
+  const suite = liste.find(l => !reussie(c, l.id));
+  const finies = liste.filter(l => reussie(c, l.id)).length;
+  return `<section class="hero"><p>Bonjour ${esc(c.nom)}</p>
+  <h1>${suite ? esc(suite.titre) : "Parcours terminé, bravo !"}</h1>
+  <p>${suite ? DOMAINES[suite.domaine].nom + " · environ " + suite.min + " minutes" : "Tes certificats sont dans l'onglet Trophées."}</p>
+  <a class="bouton" href="#${suite ? "lecon-" + suite.id : "trophees"}">${ic("lecture")} ${suite ? "Continuer" : "Voir"}</a></section>
+  <div class="stats"><div><span class="chiffre">${xp(c)}</span>points</div><div><span class="chiffre">${finies}</span>leçons</div><div><span class="chiffre">${Math.round(100 * finies / liste.length)}%</span>du parcours</div></div>
+  <h2>Mes domaines</h2><div class="grille">${mes(c).map(k => carteDomaine(c, k)).join("")}</div>`;
+}
+
+function domaine(c, k) {
+  const d = DOMAINES[k], n = avance(c, k), note = (c.examens || {})[k];
+  const carte = l => {
+    const ok = reussie(c, l.id), libre = ouverte(c, l);
+    const corps = `<span class="ligne"><span class="rond ${ok ? "plein" : ""}">${ic(ok ? "coche" : libre ? "lecture" : "cadenas")}</span><span><h3>${esc(l.titre)}</h3><small>${l.min} min · ${ok ? "validée" : libre ? "disponible" : "termine la leçon précédente"}</small></span></span>`;
+    return libre ? `<a class="carte" href="#lecon-${l.id}">${corps}</a>` : `<div class="carte bloque">${corps}</div>`;
+  };
+  const modules = [...new Set(d.lecons.map(l => l.module))];
+  return `${retour("cours", "Mes cours")}<section class="hero"><h1>${d.nom}</h1><p>${d.desc}</p><p>${n} leçons validées sur ${d.lecons.length}</p>${barre(n, d.lecons.length)}</section>
+  ${modules.map((m, i) => `<h2>Chapitre ${i + 1} : ${m}</h2><div class="liste">${toutes.filter(l => l.domaine === k && l.module === m).map(carte).join("")}</div>`).join("")}
+  <h2>Examen</h2><a class="carte" href="#examen-${k}"><span class="ligne"><span class="rond">${ic("medaille")}</span><span><h3>20 questions au hasard</h3><small>${note === undefined ? "Teste-toi quand tu veux" : "Meilleure note : " + note + " / 20"}</small></span></span></a>`;
+}
+const melange = t => t.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+let sujet = [];
+const questions = liste => liste.map((q, i) => {
+  const [question, ...rep] = q.split("|");
+  return `<fieldset><legend>${i + 1}. ${esc(question)}</legend>${melange(rep.map((r, j) => [r, j])).map(([r, j]) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${esc(r)}</span></label>`).join("")}</fieldset>`;
+}).join("");
+function examen(c, k) {
+  sujet = melange(DOMAINES[k].lecons.flatMap(l => l.quiz)).slice(0, 20);
+  return `${retour("cours-" + k, DOMAINES[k].nom)}<h1>Examen : ${DOMAINES[k].nom}</h1><p>${sujet.length} questions tirées au hasard.</p><form id="examen" data-domaine="${k}">${questions(sujet)}<p id="resultat" role="status"></p><button type="button" data-envoi>Corriger mon examen</button></form>`;
+}
+
+let onglet = "cours", derniere = "";
+function lecon(c, l) {
+  if (derniere !== l.id) { onglet = "cours"; derniere = l.id; }
+  const e = etat(c, l.id), suivante = DOMAINES[l.domaine].lecons[l.rang + 1];
+  let corps;
+  if (onglet === "cours") corps = mise(l.cours) + `<h2>Mes notes</h2><textarea id="notes" rows="4" placeholder="Écris ce que tu retiens">${esc(e.notes || "")}</textarea><div class="actions"><button data-onglet="pratique">Passer à la pratique</button></div>`;
+  else if (onglet === "pratique") corps = `<div class="carte"><h3>Travail pratique sur ton PC</h3><p>${esc(l.exercice)}</p><label><input type="checkbox" id="pratique" ${e.pratique ? "checked" : ""}> J'ai réalisé le travail</label></div><div class="actions"><button data-onglet="quiz">Passer au quiz</button></div>`;
+  else corps = `<form id="quiz">${questions(l.quiz)}<p id="resultat" role="status"></p><button type="button" data-envoi>Vérifier mes réponses</button></form>`;
+  return `${retour("cours-" + l.domaine, DOMAINES[l.domaine].nom)}<section class="hero mini"><span class="rond">${ic(DOMAINES[l.domaine].icone)}</span><div><p>${l.module} · ${l.min} min</p><h1>${esc(l.titre)}</h1></div></section>
+  <div class="onglets">${[["cours", "Cours"], ["pratique", "Pratique"], ["quiz", "Quiz"]].map(([k, n]) => `<button data-onglet="${k}" class="${onglet === k ? "on" : ""}">${n}</button>`).join("")}</div>${corps}
+  ${reussie(c, l.id) ? `<div class="actions"><a class="bouton" href="#${suivante ? "lecon-" + suivante.id : "trophees"}">${ic("coche")} ${suivante ? "Leçon suivante" : "Voir mon certificat"}</a></div>` : ""}`;
+}
+
+function trophees(c) {
+  const badges = [["Premier pas", "Valider une leçon", toutes.some(l => reussie(c, l.id))], ["Sans faute", "Réussir un quiz sans faute", toutes.some(l => etat(c, l.id).score === l.quiz.length)], ["Praticien", "Réaliser 5 travaux pratiques", toutes.filter(l => etat(c, l.id).pratique).length >= 5], ["Persévérant", "Atteindre 500 points", xp(c) >= 500]];
+  return `<h1>Trophées</h1><div class="grille">${badges.map(([n, d, ok]) => `<div class="carte ${ok ? "" : "bloque"}"><span class="ligne"><span class="rond">${ic(ok ? "medaille" : "cadenas")}</span><span><h3>${n}</h3><small>${d}</small></span></span></div>`).join("")}</div>
+  <h2>Certificats</h2><div class="liste">${mes(c).map(k => avance(c, k) === DOMAINES[k].lecons.length ? `<div class="certif">${ic("medaille")}<p>NAJKSOFT_ACADEMY atteste que</p><h1>${esc(c.nom)}</h1><p>a terminé le parcours <strong>${DOMAINES[k].nom}</strong> (auto-déclaration des travaux pratiques).</p></div>` : `<div class="carte bloque">${DOMAINES[k].nom} : encore ${DOMAINES[k].lecons.length - avance(c, k)} leçon(s)</div>`).join("")}</div>`;
+}
+
+const champ = (id, texte, type, extra = "") => `<div class="champ"><label for="${id}">${texte}</label><input type="${type}" id="${id}" required ${extra}></div>`;
+const choix = c => `<fieldset><legend>Que veux-tu apprendre ?</legend>${Object.entries(DOMAINES).map(([k, d]) => `<label class="option"><input type="checkbox" name="domaine" value="${k}" ${c && c.domaines.includes(k) ? "checked" : ""}>${ic(d.icone)}<span>${d.nom}</span></label>`).join("")}</fieldset>`;
+
+function entree(h) {
+  const neuf = h === "inscription";
+  return `${stockage ? "" : '<p class="alerte">Ce lecteur ne peut rien enregistrer : ton compte sera perdu en fermant. Ouvre le fichier avec Chrome.</p>'}<section class="hero"><h1>${neuf ? "Crée ton compte" : "Content de te revoir"}</h1><p>${neuf ? "Choisis tes domaines. Ton parcours s'adapte." : "Connecte-toi pour continuer ton parcours."}</p></section>
+  <form id="${neuf ? "inscription" : "connexion"}" style="margin-top:18px">
+  ${champ("identifiant", "Nom d'utilisateur", "text", 'maxlength="30" autocomplete="username"')}
+  ${champ("mdp", "Mot de passe", "password", neuf ? 'minlength="6"' : "")}
+  ${neuf ? champ("mdp2", "Répète le mot de passe", "password") + choix() + `<p><small>Version d'essai : n'utilise pas un mot de passe que tu emploies ailleurs.</small></p>` : ""}
+  <p id="erreur" role="alert"></p><button type="button" data-envoi>${ic("cadenas")} ${neuf ? "Créer mon compte" : "Se connecter"}</button></form>
+  <p class="actions">${neuf ? 'Déjà inscrit ? <a href="#connexion">Se connecter</a>' : 'Nouveau ? <a href="#inscription">Créer un compte</a>'}</p>`;
+}
+
+const compte = c => `<h1>Mon compte</h1><p>${esc(c.nom)}</p><form id="domaines">${choix(c)}<p id="erreur" role="alert"></p><button type="button" data-envoi>Enregistrer</button></form>
+<div class="actions"><button class="simple" data-action="sortir">Se déconnecter</button><button class="simple" data-action="supprimer">Supprimer mon compte</button></div>`;
+
+function afficher() {
+  const h = route, c = moi();
+  if (data.theme) document.documentElement.dataset.theme = data.theme;
+  nav.hidden = !c;
+  if (!c) { vue.innerHTML = entree(h); return; }
+  const l = toutes.find(x => "lecon-" + x.id === h && c.domaines.includes(x.domaine) && ouverte(c, x));
+  const k = mes(c).find(x => "cours-" + x === h);
+  const x = mes(c).find(y => "examen-" + y === h);
+  vue.innerHTML = x ? examen(c, x) : l ? lecon(c, l) : k ? domaine(c, k) : h === "cours" ? `<h1>Mes cours</h1><div class="grille">${mes(c).map(x => carteDomaine(c, x)).join("")}</div>` : h === "trophees" ? trophees(c) : h === "compte" ? compte(c) : accueil(c);
+  if (EN_LIGNE) vue.insertAdjacentHTML("afterbegin", `<p id="sync" class="alerte" role="status" ${etatSync ? "" : "hidden"}>${esc(etatSync)}</p>`);
+  const actif = x || l || k || h === "cours" ? "cours" : h === "trophees" || h === "compte" ? h : "accueil";
+  nav.innerHTML = [["accueil", "maison", "Accueil"], ["cours", "livre", "Cours"], ["trophees", "medaille", "Trophées"], ["compte", "compte", "Compte"]].map(([r, i, t]) => `<a href="#${r}" class="${actif === r ? "on" : ""}">${ic(i)}${t}</a>`).join("");
+}
+const courante = () => toutes.find(x => "lecon-" + x.id === route);
+const noter = (champs) => { const c = moi(), id = courante().id; c.fait[id] = { ...etat(c, id), ...champs }; sauver(); };
+
+function envoyer(f) {
+  if (f.id === "quiz" || f.id === "examen") {
+    const ex = f.id === "examen", l = ex ? { quiz: sujet } : courante(); let score = 0;
+    const oubli = l.quiz.findIndex((q, i) => !f.querySelector(`[name=q${i}]:checked`));
+    if (oubli >= 0) { f.querySelector("#resultat").innerHTML = `<span class="alerte">Réponds à la question ${oubli + 1}.</span>`; return; }
+    l.quiz.forEach((q, i) => {
+      const choisi = f.querySelector(`[name=q${i}]:checked`);
+      f.querySelectorAll(`[name=q${i}]`).forEach(r => r.parentElement.classList.toggle("juste", r.value === "0"));
+      if (choisi.value === "0") score++; else choisi.parentElement.classList.add("faux");
+    });
+    if (ex) { const c = moi(), k = f.dataset.domaine; c.examens = c.examens || {}; const n = Math.round(score * 20 / sujet.length); c.examens[k] = Math.max(n, c.examens[k] || 0); sauver(); }
+    else noter({ score: Math.max(score, etat(moi(), l.id).score || 0) });
+    f.querySelector("#resultat").innerHTML = `<strong>${score} / ${l.quiz.length}.</strong> ${ex ? (score >= seuil(sujet.length) ? "Examen réussi, bravo !" : "Continue à t'entraîner : les bonnes réponses sont encadrées.") : reussie(moi(), l.id) ? "Leçon validée. Retourne au programme pour continuer." : score >= seuil(l.quiz.length) ? "Quiz réussi. Il reste le travail pratique." : "Il faut au moins " + seuil(l.quiz.length) + ". Relis le cours puis recommence."}`;
+    const b = f.querySelector("[data-envoi]"); delete b.dataset.envoi; b.dataset.action = "refaire"; b.textContent = "Recommencer";
+    return;
+  }
+  const erreur = t => { const z = f.querySelector("#erreur"); z.className = "alerte"; z.textContent = t; z.scrollIntoView({ block: "nearest" }); };
+  const domaines = [...f.querySelectorAll("[name=domaine]:checked")].map(x => x.value);
+  if (f.id !== "connexion" && !domaines.length) return erreur("Choisis au moins un domaine.");
+  if (f.id === "domaines") { moi().domaines = domaines; sauver(); return aller("accueil"); }
+  const nom = f.querySelector("#identifiant").value.trim(), mdp = f.querySelector("#mdp").value;
+  const trouve = data.comptes.find(c => c.nom.toLowerCase() === nom.toLowerCase());
+  if (!nom) return erreur("Écris ton nom d'utilisateur.");
+  if (!mdp) return erreur("Écris ton mot de passe.");
+  if (EN_LIGNE) {
+    if (f.id === "inscription") {
+      if (mdp.length < 6) return erreur("Le mot de passe doit avoir au moins 6 caractères.");
+      if (mdp !== f.querySelector("#mdp2").value) return erreur("Les deux mots de passe sont différents.");
+    }
+    return entrerEnLigne(f, nom, mdp, domaines, erreur);
+  }
+  if (f.id === "connexion") {
+    if (!trouve) return erreur("Aucun compte « " + nom + " » sur cet appareil. Touche « Créer un compte ».");
+    if (trouve.cle !== empreinte(trouve.id + mdp)) return erreur("Mot de passe incorrect.");
+    data.actif = trouve.id;
+  } else {
+    if (mdp.length < 6) return erreur("Le mot de passe doit avoir au moins 6 caractères.");
+    if (trouve) return erreur("Ce nom d'utilisateur existe déjà.");
+    if (mdp !== f.querySelector("#mdp2").value) return erreur("Les deux mots de passe sont différents.");
+    const id = Date.now();
+    data.comptes.push({ id, nom, cle: empreinte(id + mdp), domaines, fait: {} });
+    data.actif = id;
+  }
+  sauver(); aller("accueil");
+}
+vue.addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  if ("envoi" in b.dataset) envoyer(b.closest("form"));
+  else if (b.dataset.onglet) { onglet = b.dataset.onglet; afficher(); scrollTo(0, 0); }
+  else if (b.dataset.action === "refaire") { ev.preventDefault(); afficher(); scrollTo(0, 0); }
+  else if (b.dataset.action === "sortir") { if (EN_LIGNE) return sortirEnLigne(); data.actif = null; sauver(); aller("connexion"); }
+  else if (b.dataset.action === "supprimer") {
+    if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = "Confirmer la suppression"; return; }
+    if (EN_LIGNE) return supprimerEnLigne();
+    data.comptes = data.comptes.filter(c => c.id !== data.actif); data.actif = null; sauver(); aller("connexion");
+  }
+});
+vue.addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && ev.target.matches("input")) { ev.preventDefault(); const b = ev.target.closest("form")?.querySelector("[data-envoi]"); if (b) b.click(); }
+});
+vue.addEventListener("submit", ev => ev.preventDefault());
+vue.addEventListener("input", ev => { if (ev.target.id === "notes") noter({ notes: ev.target.value }); });
+vue.addEventListener("change", ev => { if (ev.target.id === "pratique") noter({ pratique: ev.target.checked }); });
+document.getElementById("theme").innerHTML = ic("lune");
+document.getElementById("marque").innerHTML = ic("code") + " NAJKSOFT_ACADEMY";
+document.getElementById("theme").onclick = () => {
+  const sombre = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  data.theme = sombre ? "light" : "dark"; document.documentElement.dataset.theme = data.theme; sauver();
+};
+document.addEventListener("click", ev => {
+  const a = ev.target.closest('a[href^="#"]');
+  if (a) { ev.preventDefault(); aller(a.getAttribute("href").slice(1)); }
+});
+addEventListener("hashchange", () => { route = location.hash.slice(1); afficher(); scrollTo(0, 0); });
+addEventListener("error", ev => { vue.insertAdjacentHTML("afterbegin", `<p class="alerte" role="alert">Un problème est survenu : ${esc(ev.message)}</p>`); });
+afficher();
+actualiser();
+</script>
+</body>
+</html>
