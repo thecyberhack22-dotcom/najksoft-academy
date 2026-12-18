@@ -84,6 +84,15 @@ button.simple.grand{border:2px solid var(--accent);color:var(--accent)}
 button,.bouton{box-shadow:0 2px 6px rgb(11 23 54/.25)}
 .simple,.onglets button{box-shadow:none}
 form .grand.simple{margin-top:12px}
+.stats.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+.controles{display:grid;gap:10px;margin-bottom:14px}
+input[type=search],select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg)}
+nav a{min-width:0}
+button:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.puces span{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--fg);border-radius:99px;padding:6px 12px;font-size:.85rem}
+.puces .i{width:16px;height:16px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -756,6 +765,7 @@ async function actualiser() {
   if (!EN_LIGNE || !c) return;
   try {
     const s = await lire(c);
+    verifierFormateur();
     if (s) Object.assign(c, c.attente ? fusion(s, c) : s);
     ecrireLocal();
     if (!/^(lecon|examen)-|^(inscription|compte)$/.test(route)) afficher();
@@ -782,14 +792,14 @@ async function entrerEnLigne(f, nom, mdp, domaines, erreur) {
     if (!c.domaines.length) c.domaines = Object.keys(DOMAINES).slice(0, 1);
     data.comptes = data.comptes.filter(x => x.id !== c.id).concat(c);
     data.actif = c.id;
-    ecrireLocal(); aller("accueil"); envoyerEnLigne();
+    ecrireLocal(); aller("accueil"); envoyerEnLigne(); verifierFormateur();
   } catch (e) { bouton.disabled = false; erreur(e.message); }
 }
 async function sortirEnLigne() {
   await envoyerEnLigne();
   const c = moi();
   if (c && !c.attente) data.comptes = data.comptes.filter(x => x !== c);
-  data.actif = null; jeton = null; montrerSync(""); ecrireLocal(); aller("connexion");
+  reinitFormateur(); data.actif = null; jeton = null; montrerSync(""); ecrireLocal(); aller("connexion");
 }
 async function supprimerEnLigne() {
   const c = moi();
@@ -798,10 +808,142 @@ async function supprimerEnLigne() {
     const t = await idToken(c);
     await appel(adresse(c.id), json("DELETE", null, t));
     await authentifier("delete", { idToken: t });
-    data.comptes = data.comptes.filter(x => x !== c); data.actif = null; jeton = null; ecrireLocal(); aller("connexion");
+    data.comptes = data.comptes.filter(x => x !== c); reinitFormateur(); data.actif = null; jeton = null; ecrireLocal(); aller("connexion");
   } catch (e) { montrerSync("Suppression impossible : " + e.message + " Déconnecte-toi puis reconnecte-toi."); }
 }
 addEventListener("online", () => envoyerEnLigne());
+// Espace formateur : lit les dossiers de tous les élèves (autorisé seulement par les règles Firestore).
+let eleves = null, chargementEleves = false, erreurEleves = "", chargeA = 0;
+let recherche = "", tri = "activite", filtreDomaine = "";
+const racine = () => `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databases/(default)/documents`;
+const GARDE = /^(lecon|examen)-|^(inscription|compte)$/;
+const enFormateur = h => h === "formateur" || h.startsWith("eleve-");
+
+async function verifierFormateur() {
+  const c = moi();
+  if (!EN_LIGNE || !c) return;
+  let oui = false;
+  try { await appel(racine() + "/formateurs/" + c.id, json("GET", null, await idToken(c))); oui = true; }
+  catch (e) { if (e.statut !== 404 && e.statut !== 403) return; }
+  if (Boolean(c.formateur) !== oui) { c.formateur = oui; if (!GARDE.test(route)) afficher(); }
+}
+function reinitFormateur() { eleves = null; erreurEleves = ""; chargeA = 0; recherche = ""; filtreDomaine = ""; }
+
+function lireEleve(d) {
+  try {
+    const x = JSON.parse(d.fields.donnees.stringValue);
+    const objet = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+    return { uid: d.name.split("/").pop(), nom: String(x.nom || "?").slice(0, 40), domaines: (Array.isArray(x.domaines) ? x.domaines : []).filter(k => DOMAINES[k]), fait: objet(x.fait), examens: objet(x.examens), maj: d.updateTime, cree: d.createTime };
+  } catch (e) { return null; }
+}
+async function chargerEleves() {
+  const c = moi();
+  if (chargementEleves || !c || !c.formateur) return;
+  chargementEleves = true; erreurEleves = ""; rafraichirFormateur();
+  try {
+    const t = await idToken(c), liste = [];
+    let page = "";
+    for (let n = 0; n < 10; n++) {
+      const r = await appel(`${racine()}/eleves?pageSize=300${page ? "&pageToken=" + encodeURIComponent(page) : ""}`, json("GET", null, t));
+      for (const d of r.documents || []) { const e = lireEleve(d); if (e) liste.push(e); }
+      if (!r.nextPageToken) break;
+      page = r.nextPageToken;
+    }
+    eleves = liste; chargeA = Date.now();
+  } catch (e) { erreurEleves = e.message; }
+  chargementEleves = false; rafraichirFormateur();
+}
+function rafraichirFormateur() { if (enFormateur(route)) afficher(); }
+
+function resume(e) {
+  const ls = toutes.filter(l => e.domaines.includes(l.domaine));
+  const ok = ls.filter(l => reussie(e, l.id)).length;
+  return { ok, total: ls.length, pct: ls.length ? Math.round(100 * ok / ls.length) : 0, points: xp(e) };
+}
+function depuis(iso) {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (isNaN(m)) return "date inconnue";
+  if (m < 2) return "à l'instant";
+  if (m < 60) return `il y a ${m} min`;
+  if (m < 1440) return `il y a ${Math.round(m / 60)} h`;
+  return `il y a ${Math.round(m / 1440)} j`;
+}
+function filtres() {
+  const q = recherche.trim().toLowerCase();
+  const liste = (eleves || []).filter(e => (!q || e.nom.toLowerCase().includes(q)) && (!filtreDomaine || e.domaines.includes(filtreDomaine))).map(e => ({ e, r: resume(e) }));
+  const ordre = { activite: (a, b) => (Date.parse(b.e.maj) || 0) - (Date.parse(a.e.maj) || 0), progression: (a, b) => b.r.pct - a.r.pct, points: (a, b) => b.r.points - a.r.points, nom: (a, b) => a.e.nom.localeCompare(b.e.nom) };
+  return liste.sort(ordre[tri] || ordre.activite);
+}
+function listeHtml() {
+  const liste = filtres();
+  if (!liste.length) return `<p class="muted">Aucun élève ne correspond.</p>`;
+  return liste.map(({ e, r }) => `<a class="carte" href="#eleve-${esc(e.uid)}"><span class="ligne"><span class="rond">${ic("compte")}</span><span><h3>${esc(e.nom)}</h3><small>${esc(e.domaines.map(k => DOMAINES[k].nom).join(", ") || "Aucun domaine")} · ${depuis(e.maj)}</small></span><strong>${r.pct} %</strong></span>${barre(r.ok, Math.max(r.total, 1))}<small>${r.ok} / ${r.total} leçons · ${r.points} points</small></a>`).join("");
+}
+function ficheEleve(e) {
+  const r = resume(e);
+  const domaines = e.domaines.map(k => {
+    const d = DOMAINES[k];
+    const lignes = d.lecons.map(l => {
+      const s = etat(e, l.id), ok = reussie(e, l.id);
+      const detail = ok ? "validée" : (s.score !== undefined || s.pratique) ? `quiz ${s.score ?? "–"} / ${l.quiz.length} · pratique ${s.pratique ? "faite" : "non faite"}` : "pas commencée";
+      return `<div class="carte"><span class="ligne"><span class="rond ${ok ? "plein" : ""}">${ic(ok ? "coche" : "lecture")}</span><span><h3>${esc(l.titre)}</h3><small>${esc(detail)}</small></span></span></div>`;
+    }).join("");
+    const ex = e.examens[k];
+    return `<h2>${d.nom}</h2><div class="liste">${lignes}</div>${ex !== undefined ? `<p>Meilleure note à l'examen : <strong>${esc(ex)} / 20</strong></p>` : ""}`;
+  }).join("");
+  return `${retour("formateur", "Tous les élèves")}<section class="hero"><h1>${esc(e.nom)}</h1><p>${r.ok} / ${r.total} leçons · ${r.points} points</p><p>Dernière activité : ${depuis(e.maj)}</p>${barre(r.ok, Math.max(r.total, 1))}</section>${domaines || `<p class="muted">Cet élève n'a choisi aucun domaine.</p>`}`;
+}
+function espaceFormateur(h) {
+  if (!eleves && !chargementEleves && !erreurEleves) setTimeout(chargerEleves);
+  if (h.startsWith("eleve-")) {
+    const e = (eleves || []).find(x => x.uid === h.slice(6));
+    return e ? ficheEleve(e) : `${retour("formateur", "Tous les élèves")}<p>${eleves ? "Élève introuvable." : "Chargement…"}</p>`;
+  }
+  const tous = eleves || [], rs = tous.map(resume);
+  const actifs = tous.filter(e => Date.now() - Date.parse(e.maj) < 7 * 864e5).length;
+  const moyenne = tous.length ? Math.round(rs.reduce((s, r) => s + r.pct, 0) / tous.length) : 0;
+  const option = (v, t, cible) => `<option value="${v}" ${v === cible ? "selected" : ""}>${t}</option>`;
+  return `<h1>Espace formateur</h1>
+  <p class="muted">${chargementEleves ? "Chargement des élèves…" : eleves ? `${tous.length} élève(s) · données lues ${depuis(new Date(chargeA).toISOString())}` : ""}</p>
+  ${erreurEleves ? `<p class="alerte" role="alert">${esc(erreurEleves)}<br>Vérifie que les règles Firestore du formateur sont publiées.</p>` : ""}
+  <div class="stats quatre"><div><span class="chiffre">${tous.length}</span>élèves</div><div><span class="chiffre">${actifs}</span>actifs (7 jours)</div><div><span class="chiffre">${rs.reduce((s, r) => s + r.ok, 0)}</span>leçons validées</div><div><span class="chiffre">${moyenne} %</span>progression moyenne</div></div>
+  <div class="puces">${Object.entries(DOMAINES).map(([k, d]) => `<span>${ic(d.icone)}${d.nom} : <strong>${tous.filter(e => e.domaines.includes(k)).length}</strong></span>`).join("")}</div>
+  <h2>Mes élèves</h2>
+  <div class="controles"><input type="search" id="recherche" placeholder="Chercher un nom" value="${esc(recherche)}" aria-label="Chercher un élève">
+  <select id="tri" aria-label="Trier">${option("activite", "Activité récente", tri)}${option("progression", "Progression", tri)}${option("points", "Points", tri)}${option("nom", "Nom (A à Z)", tri)}</select>
+  <select id="filtreDomaine" aria-label="Domaine">${option("", "Tous les domaines", filtreDomaine)}${Object.entries(DOMAINES).map(([k, d]) => option(k, d.nom, filtreDomaine)).join("")}</select></div>
+  <div class="liste" id="liste">${listeHtml()}</div>
+  <div class="actions bas"><button type="button" class="grand" data-fo="actualiser" ${chargementEleves ? "disabled" : ""}>${chargementEleves ? "Chargement…" : "Actualiser la liste"}</button><button type="button" class="simple grand" data-fo="csv">Exporter la liste en CSV</button></div>`;
+}
+function exporterCsv() {
+  const cell = t => { let s = String(t ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const lignes = [["Nom", "Domaines", "Leçons validées", "Leçons au total", "Progression %", "Points", "Dernière activité", "Compte créé"]];
+  for (const { e, r } of filtres()) lignes.push([e.nom, e.domaines.map(k => DOMAINES[k].nom).join(" + "), r.ok, r.total, r.pct, r.points, e.maj, e.cree]);
+  const texte = "\ufeff" + lignes.map(l => l.map(cell).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texte], { type: "text/csv;charset=utf-8" }));
+  a.download = "eleves-najksoft-academy.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return texte;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-fo]");
+  if (!b) return;
+  if (b.dataset.fo === "actualiser") chargerEleves();
+  else if (b.dataset.fo === "csv") exporterCsv();
+});
+document.addEventListener("input", ev => {
+  if (ev.target.id !== "recherche") return;
+  recherche = ev.target.value;
+  const z = document.getElementById("liste"); if (z) z.innerHTML = listeHtml();
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "tri") tri = ev.target.value;
+  else if (ev.target.id === "filtreDomaine") filtreDomaine = ev.target.value;
+  else return;
+  const z = document.getElementById("liste"); if (z) z.innerHTML = listeHtml();
+});
 // Comptes et progression gardés dans ce navigateur. Ce n'est pas une vraie sécurité.
 const CLE = "najk-v3";
 let data = { comptes: [], actif: null, theme: "" };
@@ -810,6 +952,7 @@ const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(data)
 function sauver() { ecrireLocal(); if (EN_LIGNE) planifier(); }
 
 const ICONES = {
+  groupe: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-4 3.5-6 7-6s6.2 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3.4 2.4 4 6"/>',
   retour: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   ecran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
@@ -965,10 +1108,10 @@ function afficher() {
   const l = toutes.find(x => "lecon-" + x.id === h && c.domaines.includes(x.domaine) && ouverte(c, x));
   const k = mes(c).find(x => "cours-" + x === h);
   const x = mes(c).find(y => "examen-" + y === h);
-  vue.innerHTML = x ? examen(c, x) : l ? lecon(c, l) : k ? domaine(c, k) : h === "cours" ? `<h1>Mes cours</h1><div class="grille">${mes(c).map(x => carteDomaine(c, x)).join("")}</div>` : h === "trophees" ? trophees(c) : h === "compte" ? compte(c) : accueil(c);
+  vue.innerHTML = c.formateur && enFormateur(h) ? espaceFormateur(h) : x ? examen(c, x) : l ? lecon(c, l) : k ? domaine(c, k) : h === "cours" ? `<h1>Mes cours</h1><div class="grille">${mes(c).map(x => carteDomaine(c, x)).join("")}</div>` : h === "trophees" ? trophees(c) : h === "compte" ? compte(c) : accueil(c);
   if (EN_LIGNE) vue.insertAdjacentHTML("afterbegin", `<p id="sync" class="alerte" role="status" ${etatSync ? "" : "hidden"}>${esc(etatSync)}</p>`);
-  const actif = x || l || k || h === "cours" ? "cours" : h === "trophees" || h === "compte" ? h : "accueil";
-  nav.innerHTML = [["accueil", "maison", "Accueil"], ["cours", "livre", "Cours"], ["trophees", "medaille", "Trophées"], ["compte", "compte", "Compte"]].map(([r, i, t]) => `<a href="#${r}" class="${actif === r ? "on" : ""}">${ic(i)}${t}</a>`).join("");
+  const actif = c.formateur && enFormateur(h) ? "formateur" : x || l || k || h === "cours" ? "cours" : h === "trophees" || h === "compte" ? h : "accueil";
+  nav.innerHTML = [["accueil", "maison", "Accueil"], ["cours", "livre", "Cours"], ["trophees", "medaille", "Trophées"], ...(c.formateur ? [["formateur", "groupe", "Formateur"]] : []), ["compte", "compte", "Compte"]].map(([r, i, t]) => `<a href="#${r}" class="${actif === r ? "on" : ""}">${ic(i)}${t}</a>`).join("");
 }
 const courante = () => toutes.find(x => "lecon-" + x.id === route);
 const noter = (champs) => { const c = moi(), id = courante().id; c.fait[id] = { ...etat(c, id), ...champs }; sauver(); };
