@@ -48,7 +48,7 @@ pre{background:var(--nuit);color:var(--clair);padding:14px;border-radius:11px;ov
 code{font-family:ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 .conseil{display:flex;gap:10px;background:var(--soft);border-radius:12px;padding:12px}
 ul{padding-left:20px}
-input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg)}
+input[type=text],input[type=password],input[type=email],textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg)}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 label{display:flex;align-items:center;gap:10px;cursor:pointer}
 fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:600;margin-bottom:8px;padding:0}
@@ -684,6 +684,9 @@ for (const [k, mods] of Object.entries(MODULES)) {
 // Comptes en ligne avec Firebase. Actif seulement si config.js est rempli.
 const CFG = window.CONFIG || {};
 const EN_LIGNE = Boolean(CFG.apiKey && CFG.projectId);
+// Récupération par e-mail : désactivée par défaut. Pour l'activer, ajoute recuperation: true dans config.js.
+const RECUP = EN_LIGNE && CFG.recuperation === true;
+const MSG_CONN = "Nom d'utilisateur" + (RECUP ? " (ou e-mail)" : "") + " ou mot de passe incorrect." + (RECUP ? " Si tu as lié un e-mail, connecte-toi avec lui." : "");
 let jeton = null, minuterie = null, etatSync = "";
 const FAUX = "@najksoft-academy.example";
 const lie = c => Boolean(c.email) && !c.email.endsWith(FAUX);
@@ -691,9 +694,9 @@ const mailValide = t => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
 
 const MESSAGES = {
   EMAIL_EXISTS: "Ce nom d'utilisateur existe déjà.",
-  INVALID_LOGIN_CREDENTIALS: "Nom d'utilisateur (ou e-mail) ou mot de passe incorrect. Si tu as lié un e-mail, connecte-toi avec lui.",
-  EMAIL_NOT_FOUND: "Nom d'utilisateur (ou e-mail) ou mot de passe incorrect. Si tu as lié un e-mail, connecte-toi avec lui.",
-  INVALID_PASSWORD: "Nom d'utilisateur (ou e-mail) ou mot de passe incorrect. Si tu as lié un e-mail, connecte-toi avec lui.",
+  INVALID_LOGIN_CREDENTIALS: MSG_CONN,
+  EMAIL_NOT_FOUND: MSG_CONN,
+  INVALID_PASSWORD: MSG_CONN,
   INVALID_EMAIL: "Cette adresse e-mail n'est pas valide.",
   INVALID_NEW_EMAIL: "Cette adresse e-mail n'est pas valide.",
   CREDENTIAL_TOO_OLD_LOGIN_AGAIN: "Déconnecte-toi, reconnecte-toi, puis réessaie.",
@@ -771,7 +774,7 @@ async function actualiser() {
   if (!EN_LIGNE || !c) return;
   try {
     const s = await lire(c);
-    verifierFormateur(); majEmail(c);
+    verifierFormateur(); if (RECUP) majEmail(c);
     if (s) Object.assign(c, c.attente ? fusion(s, c) : s);
     ecrireLocal();
     if (!/^(lecon|examen)-|^(inscription|compte)$/.test(route)) afficher();
@@ -1141,19 +1144,19 @@ const oubliPage = () => `<section class="hero"><h1>Mot de passe oublié</h1><p>E
   <p id="erreur" role="alert"></p><button type="button" data-envoi>Envoyer le lien</button></form>
   <p class="actions"><a href="#connexion">← Retour à la connexion</a></p>
   <p class="muted"><small>Aucun e-mail lié à ton compte ? Il ne peut pas être récupéré : demande à ton formateur de t'aider à en créer un nouveau.</small></p>`;
-const sectionMail = c => !EN_LIGNE ? "" : `<h2>E-mail de récupération</h2>${lie(c) ? `<p>E-mail lié : <strong>${esc(c.email)}</strong>. Pour te connecter, utilise maintenant cet e-mail.</p>` : (c.emailDemande ? `<p class="alerte">Un message a été envoyé à <strong>${esc(c.emailDemande)}</strong>. Ouvre-le (regarde aussi les spams ; il vient de noreply@najksoft-academy.firebaseapp.com et peut être en anglais) et touche le lien pour confirmer. Ensuite, connecte-toi avec cet e-mail.</p>` : `<p>Aucun e-mail lié : si tu oublies ton mot de passe, ton compte ne pourra pas être récupéré.</p>`)}${lie(c) ? "" : `<form id="lien"><div class="champ"><label for="courriel">Ton adresse e-mail</label><input type="email" id="courriel" autocomplete="email" autocapitalize="none" required></div>${champ("mdp", "Ton mot de passe actuel", "password", 'autocomplete="current-password"')}<p id="erreur" role="alert"></p><button type="button" data-envoi>Envoyer le lien de confirmation</button></form>`}`;
-const rappelMail = c => EN_LIGNE && !lie(c) && !c.emailDemande ? `<a class="carte" href="#compte" style="margin-top:14px"><span class="ligne"><span class="rond">${ic("cadenas")}</span><span><h3>Protège ton compte</h3><small>Ajoute un e-mail pour pouvoir récupérer ton mot de passe</small></span></span></a>` : "";
+const sectionMail = c => !RECUP ? "" : `<h2>E-mail de récupération</h2>${lie(c) ? `<p>E-mail lié : <strong>${esc(c.email)}</strong>. Pour te connecter, utilise maintenant cet e-mail.</p>` : (c.emailDemande ? `<p class="alerte">Un message a été envoyé à <strong>${esc(c.emailDemande)}</strong>. Ouvre-le (regarde aussi les spams ; il vient de noreply@najksoft-academy.firebaseapp.com et peut être en anglais) et touche le lien pour confirmer. Ensuite, connecte-toi avec cet e-mail.</p>` : `<p>Aucun e-mail lié : si tu oublies ton mot de passe, ton compte ne pourra pas être récupéré.</p>`)}${lie(c) ? "" : `<form id="lien"><div class="champ"><label for="courriel">Ton adresse e-mail</label><input type="email" id="courriel" autocomplete="email" autocapitalize="none" required></div>${champ("mdp", "Ton mot de passe actuel", "password", 'autocomplete="current-password"')}<p id="erreur" role="alert"></p><button type="button" data-envoi>Envoyer le lien de confirmation</button></form>`}`;
+const rappelMail = c => RECUP && !lie(c) && !c.emailDemande ? `<a class="carte" href="#compte" style="margin-top:14px"><span class="ligne"><span class="rond">${ic("cadenas")}</span><span><h3>Protège ton compte</h3><small>Ajoute un e-mail pour pouvoir récupérer ton mot de passe</small></span></span></a>` : "";
 function entree(h) {
-  if (h === "oubli" && EN_LIGNE) return oubliPage();
+  if (h === "oubli" && RECUP) return oubliPage();
   const neuf = h === "inscription";
   return `${stockage ? "" : '<p class="alerte">Ce lecteur ne peut rien enregistrer : ton compte sera perdu en fermant. Ouvre le fichier avec Chrome.</p>'}<section class="hero"><h1>${neuf ? "Crée ton compte" : "Content de te revoir"}</h1><p>${neuf ? "Choisis tes domaines. Ton parcours s'adapte." : "Connecte-toi pour continuer ton parcours."}</p></section>
   <form id="${neuf ? "inscription" : "connexion"}" style="margin-top:18px">
-  ${neuf ? champ("identifiant", "Nom d'utilisateur", "text", 'maxlength="30" autocomplete="username"') : champ("identifiant", EN_LIGNE ? "Nom d'utilisateur ou e-mail" : "Nom d'utilisateur", "text", 'autocomplete="username" autocapitalize="none"')}
+  ${neuf ? champ("identifiant", "Nom d'utilisateur", "text", 'maxlength="30" autocomplete="username"') : champ("identifiant", RECUP ? "Nom d'utilisateur ou e-mail" : "Nom d'utilisateur", "text", 'autocomplete="username" autocapitalize="none"')}
   ${champ("mdp", "Mot de passe", "password", neuf ? 'minlength="6"' : "")}
-  ${neuf && EN_LIGNE ? `<div class="champ"><label for="courriel">E-mail de récupération (facultatif)</label><input type="email" id="courriel" autocomplete="email" autocapitalize="none"></div><p class="muted"><small>Recommandé : sans e-mail, un mot de passe oublié ne peut pas être récupéré.</small></p>` : ""}
+  ${neuf && RECUP ? `<div class="champ"><label for="courriel">E-mail de récupération (facultatif)</label><input type="email" id="courriel" autocomplete="email" autocapitalize="none"></div><p class="muted"><small>Recommandé : sans e-mail, un mot de passe oublié ne peut pas être récupéré.</small></p>` : ""}
   ${neuf ? champ("mdp2", "Répète le mot de passe", "password") + choix() + `<p><small>Version d'essai : n'utilise pas un mot de passe que tu emploies ailleurs.</small></p>` : ""}
   <p id="erreur" role="alert"></p><button type="button" data-envoi>${ic("cadenas")} ${neuf ? "Créer mon compte" : "Se connecter"}</button></form>
-  <p class="actions">${!neuf && EN_LIGNE ? '<a href="#oubli">Mot de passe oublié ?</a> · ' : ""}${neuf ? 'Déjà inscrit ? <a href="#connexion">Se connecter</a>' : 'Nouveau ? <a href="#inscription">Créer un compte</a>'}</p>`;
+  <p class="actions">${!neuf && RECUP ? '<a href="#oubli">Mot de passe oublié ?</a> · ' : ""}${neuf ? 'Déjà inscrit ? <a href="#connexion">Se connecter</a>' : 'Nouveau ? <a href="#inscription">Créer un compte</a>'}</p>`;
 }
 
 const compte = c => `<h1>Mon compte</h1><p>${esc(c.nom)}</p><form id="domaines">${choix(c)}<p id="erreur" role="alert"></p><button type="button" data-envoi>Enregistrer</button></form>
