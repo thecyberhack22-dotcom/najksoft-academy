@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAJKSOFT_ACADEMY</title>
+<title>NAJKSOFT_ACADEMY : apprendre l'informatique en français</title>
+<meta name="description" content="Cours gratuits en français : bases de l'informatique, bureautique, Python et cybersécurité. Exercices, quiz corrigés et certificats, sur téléphone ou PC.">
+<meta name="theme-color" content="#0b1736">
+<meta property="og:title" content="NAJKSOFT_ACADEMY">
+<meta property="og:description" content="Apprends l'informatique pas à pas, gratuitement et en français.">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="Plateforme de formation en informatique en français avec comptes, cours par domaine, travaux pratiques, quiz, points, trophées et certificats. Design bleu avec icônes, adapté au téléphone.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
 <style>
@@ -27,6 +32,10 @@ nav a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:cent
 nav a.on{color:var(--accent);font-weight:600}
 .hero{background:linear-gradient(135deg,var(--nuit),var(--nuit2));color:var(--clair);border-radius:18px;padding:22px}
 .hero p{opacity:.85}.hero .bouton{background:var(--clair);color:#0b1736;border-color:var(--clair)}
+.pub section{margin-top:28px}.pub h2{margin:0 0 12px}.pub .carte p{margin:8px 0 0;color:var(--muted)}
+.hero .bouton.contour{background:transparent;color:var(--clair);border-color:var(--clair)}.hero.fin{text-align:center}.hero.fin h2{margin-top:0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}.faq summary{font-weight:600;cursor:pointer}.faq details p{margin:8px 0 0;color:var(--muted)}
+.pied{margin-top:28px;text-align:center;color:var(--muted);font-size:.9rem}
 .grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .stats div,.carte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -2568,7 +2577,38 @@ const oubliPage = () => `<section class="hero"><h1>Mot de passe oublié</h1><p>E
   <p class="muted"><small>Aucun e-mail lié à ton compte ? Il ne peut pas être récupéré : demande à ton formateur de t'aider à en créer un nouveau.</small></p>`;
 const sectionMail = c => !RECUP ? "" : `<h2>E-mail de récupération</h2>${lie(c) ? `<p>E-mail lié : <strong>${esc(c.email)}</strong>. Pour te connecter, utilise maintenant cet e-mail.</p>` : (c.emailDemande ? `<p class="alerte">Un message a été envoyé à <strong>${esc(c.emailDemande)}</strong>. Ouvre-le (regarde aussi les spams ; il vient de noreply@najksoft-academy.firebaseapp.com et peut être en anglais) et touche le lien pour confirmer. Ensuite, connecte-toi avec cet e-mail.</p>` : `<p>Aucun e-mail lié : si tu oublies ton mot de passe, ton compte ne pourra pas être récupéré.</p>`)}${lie(c) ? "" : `<form id="lien"><div class="champ"><label for="courriel">Ton adresse e-mail</label><input type="email" id="courriel" autocomplete="email" autocapitalize="none" required></div>${champ("mdp", "Ton mot de passe actuel", "password", 'autocomplete="current-password"')}<p id="erreur" role="alert"></p><button type="button" data-envoi>Envoyer le lien de confirmation</button></form>`}`;
 const rappelMail = c => RECUP && !lie(c) && !c.emailDemande ? `<a class="carte" href="#compte" style="margin-top:14px"><span class="ligne"><span class="rond">${ic("cadenas")}</span><span><h3>Protège ton compte</h3><small>Ajoute un e-mail pour pouvoir récupérer ton mot de passe</small></span></span></a>` : "";
+const FAQ = [
+  ["C'est vraiment gratuit ?", "Oui. Tu crées un compte sans payer et tu accèdes à tous les cours."],
+  ["Faut-il un ordinateur ?", "Pour lire les cours et faire les quiz, un téléphone suffit. Pour pratiquer la programmation, les premiers cours t'expliquent comment préparer ton PC."],
+  ["Par où commencer si je suis débutant ?", "Choisis « Les bases » à l'inscription. Tu peux ajouter d'autres domaines plus tard dans ton compte."],
+  ["Mon avancement est-il gardé ?", "Oui. Il est enregistré avec ton compte : tu le retrouves sur n'importe quel appareil en te connectant."],
+  ["Qu'est-ce que je gagne à la fin ?", "Des points, des trophées et un certificat de réussite NAJKSOFT_ACADEMY quand tu réussis l'examen d'un domaine. Ce certificat ne remplace pas un diplôme officiel."],
+  ["Quelles informations dois-je donner ?", "Seulement un nom d'utilisateur et un mot de passe. N'utilise pas un mot de passe que tu emploies ailleurs. Si tu es mineur, demande l'accord d'un parent ou d'un tuteur."]
+];
+function pagePublique() {
+  const doms = Object.entries(DOMAINES), nb = doms.reduce((s, [, d]) => s + d.lecons.length, 0), heures = Math.round(doms.reduce((s, [, d]) => s + d.lecons.reduce((t, l) => t + l.min, 0), 0) / 60);
+  const contact = (typeof CFG !== "undefined" && CFG.contact) ? `<p class="muted"><small>Contact : ${esc(CFG.contact)}</small></p>` : "";
+  return `<div class="pub"><section class="hero"><h1>Apprends l'informatique, pas à pas.</h1>
+  <p>Des cours en français, avec des exercices à faire sur ton ordinateur, des quiz corrigés et des certificats. Gratuit, sur téléphone ou sur PC.</p>
+  <p class="actions"><a class="bouton grand" href="#inscription">Créer mon compte gratuit</a></p>
+  <p class="actions"><a class="bouton grand contour" href="#connexion">J'ai déjà un compte</a></p></section>
+  <div class="stats"><div><span class="chiffre">${nb}</span>leçons</div><div><span class="chiffre">${doms.length}</span>domaines</div><div><span class="chiffre">${heures} h</span>de cours</div></div>
+  <section><h2>Choisis ton parcours</h2><div class="grille">${doms.map(([k, d]) => `<div class="carte"><span class="ligne"><span class="rond">${ic(d.icone)}</span><span><h3>${d.nom}</h3><small>${d.lecons.length} leçons</small></span></span><p>${d.desc}</p></div>`).join("")}</div></section>
+  <section><h2>Comment ça marche</h2><div class="grille">
+  <div class="carte"><h3>1. Crée ton compte</h3><p>Un nom d'utilisateur et un mot de passe suffisent.</p></div>
+  <div class="carte"><h3>2. Choisis tes domaines</h3><p>Tu ne vois que ce que tu veux apprendre. Les débutants commencent par les bases.</p></div>
+  <div class="carte"><h3>3. Apprends et pratique</h3><p>Chaque leçon a un cours, un exercice à faire et un quiz.</p></div></div></section>
+  <section><h2>Ce que tu y trouves</h2><div class="grille">
+  <div class="carte"><span class="ligne"><span class="rond">${ic("livre")}</span><span><h3>Cours structurés</h3><small>En chapitres, avec schémas et exemples</small></span></span></div>
+  <div class="carte"><span class="ligne"><span class="rond">${ic("code")}</span><span><h3>Pratique sur ton PC</h3><small>Des exercices et des projets guidés</small></span></span></div>
+  <div class="carte"><span class="ligne"><span class="rond">${ic("bouclier")}</span><span><h3>Quiz expliqués</h3><small>Chaque erreur est corrigée avec une explication</small></span></span></div>
+  <div class="carte"><span class="ligne"><span class="rond">${ic("medaille")}</span><span><h3>Points et certificats</h3><small>Un examen par domaine</small></span></span></div></div></section>
+  <section><h2>Questions fréquentes</h2><div class="faq">${FAQ.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("")}</div></section>
+  <section class="hero fin"><h2>Prêt à commencer ?</h2><p class="actions"><a class="bouton grand" href="#inscription">Créer mon compte gratuit</a></p></section>
+  <footer class="pied"><p><strong>NAJK_SOFT</strong> · Butembo, RDC</p>${contact}</footer></div>`;
+}
 function entree(h) {
+  if (!h || h === "accueil" || h === "bienvenue") return pagePublique();
   if (h === "oubli" && RECUP) return oubliPage();
   const neuf = h === "inscription";
   return `${stockage ? "" : '<p class="alerte">Ce lecteur ne peut rien enregistrer : ton compte sera perdu en fermant. Ouvre le fichier avec Chrome.</p>'}<section class="hero"><h1>${neuf ? "Crée ton compte" : "Content de te revoir"}</h1><p>${neuf ? "Choisis tes domaines. Ton parcours s'adapte." : "Connecte-toi pour continuer ton parcours."}</p></section>
