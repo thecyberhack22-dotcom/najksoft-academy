@@ -1023,6 +1023,545 @@ Ton programme gère un fichier absent, une saisie vide et un mauvais choix de me
 @retenir Découpe le programme en petites fonctions ; Valide toutes les saisies ; Teste chaque fonction avant de passer à la suivante`,
 "Réalise le projet complet dans un dossier contacts, avec un environnement virtuel. Ajoute l'affichage de tous les contacts, la modification, la suppression et une suite de tests unittest. Utilise uniquement des contacts fictifs.",
 ["Pourquoi séparer charger() et sauvegarder() ?|Chaque fonction a une seule tâche, donc elle se teste facilement|Pour agrandir le programme|C'est obligatoire en Python|Des petites fonctions précises sont plus faciles à comprendre, tester et réutiliser.","Que renvoie charger() si le fichier n'existe pas ?|Une liste vide|Une erreur|None|Au premier lancement, il n'y a encore aucun contact : le programme doit démarrer quand même.","À quoi sert re.fullmatch dans la validation ?|Vérifier que toute la saisie respecte le format|Chercher dans un fichier|Trier les contacts|fullmatch accepte seulement un texte entièrement conforme au motif.","Comment trier les contacts sans tenir compte des majuscules ?|sorted avec key=lambda c: c['nom'].lower()|Les supprimer|Les mettre dans un tuple|La clé de tri transforme chaque nom en minuscules pour la comparaison.","Pourquoi mettre if __name__ == '__main__' ?|Pour lancer le menu seulement quand le fichier est exécuté directement|Pour accélérer|Pour cacher le code|Ainsi le fichier peut aussi être importé dans les tests sans lancer le menu.","Quelles données utiliser pour tes essais ?|Des contacts fictifs|Les contacts de vrais clients|Ceux de ta famille sans demander|Les données personnelles se protègent : on teste avec de fausses données."]));
+// Lot 5 : cybersécurité approfondie (défense, surveillance, pratique légale).
+const A5 = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A5("cybersecurite",
+L("c12", "Comprendre les réseaux : modèle, ports et protocoles", 50, R`## Pourquoi apprendre les réseaux ?
+On ne peut pas protéger ce qu'on ne comprend pas. Presque toutes les attaques passent par le réseau.
+## Le trajet d'un message
+@flux Application > Transport > Internet > Accès réseau
+@cartes Application = le programme parle (navigateur, e-mail) ; Transport = découpe et livre les données (TCP ou UDP) ; Internet = trouve la route grâce aux adresses IP ; Accès réseau = envoie les signaux (câble, Wi-Fi)
+## TCP et UDP
+- TCP vérifie que tout arrive dans l'ordre : pages web, e-mail, fichiers
+- UDP va vite sans vérifier : appels vidéo, jeux en ligne
+## Adresse IP et port
+L'adresse IP désigne l'appareil. Le port désigne le service sur cet appareil, un peu comme le numéro d'une porte dans un immeuble.
+@table | Port | Service ; 22 | SSH, connexion distante chiffrée ; 53 | DNS, annuaire des noms ; 80 | HTTP, web non chiffré ; 443 | HTTPS, web chiffré ; 25 et 587 | envoi d'e-mails ; 3389 | Bureau à distance Windows
+## Ce que montre un site
+Quand tu ouvres un site : le DNS donne son adresse IP, ton navigateur se connecte au port 443, un tunnel chiffré s'établit, puis la page est envoyée.
+## Voir ses connexions
+~~~
+netstat -an
+~~~
+Sous Linux : [[ss -tuln]] liste les ports ouverts sur ta machine. Chaque port ouvert est une porte : moins il y en a, mieux c'est.
+## Les protocoles non chiffrés
+HTTP, FTP et Telnet envoient les données en clair. Quelqu'un qui écoute le réseau peut les lire. On préfère HTTPS, SFTP et SSH.
+@retenir L'IP identifie l'appareil et le port identifie le service ; HTTPS utilise le port 443 ; Un service inutile doit être fermé
+! Observer le trafic d'un réseau qui n'est pas le tien est illégal sans accord écrit.`,
+"1) Lance netstat -an (ou ss -tuln sous Linux) sur ton PC et note trois ports en écoute avec le service correspondant. 2) Ouvre un site HTTPS et regarde le cadenas : que dit le certificat ? 3) Écris en trois lignes ce qui se passe entre la saisie d'une adresse et l'affichage de la page.",
+["Quel port utilise HTTPS ?|443|80|22|HTTPS est du web chiffré et utilise le port 443. Le port 80 est le HTTP non chiffré.","Que fait le DNS ?|Il transforme un nom de site en adresse IP|Il chiffre les données|Il bloque les virus|Sans DNS, il faudrait connaître l'adresse IP de chaque site par cœur.","Quelle différence entre TCP et UDP ?|TCP vérifie la livraison et UDP va plus vite sans vérifier|TCP est plus rapide que UDP|Ce sont deux noms du même protocole|TCP garantit l'ordre et l'arrivée des données. UDP privilégie la vitesse.","Pourquoi fermer les ports inutiles ?|Chaque port ouvert est une porte d'entrée possible|Pour accélérer l'écran|Pour économiser de la RAM|Moins de services exposés signifie moins de points faibles à attaquer.","Quel protocole envoie les données en clair ?|HTTP|HTTPS|SSH|Avec HTTP, quelqu'un qui écoute le réseau peut lire le contenu. HTTPS et SSH chiffrent.","Quel port correspond à SSH ?|22|53|3389|SSH sert à se connecter à distance de façon chiffrée et utilise le port 22."]),
+L("c14", "Pare-feu et segmentation du réseau", 40, R`## Le rôle du pare-feu
+Un pare-feu (firewall) applique des règles : quel trafic peut entrer, quel trafic peut sortir. C'est le portier du réseau.
+@flux Trafic > Règles > Autoriser ou bloquer > Journal
+## Deux philosophies
+@cartes Tout autoriser sauf le dangereux = simple mais fragile ; Tout bloquer sauf le nécessaire = plus sûr, c'est le principe du moindre privilège
+## Le pare-feu de Windows
+Il est déjà inclus. Vérifie qu'il est actif : Sécurité Windows, Pare-feu et protection du réseau. Garde-le activé pour les réseaux privé et public.
+- Réseau public : cafés, hôtels, gares. Règles strictes.
+- Réseau privé : maison ou atelier de confiance.
+## Un pare-feu simple sous Linux
+~~~
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw enable
+sudo ufw status verbose
+~~~
+Ces commandes bloquent tout ce qui entre, sauf SSH. Avant d'activer ufw sur un serveur distant, vérifie que le port de ta connexion est bien autorisé, sinon tu te coupes toi-même.
+## Segmenter le réseau
+Segmenter, c'est séparer un réseau en zones qui ne se parlent pas librement.
+@table | Zone | Contenu ; Postes de travail | PC des employés ; Invités | téléphones des visiteurs ; Serveurs | fichiers et bases ; Appareils connectés | caméras, imprimantes
+Si un appareil est infecté dans la zone invités, il ne peut pas atteindre les serveurs. Une box familiale offre souvent un réseau invité : utilise-le pour les visiteurs.
+@retenir Le pare-feu filtre selon des règles ; Bloquer par défaut est plus sûr ; Séparer les zones limite les dégâts d'une infection`,
+"1) Vérifie que le pare-feu Windows est actif pour les trois profils. 2) Active le réseau invité de ta box ou ton routeur pour les visiteurs, avec un mot de passe différent. 3) Dessine un plan de réseau d'un petit atelier avec au moins trois zones et note qui peut parler à qui.",
+["Que fait un pare-feu ?|Il filtre le trafic selon des règles|Il répare les fichiers|Il accélère Internet|Chaque connexion est comparée aux règles : elle est autorisée ou bloquée.","Quelle politique est la plus sûre ?|Tout bloquer sauf le nécessaire|Tout autoriser|Ne rien configurer|Le moindre privilège limite les accès au strict besoin.","À quoi sert le réseau invité ?|Isoler les visiteurs de tes appareils|Doubler la vitesse|Cacher la box|Un appareil infecté chez un visiteur n'atteint pas tes ordinateurs.","Que fait ufw default deny incoming ?|Bloque par défaut tout le trafic entrant|Supprime le pare-feu|Autorise tout|Ensuite on n'ouvre que les ports nécessaires, comme SSH.","Pourquoi segmenter un réseau ?|Pour limiter la propagation d'une infection|Pour acheter plus de câbles|Pour effacer des journaux|Si une zone est touchée, les autres restent protégées.","Quel est le danger avant d'activer ufw à distance ?|Se bloquer soi-même si le port de connexion n'est pas autorisé|Perdre sa RAM|Rien|Une règle oubliée pour SSH coupe ta propre connexion au serveur."]),
+L("c13", "Linux pour la sécurité : utilisateurs, droits et processus", 55, R`## Pourquoi Linux ?
+La plupart des serveurs et des outils de sécurité tournent sous Linux. Savoir s'y servir du terminal est une base du métier.
+## Utilisateurs et groupes
+~~~
+whoami          # qui suis-je
+id              # mon identifiant et mes groupes
+sudo adduser stagiaire
+sudo usermod -aG sudo stagiaire    # donne les droits d'administration
+~~~
+! Ne donne les droits d'administration qu'aux personnes qui en ont vraiment besoin. Un compte quotidien ne doit pas être administrateur.
+## Les droits des fichiers
+~~~
+ls -l rapport.txt
+# -rw-r----- 1 amina equipe 1200 dec 20 rapport.txt
+~~~
+Lecture de gauche à droite : le type, puis trois groupes de droits pour le propriétaire, le groupe et les autres.
+@table | Droit | Valeur ; r lecture | 4 ; w écriture | 2 ; x exécution | 1
+Le droit [[640]] veut dire : propriétaire 6 (4 + 2), groupe 4, autres 0.
+~~~
+chmod 640 rapport.txt
+chown amina:equipe rapport.txt
+~~~
+## Voir ce qui tourne
+~~~
+ps aux            # tous les processus
+top               # processus en direct, quitter avec q
+kill 1234         # arrêter le processus numéro 1234
+~~~
+## Fichiers importants
+@cartes /etc/passwd = liste des comptes ; /etc/shadow = mots de passe hachés, lisible seulement par root ; /var/log = journaux du système ; /home = dossiers des utilisateurs
+## Mises à jour
+~~~
+sudo apt update
+sudo apt upgrade
+~~~
+@retenir Donne le minimum de droits nécessaires ; chmod règle qui peut lire, écrire, exécuter ; Les journaux se trouvent dans /var/log`,
+"Dans une machine virtuelle Linux, crée un utilisateur stagiaire sans droits d'administration, crée un fichier secret.txt lisible seulement par toi (chmod 600), puis essaie de le lire avec le compte stagiaire et note le message d'erreur.",
+["Que signifie le droit 640 ?|Propriétaire lecture et écriture, groupe lecture, autres rien|Tout le monde peut tout faire|Seul root peut lire|6 vaut 4 + 2, 4 vaut lecture et 0 vaut aucun droit.","Quel fichier contient les mots de passe hachés ?|/etc/shadow|/etc/passwd|/home|Il est lisible seulement par root, contrairement à /etc/passwd.","Quelle commande donne la liste des processus ?|ps aux|ls -l|chmod|ps affiche les programmes en cours d'exécution.","Pourquoi ne pas utiliser un compte administrateur tous les jours ?|Une erreur ou un virus aurait tous les droits|Il est plus lent|Il coûte plus cher|Le principe du moindre privilège limite les dégâts possibles.","Où trouve-t-on les journaux du système ?|/var/log|/bin|/tmp|On y lit les connexions, les erreurs et l'activité des services.","Que fait sudo apt update ?|Actualise la liste des mises à jour disponibles|Supprime Linux|Éteint le PC|apt upgrade installe ensuite les mises à jour trouvées."]),
+L("c15", "Sécuriser un poste Windows", 45, R`## La liste de contrôle
+Un poste bien configuré arrête déjà la majorité des attaques courantes.
+@flux Mises à jour > Comptes > Antivirus > Chiffrement > Sauvegarde
+## 1. Mises à jour
+Active les mises à jour automatiques de Windows et des programmes. Une faille connue et non corrigée est la porte la plus utilisée.
+## 2. Comptes
+- Utilise un compte standard pour le travail quotidien
+- Réserve un compte administrateur à l'installation de logiciels
+- Mets un mot de passe ou un code sur chaque compte
+- Verrouille la session avec Win + L dès que tu quittes le poste
+## 3. Antivirus et protections
+Sécurité Windows suffit pour la plupart des usages : protection contre les virus, protection en temps réel, pare-feu. N'installe pas deux antivirus en même temps.
+## 4. Chiffrement du disque
+BitLocker (ou Chiffrement de l'appareil) rend le disque illisible si le PC est volé.
+! Sauvegarde la clé de récupération BitLocker dans un endroit sûr, séparé du PC.
+## 5. Réduire la surface d'attaque
+- Désinstalle les programmes inutiles
+- Désactive le Bureau à distance si tu ne t'en sers pas
+- Affiche les extensions de fichiers
+- N'exécute pas de macros Office venant de l'extérieur
+## 6. Sauvegardes
+Applique la règle 3-2-1 : trois copies, sur deux supports, dont une hors du lieu de travail.
+@cartes Compte standard = limite les dégâts d'un virus ; BitLocker = protège les données en cas de vol ; Mises à jour = ferment les failles connues ; Sauvegarde = permet de se relever d'un rançongiciel
+@retenir Un compte quotidien ne doit pas être administrateur ; Chiffrer le disque protège contre le vol ; Les mises à jour automatiques sont indispensables`,
+"Vérifie sur ton PC les six points de la liste : mises à jour automatiques, type de compte, Sécurité Windows, chiffrement, programmes inutiles et sauvegarde. Écris trois améliorations à faire en priorité.",
+["Quel compte utiliser au quotidien ?|Un compte standard|Un compte administrateur|Aucun mot de passe|Un compte standard limite ce qu'un virus peut modifier.","Pourquoi activer les mises à jour automatiques ?|Elles ferment les failles connues|Elles changent le fond d'écran|Elles ralentissent|Les attaquants exploitent surtout des failles pour lesquelles un correctif existe déjà.","À quoi sert BitLocker ?|Rendre le disque illisible en cas de vol|Accélérer le disque|Supprimer les virus|Sans la clé, un voleur ne peut pas lire les données du disque.","Que faire de la clé de récupération BitLocker ?|La garder en lieu sûr, séparée du PC|La coller sur l'écran|La publier|Si elle est perdue, les données chiffrées peuvent devenir inaccessibles.","Faut-il deux antivirus actifs ?|Non, ils se gênent|Oui, c'est plus sûr|Obligatoirement|Deux protections en temps réel provoquent des conflits et ralentissent le PC.","Que signifie la règle 3-2-1 ?|3 copies, 2 supports, 1 copie hors site|3 mots de passe, 2 comptes, 1 PC|3 antivirus, 2 pare-feu, 1 box|Elle protège contre la panne, le vol, l'incendie et le rançongiciel."]),
+L("c16", "Stocker et vérifier les mots de passe correctement", 50, R`## Ne jamais stocker un mot de passe en clair
+Si ta base de données est volée et que les mots de passe sont en clair, tous les comptes sont perdus d'un coup. On stocke une empreinte, pas le mot de passe.
+@flux Mot de passe > Sel > Hachage lent > Empreinte stockée
+## Le sel
+Le sel est un texte aléatoire propre à chaque utilisateur, ajouté avant le hachage. Deux personnes ayant le même mot de passe obtiennent des empreintes différentes, et les tables d'empreintes précalculées deviennent inutiles.
+## Un hachage lent
+SHA-256 est rapide, ce qui est idéal pour vérifier un fichier mais mauvais pour un mot de passe, car un attaquant peut tester des milliards d'essais par seconde. On utilise des algorithmes volontairement lents : bcrypt, scrypt ou Argon2.
+## Un exemple en Python
+Avec la bibliothèque standard :
+~~~
+import hashlib, hmac, secrets
+
+def hacher(mot_de_passe):
+    sel = secrets.token_bytes(16)
+    empreinte = hashlib.scrypt(mot_de_passe.encode(), salt=sel, n=2**14, r=8, p=1)
+    return sel.hex() + ":" + empreinte.hex()
+
+def verifier(mot_de_passe, stocke):
+    sel_hex, emp_hex = stocke.split(":")
+    sel = bytes.fromhex(sel_hex)
+    nouvelle = hashlib.scrypt(mot_de_passe.encode(), salt=sel, n=2**14, r=8, p=1)
+    return hmac.compare_digest(nouvelle.hex(), emp_hex)
+
+stocke = hacher("Phrase de passe longue 2026")
+print(verifier("Phrase de passe longue 2026", stocke))   # True
+print(verifier("autre chose", stocke))                   # False
+~~~
+Le module [[secrets]] produit du hasard adapté à la sécurité, contrairement à random. [[hmac.compare_digest]] compare sans révéler d'indice par le temps de réponse.
+## Politique de mots de passe
+- Longueur minimale de 12 caractères pour les comptes importants
+- Autoriser les phrases de passe et les espaces
+- Refuser les mots de passe très courants comme 123456
+- Proposer la double vérification
+- Ne jamais imposer de changement régulier sans raison
+@cartes Sel = rend chaque empreinte unique ; Hachage lent = ralentit les essais en masse ; Double vérification = protège même si le mot de passe fuit
+@retenir Stocke une empreinte salée et lente ; Utilise secrets pour le hasard de sécurité ; Une phrase de passe longue vaut mieux qu'un mot court compliqué`,
+"Écris hacher() et verifier() comme dans le cours, puis vérifie que deux hachages du même mot de passe donnent deux empreintes différentes. Ajoute une fonction qui refuse un mot de passe de moins de 12 caractères ou présent dans une courte liste de mots de passe courants.",
+["Pourquoi ne jamais stocker un mot de passe en clair ?|Une fuite de la base donnerait tous les comptes|Cela prend trop de place|C'est plus lent|Une empreinte ne permet pas de retrouver directement le mot de passe.","À quoi sert le sel ?|Rendre chaque empreinte différente|Raccourcir le mot de passe|Chiffrer le disque|Deux utilisateurs au même mot de passe auront deux empreintes différentes.","Pourquoi préférer bcrypt ou scrypt à SHA-256 ?|Ils sont volontairement lents|Ils sont plus petits|Ils sont plus anciens|La lenteur limite le nombre d'essais qu'un attaquant peut faire par seconde.","Quel module Python produit du hasard pour la sécurité ?|secrets|random|math|random est prévisible et ne convient pas aux clés, jetons et sels.","Pourquoi comparer avec hmac.compare_digest ?|Il évite de laisser fuiter un indice par le temps de réponse|Il est plus joli|Il chiffre le texte|Une comparaison classique peut s'arrêter à la première différence et révéler de l'information.","Quel mot de passe est le meilleur ?|Une phrase de passe longue et imprévisible|Un mot court avec un chiffre|Le prénom suivi de 1|La longueur apporte la sécurité : plus c'est long, plus c'est difficile à deviner."]),
+L("c17", "Surveiller et analyser les journaux", 50, R`## Les journaux racontent ce qui s'est passé
+Un journal (log) est un fichier où un système note ses événements : connexions réussies ou échouées, erreurs, accès. En cas d'incident, c'est la première source d'information.
+@flux Collecter > Lire > Repérer l'anormal > Alerter > Réagir
+## Ce qu'on surveille
+@cartes Connexions échouées = beaucoup d'échecs de suite signalent un essai de devinette ; Heure inhabituelle = un compte utilisé à 3 h du matin ; Nouveau compte = un compte administrateur apparu sans raison ; Erreurs répétées = un service attaqué ou en panne
+## Où sont les journaux ?
+- Windows : Observateur d'événements, Journaux Windows, Sécurité
+- Linux : /var/log/auth.log et [[journalctl]]
+## Lire un journal avec des commandes
+~~~
+grep "Failed password" /var/log/auth.log
+grep -c "Failed password" /var/log/auth.log
+tail -f /var/log/auth.log
+~~~
+[[grep -c]] compte les lignes, [[tail -f]] suit le fichier en direct.
+## Analyser avec Python
+Voici un journal fictif :
+~~~
+2026-12-20 10:01:12 echec utilisateur=amina ip=10.0.0.5
+2026-12-20 10:01:15 echec utilisateur=amina ip=10.0.0.5
+2026-12-20 10:01:19 echec utilisateur=amina ip=10.0.0.5
+2026-12-20 10:02:00 succes utilisateur=josue ip=10.0.0.8
+~~~
+Et un script qui détecte les adresses qui échouent trop souvent :
+~~~
+from collections import Counter
+import re
+
+echecs = Counter()
+with open("journal.txt", encoding="utf-8") as f:
+    for ligne in f:
+        m = re.search(r"echec utilisateur=(\w+) ip=([\d.]+)", ligne)
+        if m:
+            echecs[m.group(2)] += 1
+
+for ip, nombre in echecs.most_common():
+    if nombre >= 3:
+        print("Alerte :", ip, "a échoué", nombre, "fois")
+~~~
+## Réagir
+Une alerte n'est pas une preuve. On vérifie : est-ce l'utilisateur qui a oublié son mot de passe, ou une tentative automatique ? On peut bloquer l'adresse, imposer un délai après plusieurs échecs et activer la double vérification.
+! Les journaux contiennent des données personnelles. Protège-les et ne les partage pas sans raison.
+@retenir Les journaux permettent de reconstituer un incident ; Beaucoup d'échecs de suite sont un signal ; Une alerte se vérifie avant de conclure`,
+"Crée le fichier journal.txt fictif avec au moins 15 lignes (échecs et succès, plusieurs adresses). Exécute le script, puis ajoute une alerte pour un compte qui se connecte avec succès juste après plus de 3 échecs.",
+["À quoi servent les journaux ?|Reconstituer ce qui s'est passé|Accélérer le PC|Chiffrer les fichiers|Ils gardent la trace des événements pour comprendre un incident.","Que peut indiquer une série d'échecs de connexion ?|Une tentative de deviner un mot de passe|Une mise à jour|Une sauvegarde|Un nombre élevé d'échecs de suite est un signal d'alerte classique.","Que fait tail -f sur un fichier ?|Il suit les nouvelles lignes en direct|Il supprime le fichier|Il le chiffre|C'est pratique pour observer un journal pendant qu'un événement se produit.","Qu'est-ce qu'une réaction raisonnable à de nombreux échecs ?|Imposer un délai et activer la double vérification|Désactiver les journaux|Supprimer le compte sans vérifier|Ces mesures ralentissent les essais automatiques sans bloquer l'utilisateur légitime.","Une alerte prouve-t-elle une attaque ?|Non, il faut la vérifier|Oui, toujours|Seulement la nuit|Il peut s'agir d'un simple oubli de mot de passe.","Pourquoi protéger les journaux ?|Ils contiennent des données personnelles|Ils sont trop lourds|Ils sont décoratifs|Adresses, noms et heures de connexion sont des informations sensibles."]),
+L("c18", "Monter son laboratoire d'entraînement légal", 55, R`## Pourquoi un laboratoire ?
+Pour progresser, il faut pratiquer. Mais on ne pratique que dans un environnement qui t'appartient ou qui est prévu pour cela. Un laboratoire te donne un terrain d'essai sûr, que tu peux casser et remettre à zéro.
+## Les machines virtuelles
+Une machine virtuelle (VM) est un ordinateur simulé dans une fenêtre. Si tu fais une erreur, tu restaures un instantané (snapshot) et tout est comme avant.
+@flux Installer un logiciel de VM > Créer la VM > Installer un système > Prendre un instantané
+## Ce qu'il te faut
+- Un PC avec au moins 8 Go de RAM et de la place sur le disque
+- VirtualBox, gratuit
+- Une image Linux officielle, par exemple Ubuntu ou Debian
+## Étapes
+- Installe VirtualBox depuis le site officiel
+- Crée une VM avec 2 Go de RAM et 25 Go de disque
+- Monte l'image du système et installe-le
+- Prends un instantané juste après l'installation
+## Isoler le laboratoire
+Le réseau de la VM peut être réglé en trois modes principaux.
+@table | Mode | Usage ; NAT | accès à Internet sans être visible du réseau local ; Réseau interne | les VM se parlent entre elles, sans sortir ; Pont | la VM apparaît sur ton réseau comme un vrai appareil
+Pour des essais risqués, choisis le réseau interne.
+! Ne désactive jamais l'isolation d'un laboratoire pour tester un logiciel dangereux sur ton vrai réseau.
+## Des cibles légales pour s'entraîner
+@cartes Tes propres machines virtuelles = tu as toutes les autorisations ; Plateformes d'entraînement = sites faits exprès pour apprendre, avec des règles claires ; Défis CTF = compétitions éthiques avec des épreuves fictives ; Applications volontairement vulnérables = à installer chez toi dans une VM isolée
+## Les règles du jeu
+- Lis le règlement de la plateforme avant de commencer
+- N'attaque jamais un site hors du périmètre autorisé
+- Documente ce que tu fais et ce que tu apprends
+- Si tu trouves une vraie faille sur un vrai site, ne l'exploite pas : signale-la à son propriétaire
+@retenir Une VM se restaure avec un instantané ; Le réseau interne isole le laboratoire ; On s'entraîne seulement sur ce qu'on possède ou ce qui est prévu pour`,
+"Installe VirtualBox et une VM Linux. Prends un instantané, crée volontairement des erreurs (supprime un dossier système de la VM), puis restaure l'instantané. Note les trois modes réseau et leur usage dans ton cahier de laboratoire.",
+["Qu'est-ce qu'une machine virtuelle ?|Un ordinateur simulé dans une fenêtre|Un virus|Une clé USB|Elle permet d'essayer sans risquer ton vrai système.","À quoi sert un instantané ?|Revenir à un état précédent|Prendre une photo|Chiffrer le disque|Après une erreur, on restaure l'instantané et la VM redevient comme avant.","Quel mode réseau isole le plus ?|Le réseau interne|Le pont|L'accès libre|Les VM ne parlent qu'entre elles, sans accès à ton réseau ni à Internet.","Sur quoi peut-on s'entraîner légalement ?|Ses propres VM et les plateformes prévues pour cela|Le site de n'importe quelle entreprise|Le Wi-Fi d'un voisin|L'autorisation du propriétaire est la condition de la légalité.","Que faire si tu découvres une vraie faille sur un site ?|La signaler à son propriétaire sans l'exploiter|La publier en ligne|La vendre|Un signalement responsable protège les utilisateurs du site.","Pourquoi documenter ses essais ?|Pour retenir, reproduire et expliquer ce qu'on a fait|Pour remplir du papier|Pour impressionner|Un cahier de laboratoire prouve ta démarche et aide à progresser."]),
+L("c20", "Projet guidé : audit de sécurité d'un petit atelier", 120, R`## Le scénario
+Tu es chargé de la sécurité d'un petit atelier de réparation informatique de quatre personnes. Il a une box Internet, cinq PC, un ordinateur qui garde les fiches clients, un téléphone professionnel et une imprimante réseau. Tu dois évaluer son niveau de sécurité et proposer un plan d'action.
+@flux Périmètre > Inventaire > Évaluation > Risques > Plan d'action > Rapport
+## Étape 1 : le périmètre
+Écris ce qui est audité et ce qui ne l'est pas, avec l'accord écrit du responsable. Sans cet accord, on n'audite rien.
+## Étape 2 : l'inventaire
+Dresse la liste des biens à protéger.
+@table | Bien | Valeur | Qui y accède ; Fiches clients | élevée | tout l'atelier ; Caisse et factures | élevée | gérant ; Wi-Fi | moyenne | employés et visiteurs ; Imprimante | faible | tout l'atelier
+## Étape 3 : la grille d'évaluation
+Pour chaque point, réponds par oui, non ou en partie.
+- Les PC sont-ils à jour ?
+- Chaque personne a-t-elle son propre compte ?
+- Les mots de passe sont-ils différents et longs ?
+- Le Wi-Fi utilise-t-il WPA2 ou WPA3 ?
+- Le mot de passe d'usine de la box a-t-il été changé ?
+- Y a-t-il un réseau invité ?
+- Les données clients sont-elles sauvegardées hors site ?
+- Les disques des portables sont-ils chiffrés ?
+- Le personnel sait-il reconnaître l'hameçonnage ?
+- Existe-t-il une procédure en cas d'incident ?
+## Étape 4 : la note de risque
+Pour chaque faiblesse, estime la probabilité et la gravité de 1 à 3, puis multiplie.
+@cartes Risque 1 à 2 = faible, à surveiller ; Risque 3 à 4 = moyen, à corriger bientôt ; Risque 6 à 9 = élevé, à corriger tout de suite
+## Étape 5 : calculer avec Python
+~~~
+points = [
+    ("Pas de sauvegarde hors site", 2, 3),
+    ("Mot de passe de la box d'usine", 3, 2),
+    ("PC non mis à jour", 2, 2),
+]
+
+for nom, probabilite, gravite in sorted(points, key=lambda p: p[1] * p[2], reverse=True):
+    risque = probabilite * gravite
+    niveau = "élevé" if risque >= 6 else "moyen" if risque >= 3 else "faible"
+    print(f"{risque} {niveau} : {nom}")
+~~~
+## Étape 6 : le rapport
+Un bon rapport tient en trois pages et contient : le périmètre, la méthode, les constats classés par risque, des recommandations concrètes avec un responsable et une date.
+! Dans le rapport, n'écris jamais de vrais mots de passe. Décris la faiblesse, pas le secret.
+## Livrable
+Un document de trois pages et un tableau de risques triés. Présente-le à voix haute en cinq minutes comme à un vrai client.
+@retenir Un audit commence par un accord écrit ; On classe les risques pour agir dans l'ordre ; Un rapport propose des actions, un responsable et une date`,
+"Réalise l'audit complet de l'atelier fictif, ou celui de ton propre domicile. Remplis la grille, calcule les risques avec Python, rédige le rapport de trois pages et prépare une présentation de cinq minutes.",
+["Que faut-il avant de commencer un audit ?|Un accord écrit du responsable|Un mot de passe volé|Rien|Sans autorisation, auditer un système est illégal.","Pourquoi dresser un inventaire ?|On protège d'abord ce qui a de la valeur|Pour remplir une feuille|Pour acheter du matériel|On ne peut pas protéger ce qu'on ne connaît pas.","Comment calcule-t-on la note de risque ?|Probabilité multipliée par gravité|Prix du matériel|Âge du PC|Un événement probable et grave passe avant un événement rare et bénin.","Quel risque corriger en premier ?|Celui qui a la note la plus élevée|Le plus facile|Le plus récent|Le classement par risque permet d'agir dans le bon ordre.","Que doit contenir une recommandation ?|Une action, un responsable et une date|Seulement un reproche|Un mot de passe|Sans responsable et sans date, une recommandation reste un vœu.","Peut-on écrire de vrais mots de passe dans le rapport ?|Non, on décrit seulement la faiblesse|Oui, pour la preuve|Oui, en gras|Le rapport circule : il ne doit contenir aucun secret."]));
+// Lot 6 : les bases de l'informatique, approfondies.
+const A6 = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A6("bases",
+L("b19", "Les systèmes d'exploitation : Windows, Linux, Android", 40, R`## Le rôle du système
+Le système d'exploitation (SE) est le programme principal de la machine. Sans lui, impossible de lancer un logiciel.
+@flux Matériel > Système d'exploitation > Applications > Utilisateur
+## Ce qu'il fait
+@cartes Gère la mémoire = répartit la RAM entre les programmes ; Gère les fichiers = range et retrouve les données sur le disque ; Gère le matériel = parle à l'imprimante, au clavier, à l'écran ; Gère la sécurité = comptes, droits, mises à jour
+## Les pilotes
+Un pilote (driver) est un petit programme qui explique au système comment utiliser un matériel précis. Une imprimante qui ne marche pas vient souvent d'un pilote manquant ou ancien.
+## Les grandes familles
+@table | Système | Où on le trouve | Particularité ; Windows | PC de bureau et portables | le plus répandu, beaucoup de logiciels ; Linux | serveurs, PC, objets connectés | libre et gratuit, très configurable ; macOS | ordinateurs Apple | intégré au matériel Apple ; Android | téléphones et tablettes | basé sur Linux, très répandu ; iOS | iPhone | fermé, contrôlé par Apple
+## Logiciel libre ou propriétaire
+Un logiciel libre peut être lu, modifié et partagé. Linux en est l'exemple le plus connu. Un logiciel propriétaire garde son code secret.
+## Les versions et les mises à jour
+Chaque système reçoit des mises à jour qui corrigent des erreurs et des failles de sécurité. Un système qui n'est plus mis à jour par son éditeur devient dangereux à utiliser sur Internet.
+## 32 bits et 64 bits
+Les PC modernes sont en 64 bits : ils utilisent plus de 4 Go de RAM. Pour le savoir : Paramètres, Système, Informations système, Type du système.
+@retenir Le système fait le lien entre le matériel et les programmes ; Un pilote permet d'utiliser un matériel ; Un système sans mise à jour est un risque`,
+"1) Note la version et le type (32 ou 64 bits) de ton système. 2) Ouvre le Gestionnaire de périphériques (clic droit sur Démarrer) et repère un pilote. 3) Cherche sur le site officiel de Linux (ou d'Ubuntu) à quoi sert une distribution et écris-le en deux phrases.",
+["Quel est le rôle du système d'exploitation ?|Faire le lien entre le matériel et les programmes|Remplacer le processeur|Stocker les photos|Sans lui, aucun logiciel ne peut utiliser le matériel.","Qu'est-ce qu'un pilote ?|Un petit programme qui permet d'utiliser un matériel|Un câble|Un virus|Chaque matériel a besoin de son pilote pour être compris par le système.","Quel système fonctionne sur la plupart des téléphones ?|Android|Windows 7|MS-DOS|Android est le système mobile le plus répandu dans le monde.","Qu'est-ce qu'un logiciel libre ?|Un logiciel dont on peut lire et modifier le code|Un logiciel sans mot de passe|Un logiciel pirate|La liberté concerne l'étude, la modification et le partage du code.","Pourquoi faire les mises à jour ?|Elles corrigent des erreurs et des failles|Elles changent les couleurs|Elles effacent les fichiers|Une faille non corrigée peut être exploitée par des attaquants.","Un système 64 bits peut utiliser…|plus de 4 Go de RAM|seulement 1 Go|aucune RAM|Les systèmes 32 bits sont limités à environ 4 Go de mémoire."]),
+L("b20", "Le binaire et l'hexadécimal", 45, R`## Pourquoi du binaire ?
+Les circuits d'un ordinateur n'ont que deux états : le courant passe ou ne passe pas. On note 1 et 0. Tout, nombres, textes, images, sons, s'écrit avec ces deux chiffres.
+## Compter en binaire
+En décimal, chaque rang vaut dix fois le précédent. En binaire, chaque rang vaut deux fois le précédent.
+@table | Rang | 8 | 4 | 2 | 1 ; Exemple 13 | 1 | 1 | 0 | 1 ; Exemple 6 | 0 | 1 | 1 | 0
+Pour 13 : 8 + 4 + 1 = 13, donc 1101 en binaire.
+## Du décimal au binaire
+On retire les plus grandes puissances de deux possibles.
+@flux 13 > 13 - 8 = 5 > 5 - 4 = 1 > 1 - 1 = 0 > 1101
+Avec 8 bits (un octet), on peut écrire 256 valeurs, de 0 à 255.
+## Du binaire au décimal
+~~~
+1011  =  8 + 0 + 2 + 1  =  11
+~~~
+## Le texte en nombres
+Chaque lettre a un numéro. Dans la table ASCII, A vaut 65 et a vaut 97. Les caractères comme é ou les emojis utilisent un codage plus large appelé Unicode.
+## L'hexadécimal
+Écrire de longs nombres binaires est pénible. On utilise la base 16, avec les chiffres 0 à 9 puis A à F.
+@table | Décimal | Binaire | Hexadécimal ; 10 | 1010 | A ; 15 | 1111 | F ; 255 | 11111111 | FF
+Un groupe de 4 bits correspond à un chiffre hexadécimal. On le retrouve dans les couleurs web ([[#FF0000]] est le rouge) et dans les adresses réseau.
+## Avec Python
+~~~
+print(bin(13))        # 0b1101
+print(int("1101", 2)) # 13
+print(hex(255))       # 0xff
+print(ord("A"))       # 65
+~~~
+@retenir Tout s'écrit avec des 0 et des 1 ; Chaque rang binaire vaut le double du précédent ; Un octet donne 256 valeurs`,
+"1) Convertis 5, 9, 14 et 37 en binaire, puis vérifie avec bin() en Python. 2) Convertis 10110 et 1111 en décimal. 3) Écris ton prénom en codes ASCII avec ord().",
+["Que vaut 1010 en décimal ?|10|12|5|8 + 0 + 2 + 0 = 10.","Comment s'écrit 5 en binaire ?|101|110|11|5 = 4 + 1, donc 101.","Combien de valeurs un octet peut-il représenter ?|256|8|100|Huit bits donnent 2 à la puissance 8, soit 256 valeurs.","Que vaut F en hexadécimal ?|15|6|16|Les chiffres hexadécimaux vont de 0 à 9 puis A à F : F vaut 15.","À quoi correspond la valeur ASCII 65 ?|La lettre A|Le chiffre 6|Le symbole #|Dans la table ASCII, les majuscules commencent à 65.","Pourquoi l'hexadécimal est-il pratique ?|Chaque chiffre représente 4 bits|Il est plus petit que le décimal|Il est inventé pour les téléphones|Il raccourcit l'écriture des longs nombres binaires."]),
+L("b21", "Logique et algorithmes : penser comme un programmeur", 50, R`## Qu'est-ce qu'un algorithme ?
+Un algorithme est une suite d'instructions précises qui résout un problème. Une recette de cuisine est un algorithme. Un ordinateur exécute exactement ce qu'on lui dit, ni plus ni moins.
+## Les trois briques
+@cartes Séquence = les instructions s'exécutent l'une après l'autre ; Condition = on choisit selon une situation (si, sinon) ; Boucle = on répète tant qu'il le faut
+## Un exemple en langage simple
+Problème : dire si un nombre est pair.
+~~~
+Lire n
+Si n divisé par 2 a pour reste 0
+    Afficher "pair"
+Sinon
+    Afficher "impair"
+~~~
+Cette façon d'écrire sans langage précis s'appelle du pseudo-code.
+@flux Lire n > Reste de n / 2 égal 0 ? > Oui : pair > Non : impair
+## Les variables
+Une variable est une boîte qui porte un nom et contient une valeur : total, age, prix.
+## Une boucle : additionner de 1 à 5
+~~~
+total = 0
+Pour i de 1 à 5
+    total = total + i
+Afficher total
+~~~
+## Dérouler à la main
+Pour vérifier un algorithme, on suit chaque étape dans un tableau.
+@table | i | total ; départ | 0 ; 1 | 1 ; 2 | 3 ; 3 | 6 ; 4 | 10 ; 5 | 15
+## Décomposer un problème
+@flux Comprendre > Découper > Écrire les étapes > Tester sur papier > Corriger
+Face à un gros problème, découpe-le en petits morceaux. Résous chaque morceau puis assemble.
+## En Python
+~~~
+total = 0
+for i in range(1, 6):
+    total = total + i
+print(total)
+~~~
+## Les erreurs de logique
+- Oublier un cas : que se passe-t-il si n vaut 0 ?
+- Une boucle qui ne s'arrête jamais
+- Une condition à l'envers
+@retenir Un algorithme est une suite d'étapes précises ; Les trois briques sont séquence, condition et boucle ; On teste sur papier avant de coder`,
+"Écris en pseudo-code, puis dessine avec un organigramme, un algorithme qui : 1) donne le plus grand de trois nombres ; 2) calcule la factorielle de n ; 3) dit si une personne est majeure. Déroule chacun à la main avec un tableau.",
+["Qu'est-ce qu'un algorithme ?|Une suite d'instructions précises pour résoudre un problème|Un virus|Un type de câble|Il décrit les étapes exactes pour obtenir un résultat.","Quelle brique permet de répéter des instructions ?|La boucle|La condition|La variable|La boucle exécute les mêmes instructions plusieurs fois.","Quel est le dernier total de la boucle de 1 à 5 ?|15|5|10|1 + 2 + 3 + 4 + 5 = 15.","À quoi sert le pseudo-code ?|Écrire un algorithme sans langage précis|Lancer un programme|Réparer un PC|On réfléchit à la logique avant de choisir un langage.","Pourquoi dérouler un algorithme à la main ?|Pour repérer les erreurs avant de coder|Pour ralentir|Pour copier un programme|Le tableau montre la valeur de chaque variable à chaque étape.","Face à un problème difficile, on…|le découpe en petits problèmes|abandonne|écrit tout d'un coup|Chaque petit morceau est plus simple à résoudre et à tester."]),
+L("b22", "Le terminal Windows pour débutants", 45, R`## Pourquoi un terminal ?
+Un terminal est une fenêtre où l'on tape des commandes. C'est plus rapide pour certaines tâches et indispensable pour programmer, installer des outils et administrer des machines.
+## L'ouvrir
+Clic droit sur Démarrer, puis Terminal (ou PowerShell). Tu vois une ligne qui se termine par [[>]] : c'est l'invite de commande. Elle indique le dossier où tu te trouves.
+## Les commandes de base
+@table | Commande | Effet ; dir | lister le contenu du dossier ; cd nom | entrer dans un dossier ; cd .. | remonter d'un niveau ; mkdir nom | créer un dossier ; cls | effacer l'écran ; type fichier.txt | afficher un fichier ; copy a.txt b.txt | copier un fichier ; del fichier.txt | supprimer un fichier ; ipconfig | afficher la configuration réseau
+## Se déplacer
+~~~
+cd Documents
+mkdir formation
+cd formation
+dir
+cd ..
+~~~
+@flux cd Documents > mkdir formation > cd formation > dir > cd ..
+## Les astuces qui font gagner du temps
+- La touche Tab complète les noms de dossiers
+- La flèche haut rappelle la commande précédente
+- Un chemin avec des espaces se met entre guillemets : cd "Mes documents"
+- Ctrl + C arrête une commande qui tourne
+## Chemins absolus et relatifs
+Un chemin absolu part de la racine : [[C:\Users\Amina\Documents]]. Un chemin relatif part du dossier courant : [[formation\notes.txt]].
+## Prudence
+! La commande del supprime sans passer par la Corbeille. Lis toujours le nom du fichier avant d'appuyer sur Entrée.
+## Aide
+~~~
+help
+help dir
+dir /?
+~~~
+@retenir L'invite montre ton dossier courant ; Tab complète les noms ; del efface définitivement`,
+"Dans ton dossier Documents, crée formation, puis dedans tp1 et tp2. Crée un fichier notes.txt (avec le Bloc-notes), copie-le dans tp2 avec copy, affiche son contenu avec type, puis supprime la copie avec del.",
+["Quelle commande liste le contenu d'un dossier ?|dir|cd|cls|dir affiche les fichiers et sous-dossiers du dossier courant.","Comment remonter d'un dossier ?|cd ..|cd up|back|Les deux points désignent le dossier parent.","Que fait mkdir projets ?|Crée un dossier projets|Efface projets|Ouvre projets|mkdir veut dire make directory.","À quoi sert la touche Tab ?|Compléter automatiquement un nom|Fermer le terminal|Effacer l'écran|Elle gagne du temps et évite les fautes de frappe.","Pourquoi être prudent avec del ?|Il supprime sans passer par la Corbeille|Il est lent|Il ouvre un site|Un fichier supprimé ainsi ne se restaure pas simplement.","Comment arrêter une commande qui tourne ?|Ctrl + C|Ctrl + V|Alt + Tab|Ctrl + C envoie un signal d'interruption à la commande en cours."]),
+L("b23", "Formats de fichiers et compression", 40, R`## Pourquoi tant de formats ?
+Chaque type de contenu est stocké d'une façon adaptée. Le format est indiqué par l'extension.
+@table | Type | Formats courants ; Texte | .txt, .docx, .pdf ; Image | .jpg, .png, .gif, .svg ; Son | .mp3, .wav ; Vidéo | .mp4, .mkv ; Compressé | .zip, .rar, .7z ; Programme | .exe, .msi, .apk
+## Les images
+@cartes JPG = photos, petite taille mais avec perte de qualité ; PNG = bonne qualité, fond transparent possible ; GIF = petites animations ; SVG = dessin vectoriel qui s'agrandit sans flou
+## Avec ou sans perte
+Une compression avec perte (JPG, MP3, MP4) supprime des détails que l'œil ou l'oreille remarquent peu : le fichier devient léger. Une compression sans perte (PNG, ZIP, FLAC) garde tout.
+## Le ZIP
+Un fichier ZIP rassemble plusieurs fichiers en un seul et réduit leur taille. Clic droit, Compresser vers un fichier ZIP. Pour extraire : clic droit, Extraire tout.
+@flux Plusieurs fichiers > Compresser > Un seul ZIP > Envoyer > Extraire
+## Pourquoi c'est utile ?
+- Envoyer un dossier entier par e-mail ou messagerie
+- Gagner de la place et du temps de transfert
+- Protéger un envoi avec un mot de passe (selon le logiciel)
+## Les fichiers dangereux
+Les extensions .exe, .bat, .vbs, .js, .scr peuvent exécuter du code. Un ZIP inconnu peut en contenir. Un document Office qui demande d'activer les macros est suspect.
+! Ouvre un fichier reçu seulement si tu connais l'expéditeur et si tu attendais ce fichier.
+## Convertir un format
+Pour passer d'un format à un autre, utilise « Enregistrer sous » ou un outil de conversion fiable. Évite les sites inconnus pour des fichiers personnels.
+@retenir Le format dépend du contenu ; Avec perte rend léger, sans perte garde tout ; Un ZIP inconnu peut cacher un programme`,
+"Prends cinq fichiers de types différents (photo, texte, PDF, son, vidéo). Note leur taille, compresse-les en ZIP, compare les tailles avant et après et dis lesquels se réduisent le moins, et pourquoi.",
+["Quel format convient aux photos légères ?|JPG|SVG|EXE|JPG compresse fortement avec une petite perte de qualité.","Quel format garde la transparence ?|PNG|JPG|MP3|PNG accepte un fond transparent et ne perd pas de qualité.","Que fait un fichier ZIP ?|Il rassemble et compresse des fichiers|Il efface les fichiers|Il lance un jeu|Un seul fichier est plus facile à envoyer.","Que signifie compression avec perte ?|Des détails peu visibles sont supprimés|Tout est conservé|Le fichier est chiffré|La taille baisse beaucoup, mais on ne retrouve pas l'original exact.","Quelle extension est la plus risquée ?|.exe|.txt|.png|Un .exe est un programme : il peut contenir un virus.","Quel format s'agrandit sans devenir flou ?|SVG|JPG|GIF|SVG décrit des formes par des calculs, pas par des pixels."]),
+L("b24", "Chercher et vérifier l'information en ligne", 40, R`## Savoir chercher
+Un moteur de recherche trouve des pages qui contiennent tes mots. Mieux tu choisis tes mots, meilleurs sont les résultats.
+## Les astuces
+@table | Astuce | Exemple ; Phrase exacte | "erreur 0x80070005" ; Exclure un mot | python -serpent ; Chercher sur un site | site:wikipedia.org binaire ; Type de fichier | cours python filetype:pdf
+- Utilise des mots-clés plutôt qu'une longue phrase
+- Cherche en anglais pour les sujets techniques : il y a beaucoup plus de ressources
+- Copie le message d'erreur exact quand tu as un problème
+## Reconnaître une bonne source
+@cartes Auteur = qui écrit et connaît-il le sujet ; Date = l'information est-elle récente ; Preuves = cite-t-il ses sources ; Intérêt = vend-il quelque chose
+## Vérifier une information
+@flux Lire > Chercher une autre source > Comparer > Conclure
+- Une information importante se vérifie dans au moins deux sources indépendantes
+- Une image peut être trompeuse : cherche son origine avec la recherche d'image inversée
+- Méfie-toi des titres qui font peur ou qui promettent un miracle
+## Les publicités et faux résultats
+Les premiers résultats sont parfois des publicités. En cherchant un logiciel, certains faux sites copient le vrai. Vérifie l'adresse avant de télécharger.
+## Les intelligences artificielles
+Un assistant IA est utile mais peut se tromper et inventer. Vérifie les faits importants, ne lui donne jamais de mots de passe ni de données privées.
+## Les bonnes habitudes
+- Note la source de ce que tu apprends
+- Reformule avec tes mots au lieu de copier
+- Teste ce que tu lis : en informatique, la pratique confirme
+@retenir Choisis des mots-clés précis ; Compare au moins deux sources ; Une publicité n'est pas un résultat neutre`,
+"1) Trouve en trois recherches comment afficher les extensions de fichiers sous Windows, en notant à chaque fois la source. 2) Cherche une même information dans deux sources et compare-les. 3) Écris la liste de tes cinq sites de confiance pour apprendre.",
+["Que fait un mot entre guillemets dans une recherche ?|Il cherche l'expression exacte|Il efface le mot|Il traduit le mot|Les guillemets demandent la phrase telle quelle.","Que fait le signe moins devant un mot ?|Il exclut ce mot des résultats|Il le met en gras|Il l'ajoute|python -serpent cherche le langage et pas l'animal.","Combien de sources pour une information importante ?|Au moins deux indépendantes|Une seule|Aucune|Deux sources qui se confirment rendent l'erreur moins probable.","Pourquoi se méfier des premiers résultats ?|Ce sont parfois des publicités|Ils sont toujours faux|Ils sont trop vieux|Les publicités ressemblent aux résultats mais cherchent à vendre ou à tromper.","Que faire avec une réponse d'IA ?|La vérifier pour les faits importants|La croire toujours|La publier sans lire|Une IA peut se tromper ou inventer des informations.","Que faire d'un message d'erreur ?|Le copier exactement dans la recherche|L'ignorer|Le réécrire de mémoire|Le texte exact permet de trouver des gens qui ont eu le même problème."]),
+L("b25", "Comment fonctionne un site web", 50, R`## Le dialogue client et serveur
+Quand tu ouvres un site, ton navigateur (le client) demande une page à un ordinateur distant (le serveur), qui répond.
+@flux Navigateur > Demande > Serveur > Réponse > Page affichée
+## L'adresse d'un site
+~~~
+https://www.exemple.com/cours/python.html
+~~~
+@cartes https = le protocole, sécurisé ; www.exemple.com = le nom de domaine, qui mène au serveur ; /cours/python.html = le chemin de la page demandée
+## Du nom à la page
+Le DNS transforme le nom de domaine en adresse IP. Le navigateur se connecte au serveur à cette adresse et demande la page.
+## Les trois langages du web
+@table | Langage | Rôle ; HTML | la structure et le contenu ; CSS | l'apparence : couleurs, tailles, mise en page ; JavaScript | le comportement : clics, calculs, animations
+## Un premier fichier HTML
+Crée un fichier [[page.html]] avec le Bloc-notes et ouvre-le dans un navigateur :
+~~~
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Ma première page</title>
+  <style>
+    body { font-family: sans-serif; background: #eef3ff; }
+    h1 { color: #2457c5; }
+  </style>
+</head>
+<body>
+  <h1>Bonjour</h1>
+  <p>Ceci est ma première page.</p>
+  <button onclick="alert('Bravo !')">Clique</button>
+</body>
+</html>
+~~~
+## Les balises
+Une balise ouvre et ferme un élément : [[<p>texte</p>]]. Les balises courantes : h1 à h6 pour les titres, p pour un paragraphe, a pour un lien, img pour une image, ul et li pour une liste.
+## Héberger un site
+Pour que d'autres le voient, il faut le mettre sur un serveur. Un hébergement gratuit existe pour les sites statiques, comme GitHub Pages.
+## Ce que voit un visiteur
+Dans le navigateur, la touche F12 ouvre les outils de développement : tu peux voir le code d'une page. Regarder est permis, modifier le site des autres ne l'est pas.
+@retenir Le navigateur est le client, le site est sur un serveur ; HTML structure, CSS décore, JavaScript anime ; F12 permet d'observer le code d'une page`,
+"Crée page.html avec un titre, deux paragraphes, une liste de trois éléments, un lien vers un site de ton choix et un bouton. Change deux couleurs avec CSS. Ouvre ensuite F12 sur ton site préféré et repère le titre de la page dans le code.",
+["Qui envoie la page au navigateur ?|Le serveur|Le clavier|L'imprimante|Le navigateur demande, le serveur répond.","Quel langage définit la structure d'une page ?|HTML|CSS|PNG|Les balises HTML décrivent les titres, paragraphes, liens et images.","Quel langage définit l'apparence ?|CSS|HTML|SQL|CSS fixe les couleurs, tailles et positions.","Dans https://exemple.com/page.html, que désigne exemple.com ?|Le nom de domaine|Le protocole|Le fichier|Le domaine est le nom qui mène au serveur.","À quoi sert JavaScript ?|Rendre la page interactive|Réparer le disque|Brancher un câble|Il réagit aux clics et peut modifier la page.","Que montre la touche F12 ?|Les outils pour observer le code de la page|Un virus|Le mot de passe|Les outils de développement permettent d'inspecter une page."]),
+L("b26", "Git et GitHub pour débuter", 55, R`## À quoi sert Git ?
+Git est un outil qui enregistre l'historique d'un projet : chaque version est conservée, on peut revenir en arrière et travailler à plusieurs sans écraser le travail des autres. GitHub est un site qui héberge les projets Git en ligne.
+@flux Modifier > Ajouter > Valider > Envoyer
+## Installer Git
+Télécharge Git sur git-scm.com et installe-le. Vérifie dans le terminal :
+~~~
+git --version
+~~~
+Puis donne ton identité, une seule fois :
+~~~
+git config --global user.name "Ton Nom"
+git config --global user.email "toi@exemple.com"
+~~~
+## Un premier projet
+~~~
+mkdir mon-projet
+cd mon-projet
+git init
+~~~
+Crée un fichier, par exemple index.html, puis :
+~~~
+git status
+git add index.html
+git commit -m "Première version de la page"
+git log
+~~~
+@cartes git status = montre ce qui a changé ; git add = prépare des fichiers pour l'enregistrement ; git commit = enregistre une version avec un message ; git log = affiche l'historique
+## Envoyer sur GitHub
+Crée un dépôt vide sur github.com, puis relie ton dossier :
+~~~
+git remote add origin https://github.com/ton-compte/mon-projet.git
+git branch -M main
+git push -u origin main
+~~~
+## Récupérer et mettre à jour
+~~~
+git pull      # récupérer les changements
+git clone adresse    # copier un projet existant
+~~~
+## Les bons messages de commit
+Écris ce que fait la modification : « Ajout du formulaire de contact », pas « truc » ou « modifs ».
+## Ne jamais envoyer de secrets
+Un mot de passe, une clé secrète ou un fichier privé envoyé sur GitHub peut être vu par tous si le dépôt est public, et il reste dans l'historique même après suppression.
+! Utilise un fichier .gitignore pour lister ce qu'il ne faut jamais envoyer.
+## GitHub Pages
+GitHub peut afficher gratuitement un site statique depuis ton dépôt, c'est ce que fait NAJKSOFT_ACADEMY.
+@retenir Un commit est une version enregistrée ; Git travaille sur ton PC et GitHub en ligne ; N'envoie jamais de mot de passe ou de clé secrète`,
+"Crée un dossier de projet avec une page HTML, initialise Git, fais trois commits avec de bons messages, crée un dépôt GitHub et envoie-le. Ajoute ensuite un fichier .gitignore et fais un quatrième commit.",
+["Que fait git commit ?|Enregistre une version avec un message|Supprime le projet|Ouvre GitHub|Un commit est un point de sauvegarde dans l'historique.","Quelle commande prépare un fichier pour le commit ?|git add|git log|git clone|git add place le fichier dans la zone qui sera enregistrée.","Quelle différence entre Git et GitHub ?|Git est l'outil et GitHub est un site qui héberge les projets|Ce sont deux sites|Git est un navigateur|Git fonctionne sur ton PC. GitHub stocke les dépôts en ligne.","Que fait git clone ?|Copie un projet existant sur ton PC|Efface l'historique|Chiffre un dossier|Clone télécharge tout le dépôt avec son historique.","Peut-on mettre un mot de passe dans un dépôt public ?|Non, tout le monde pourrait le voir|Oui, c'est pratique|Seulement la nuit|Même supprimé, il reste dans l'historique du dépôt.","À quoi sert un fichier .gitignore ?|Lister les fichiers qu'on n'envoie pas|Accélérer Git|Créer un site|Il évite d'envoyer des secrets ou des fichiers inutiles."]));
 // Leçons supplémentaires, modules et visuels.
 // Visuels : @flux a > b · @cartes titre = texte ; … · @table a | b ; … · @touches Ctrl+C = Copier ; … · @fiches question = réponse ; … · @retenir a ; …
 const A = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
@@ -1216,11 +1755,11 @@ c3:"@cartes Urgence = on te presse ; Cadeau = trop beau ; Secret = on demande un
 };
 // Modules : chaque liste d'identifiants forme un chapitre
 const MODULES = {
-bases:[["L'ordinateur","b1 b5 b6 b7 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14"],["Réseau et Internet","b4 b12 b13 b16"]],
+bases:[["L'ordinateur","b1 b5 b6 b19 b7 b20 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14 b22 b23"],["Réseau et Internet","b4 b12 b13 b16 b24 b25"],["Penser comme un informaticien","b21 b26"]],
 bureautique:[["Documents","u1 u2 u6 u7"],["Tableur","u3 u4 u8 u9 u10"],["Présentation","u5"]],
 python:[["Démarrer","p1 p2 p3 p4"],["Structurer","p5 p6 p9 p10 p18 p19 p21"],["Aller plus loin","p7 p11 p12 p16 p17 p20 p22 p23 p24 p8 p13 p25"]],
 restauration:[["Diagnostic","r5 r1 r8 r2"],["Système et entretien","r6 r3 r4 r7 r9 r10"]],
-cybersecurite:[["Fondations","c1 c2 c3 c7"],["Défense","c5 c4 c6 c8 c10 c11"]]
+cybersecurite:[["Fondations","c1 c2 c3 c7"],["Réseaux","c12 c4 c14"],["Défense","c5 c6 c16 c15 c8"],["Linux et surveillance","c10 c13 c17"],["Pratique","c11 c18 c20"]]
 };
 for (const [k, mods] of Object.entries(MODULES)) {
   const par = Object.fromEntries(DOMAINES[k].lecons.map(l => [l.id, l]));
