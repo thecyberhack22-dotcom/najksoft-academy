@@ -7,9 +7,9 @@
 <meta name="claude:search" content="Plateforme de formation en informatique en français avec comptes, cours par domaine, travaux pratiques, quiz, points, trophées et certificats. Design bleu avec icônes, adapté au téléphone.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
 <style>
-:root{--bg:#f3f5fa;--card:#fff;--fg:#111c36;--muted:#5a6784;--line:#dbe2f0;--accent:#2457c5;--on:#fff;--soft:#e8eefc;--nuit:#0b1736;--nuit2:#1b3372;--clair:#eef3ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090f1f;--card:#111a31;--fg:#e8edfb;--muted:#99a6c6;--line:#243253;--accent:#85adff;--on:#081128;--soft:#1a2a50;--nuit:#0f1c42;--nuit2:#1d3675;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#090f1f;--card:#111a31;--fg:#e8edfb;--muted:#99a6c6;--line:#243253;--accent:#85adff;--on:#081128;--soft:#1a2a50;--nuit:#0f1c42;--nuit2:#1d3675;color-scheme:dark}
+:root{--err:#c62828;--errbg:#fdeaea;--bg:#f3f5fa;--card:#fff;--fg:#111c36;--muted:#5a6784;--line:#dbe2f0;--accent:#2457c5;--on:#fff;--soft:#e8eefc;--nuit:#0b1736;--nuit2:#1b3372;--clair:#eef3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--err:#ff8a80;--errbg:#3a1820;--bg:#090f1f;--card:#111a31;--fg:#e8edfb;--muted:#99a6c6;--line:#243253;--accent:#85adff;--on:#081128;--soft:#1a2a50;--nuit:#0f1c42;--nuit2:#1d3675;color-scheme:dark}}
+:root[data-theme="dark"]{--err:#ff8a80;--errbg:#3a1820;--bg:#090f1f;--card:#111a31;--fg:#e8edfb;--muted:#99a6c6;--line:#243253;--accent:#85adff;--on:#081128;--soft:#1a2a50;--nuit:#0f1c42;--nuit2:#1d3675;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
 h1,h2,h3,.logo,.chiffre{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.25}
@@ -55,7 +55,10 @@ fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:600;m
 .champ{margin-bottom:12px}.champ>label{font-weight:600;margin-bottom:4px}
 .option{margin-bottom:8px;border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--card)}
 .option:has(input:checked){border-color:var(--accent);background:var(--soft)}
-.juste{border:2px solid var(--accent)}.faux{border:2px dashed var(--muted)}
+.option.juste{border:2px solid var(--accent);background:var(--soft)}.option.faux,.option.faux:has(input:checked){border:2px solid var(--err);background:var(--errbg)}
+.faux>span::after{content:"  ✗ Ta réponse";color:var(--err);font-weight:700}.juste>span::after{content:"  ✓ Bonne réponse";color:var(--accent);font-weight:700}
+.expl{margin:8px 0 0;padding:10px 12px;border-radius:10px;border-left:4px solid var(--err);background:var(--errbg);font-size:.95em}.expl.ok{border-left-color:var(--accent);background:var(--soft)}
+.alerte.err{border-color:var(--err);background:var(--errbg);color:var(--err)}
 .certif{border:3px double var(--accent);text-align:center;padding:30px 18px;border-radius:14px;background:var(--card)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -478,6 +481,548 @@ Mises à jour, pare-feu actif, antivirus, sauvegardes hors ligne.
 "Contrôle la configuration de ton propre routeur et note ce que tu as corrigé.",
 ["Quel chiffrement choisir ?|WPA3 ou WPA2|WEP|Aucun","WPS est à…|désactiver|partager|afficher","Une sauvegarde hors ligne protège contre…|le rançongiciel|la poussière|la pluie","Le mot de passe d'usine…|se change|se garde|s'affiche"])]}
 };
+// Leçons supplémentaires (lot 3). Chargé avant cours2.js, qui les range dans les chapitres (MODULES).
+const A3 = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A3("bases",
+
+L("b16", "Adresse IP et réseau local", 30, R`@flux Appareil > Box > Fournisseur > Internet
+## Qu'est-ce qu'un réseau ?
+Un réseau relie des appareils pour qu'ils échangent des données. Chez toi, la box connecte ton PC, ton téléphone et ta TV : c'est un réseau local.
+## L'adresse IP
+Chaque appareil reçoit une adresse IP, un peu comme une adresse postale. Exemple : [[192.168.1.12]].
+- IP locale : visible seulement dans ton réseau
+- IP publique : celle que voit Internet
+- DNS : l'annuaire qui transforme un nom de site en adresse IP
+## Voir son adresse
+Ouvre le Terminal et tape :
+~~~
+ipconfig
+~~~
+Sous Linux : [[ip a]]. Pour tester la connexion : [[ping google.com]].
+@retenir Une IP identifie un appareil ; Le DNS traduit les noms en adresses ; ipconfig affiche ta configuration`,
+"Ouvre le Terminal, lance ipconfig et note ton adresse IPv4 et la passerelle par défaut (l'adresse de ta box). Lance ensuite ping sur un site et note le temps de réponse.",
+["Que fait le DNS ?|Il traduit un nom de site en adresse IP|Il protège contre les virus|Il augmente la RAM","Quelle commande Windows affiche l'adresse IP ?|ipconfig|showip|netlist","Une adresse comme 192.168.1.12 est…|une IP locale|une IP publique|un mot de passe","Que teste la commande ping ?|Si un appareil répond sur le réseau|La taille du disque|La version de Windows"]),
+);
+
+A3("bureautique",
+L("u10", "Tableur : les graphiques", 30, R`## Pourquoi un graphique ?
+Un graphique rend les chiffres lisibles d'un seul coup d'œil.
+@cartes Colonnes = comparer des catégories ; Courbe = suivre une évolution dans le temps ; Secteurs = montrer des parts d'un total
+## Créer un graphique
+@flux Sélectionner les données > Insérer > Choisir le type > Ajouter un titre
+- Sélectionne aussi les en-têtes pour avoir les légendes
+- Un titre clair dit ce que le graphique montre
+- Trop de couleurs rendent le graphique illisible : reste sobre
+! Ne mets jamais un graphique en secteurs avec plus de cinq parts.`,
+"Crée un tableau des ventes de quatre mois et fais-en un graphique en colonnes avec un titre. Ajoute ensuite une courbe sur les mêmes données.",
+["Quel graphique suit une évolution dans le temps ?|La courbe|Le secteur|Aucun","Pour montrer des parts d'un total, on utilise…|un graphique en secteurs|une courbe|un tableau vide","Pourquoi sélectionner les en-têtes ?|Pour avoir les légendes|Pour agrandir le fichier|Pour effacer les données","Un bon graphique a…|un titre clair|le plus de couleurs possible|aucune légende"]),
+);
+
+A3("python",
+
+
+L("p16", "Lire et écrire du JSON", 35, R`## Un format d'échange
+JSON est un format texte pour stocker des données. Il est utilisé partout : sites web, applications, configuration.
+~~~
+{"nom": "Amina", "age": 19, "langages": ["Python", "HTML"]}
+~~~
+Il ressemble à un dictionnaire Python.
+## Avec Python
+~~~
+import json
+
+donnees = {"nom": "Amina", "points": 120}
+
+with open("profil.json", "w", encoding="utf-8") as f:
+    json.dump(donnees, f, ensure_ascii=False, indent=2)
+
+with open("profil.json", "r", encoding="utf-8") as f:
+    lu = json.load(f)
+print(lu["nom"])
+~~~
+@cartes json.dump = écrit dans un fichier ; json.load = lit depuis un fichier ; json.dumps = transforme en texte ; json.loads = lit un texte JSON
+@retenir JSON stocke des données en texte ; Les clés sont entre guillemets doubles ; with ferme le fichier tout seul`,
+"Enregistre une liste de trois élèves (nom et note) dans eleves.json, puis relis le fichier et affiche la moyenne.",
+["JSON est…|un format texte pour stocker des données|un langage de programmation|un navigateur","Quelle fonction écrit dans un fichier JSON ?|json.dump|json.load|json.open","Les clés JSON s'écrivent avec…|des guillemets doubles|des crochets|des chevrons","Pourquoi utiliser with ?|Le fichier se ferme automatiquement|Le programme va plus vite|Le fichier devient secret"]),
+L("p17", "Récupérer des données sur Internet", 40, R`## Les requêtes HTTP
+Un programme peut demander des données à un serveur, comme un navigateur le fait pour une page. La bibliothèque la plus courante est requests.
+~~~
+pip install requests
+~~~
+## Premier appel
+~~~
+import requests
+
+reponse = requests.get("https://api.github.com")
+print(reponse.status_code)
+print(reponse.json())
+~~~
+@table | Code | Signification ; 200 | Succès ; 404 | Page introuvable ; 403 | Accès refusé ; 500 | Erreur du serveur
+## Les bonnes pratiques
+- Vérifie toujours le code de statut
+- Mets un délai maximal : [[timeout=10]]
+- Respecte les règles d'utilisation du service
+! N'envoie des requêtes qu'à des services que tu as le droit d'utiliser.`,
+"Appelle une API publique de ton choix, affiche le code de statut puis une information tirée du résultat JSON. Gère le cas où la connexion échoue avec try et except.",
+["Quel code indique un succès ?|200|404|500","Que signifie le code 404 ?|Page introuvable|Succès|Accès refusé","Pourquoi mettre un timeout ?|Pour ne pas attendre sans fin|Pour accélérer le serveur|Pour chiffrer la requête","Quelle méthode convertit la réponse en données Python ?|.json()|.print()|.open()"]));
+
+A3("restauration",
+L("r9", "Remplacer la RAM ou le disque", 40, R`## Avant de commencer
+@flux Éteindre > Débrancher > Se décharger > Ouvrir > Remplacer > Tester
+- Éteins le PC et débranche l'alimentation, retire la batterie si possible
+- Touche une partie métallique pour te décharger de l'électricité statique
+- Ne touche pas les contacts dorés des barrettes
+## Changer la RAM
+Vérifie le type compatible (DDR3, DDR4, DDR5) et le nombre d'emplacements. Insère la barrette en biais puis appuie jusqu'au clic.
+## Passer à un SSD
+@cartes Clonage = copie l'ancien disque sur le nouveau ; Installation propre = réinstalle le système sur le nouveau disque ; Boîtier externe = permet de cloner ou de garder l'ancien disque
+@retenir Vérifier la compatibilité avant d'acheter ; Sauvegarder avant tout changement de disque ; Se décharger de l'électricité statique
+! Ne force jamais : une barrette bien orientée entre sans effort excessif.`,
+"Sans rien démonter, trouve avec les informations système le type de RAM, la quantité installée et le type de disque d'un PC. Note ce que tu pourrais améliorer.",
+["Avant d'ouvrir un PC, il faut…|l'éteindre et le débrancher|le laisser allumé|le secouer","Comment se décharger de l'électricité statique ?|En touchant une partie métallique|En soufflant dessus|En le mouillant","Que faut-il vérifier avant d'acheter de la RAM ?|Le type compatible, comme DDR4|La couleur|La marque du clavier","Avant de changer un disque, on doit…|sauvegarder les données|tout débrancher sans rien copier|réinitialiser le BIOS"]),
+L("r10", "Récupérer des fichiers perdus", 35, R`## Que s'est-il passé ?
+@cartes Suppression = le fichier peut souvent revenir de la corbeille ; Formatage rapide = les données existent encore mais l'accès est perdu ; Disque défaillant = des bruits ou des erreurs : il faut cesser de l'utiliser
+## La règle d'urgence
+Dès que tu as perdu des fichiers, arrête d'écrire sur le disque concerné. Chaque nouvelle écriture peut écraser les données récupérables.
+## Les étapes
+@flux Arrêter d'utiliser le disque > Vérifier la corbeille > Historique des versions > Outil de récupération > Atelier spécialisé
+- Corbeille : clic droit puis Restaurer
+- Historique des fichiers : clic droit sur le dossier, Propriétés, Versions précédentes
+- Outil de récupération : à lancer depuis un autre disque, sans installer sur celui à récupérer
+! Un disque qui claque ou ne se détecte plus doit aller chez un spécialiste. Chaque tentative empire la situation.`,
+"Supprime un fichier test, retrouve-le dans la corbeille puis restaure-le. Note ensuite pourquoi il faut éviter d'installer un outil de récupération sur le disque concerné.",
+["Premier réflexe après une perte de fichiers ?|Arrêter d'écrire sur le disque|Installer plein de logiciels|Formater le disque","Où retrouver un fichier supprimé récemment ?|Dans la corbeille|Dans la RAM|Dans le BIOS","Un disque qui fait des bruits anormaux doit…|être confié à un spécialiste|être secoué|être formaté","Pourquoi ne pas installer l'outil sur le même disque ?|Il peut écraser les données à récupérer|Il serait trop lent|Il serait interdit"]));
+
+A3("cybersecurite",
+
+L("c10", "La ligne de commande Linux", 40, R`## Le terminal
+Les professionnels de la cybersécurité travaillent souvent en ligne de commande. C'est précis, rapide et automatisable.
+@table | Commande | Rôle ; pwd | Afficher le dossier courant ; ls | Lister les fichiers ; cd dossier | Entrer dans un dossier ; mkdir nom | Créer un dossier ; cat fichier | Afficher un fichier ; grep mot fichier | Chercher un mot
+## Les droits
+Chaque fichier a des droits de lecture (r), d'écriture (w) et d'exécution (x), pour le propriétaire, le groupe et les autres.
+~~~
+ls -l
+chmod 600 secret.txt
+~~~
+[[chmod 600]] ne laisse l'accès qu'au propriétaire.
+@flux Se placer > Lister > Lire > Chercher
+@retenir Le terminal est précis et automatisable ; Les droits limitent qui lit, écrit ou exécute ; Travaille sur ta propre machine ou un laboratoire autorisé
+! Dans un terminal, une commande destructrice s'exécute sans confirmation. Relis avant de valider.`,
+"Dans un terminal Linux (ou WSL), crée un dossier labo, un fichier notes.txt, écris dedans une ligne puis affiche-la. Change ses droits pour que toi seul puisses le lire.",
+["Quelle commande liste les fichiers ?|ls|pwd|cat","Que fait chmod 600 ?|Réserve le fichier à son propriétaire|Supprime le fichier|Rend le fichier public","Quelle commande cherche un mot dans un fichier ?|grep|mkdir|cd","Que signifie la lettre x dans les droits ?|Exécution|Lecture|Suppression"]),
+L("c11", "Sécurité des sites web : les bases", 40, R`## Pourquoi les sites sont attaqués
+Un site reçoit des données de n'importe qui. S'il leur fait trop confiance, un attaquant peut les détourner.
+## Les failles classiques
+@cartes Injection = des données saisies sont prises pour des commandes ; XSS = du code malveillant s'exécute dans le navigateur d'un autre visiteur ; Mot de passe faible = un compte est deviné ; Droits mal contrôlés = un utilisateur accède aux données d'un autre
+## Comment s'en protéger
+@flux Ne jamais faire confiance aux saisies > Valider > Échapper > Limiter les droits > Mettre à jour
+- Valider et nettoyer toutes les données reçues
+- Utiliser des requêtes préparées avec une base de données
+- Protéger les accès avec HTTPS et des règles de sécurité côté serveur
+- Mettre à jour les logiciels
+## Se former légalement
+OWASP publie la liste des risques les plus courants. Pour pratiquer, utilise des laboratoires faits pour cela ou tes propres sites de test.
+! Tester un site qui n'est pas le tien sans autorisation écrite est illégal.`,
+"Choisis un formulaire de ton propre projet (par exemple un formulaire d'inscription). Liste cinq contrôles à faire sur les données saisies et cinq règles d'accès à protéger.",
+["Que provoque une injection ?|Des saisies prises pour des commandes|Un écran noir|Une mise à jour","Que permet une faille XSS ?|Exécuter du code dans le navigateur d'autres visiteurs|Réparer un site|Compresser une image","Comment se protéger des injections ?|Valider les saisies et utiliser des requêtes préparées|Cacher le formulaire|Changer la couleur du site","Où pratiquer légalement ?|Sur ses propres sites ou des laboratoires prévus|Sur le site d'une banque|Sur n'importe quel site"]));
+// Lot 4 : Python approfondi. Le cinquième champ de chaque question est l'explication affichée à la correction.
+const A4 = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A4("python",
+L("p18", "Tuples, ensembles et choix de structure", 45, R`## Quatre structures, quatre usages
+@cartes Liste = suite modifiable et ordonnée ; Tuple = suite ordonnée non modifiable ; Ensemble = éléments uniques sans ordre ; Dictionnaire = paires clé et valeur
+## Le tuple
+Un tuple se crée avec des parenthèses. Une fois créé, on ne peut plus changer ses éléments.
+~~~
+position = (12, 45)
+x, y = position
+print(x, y)
+position[0] = 5   # TypeError : un tuple ne se modifie pas
+~~~
+On l'utilise pour des données qui ne doivent pas changer : des coordonnées, une date, un couple nom et prix. Il permet aussi de renvoyer plusieurs valeurs depuis une fonction.
+## L'ensemble (set)
+Un ensemble ne garde qu'un exemplaire de chaque élément et se moque de l'ordre.
+~~~
+villes = {"Goma", "Butembo", "Goma", "Beni"}
+print(villes)            # trois villes seulement
+villes.add("Bunia")
+print("Goma" in villes)  # True, test très rapide
+~~~
+Les opérations d'ensemble sont très pratiques :
+~~~
+a = {"Python", "HTML", "SQL"}
+b = {"Python", "Java"}
+print(a & b)   # en commun : {'Python'}
+print(a | b)   # réunion
+print(a - b)   # dans a seulement
+~~~
+## Supprimer les doublons d'une liste
+~~~
+notes = [12, 15, 12, 9, 15]
+sans_doublon = list(set(notes))
+~~~
+! Pour garder l'ordre d'origine, utilise [[list(dict.fromkeys(notes))]].
+## Comment choisir ?
+@table | Besoin | Structure ; Suite qui change | liste ; Données fixes | tuple ; Éviter les doublons ou tester l'appartenance | ensemble ; Retrouver par un nom | dictionnaire
+@retenir Un tuple ne se modifie pas ; Un ensemble supprime les doublons ; in est très rapide sur un ensemble ou un dictionnaire`,
+"1) Crée une liste d'au moins dix prénoms avec des doublons, puis affiche le nombre de prénoms différents. 2) Crée deux ensembles de langages connus par deux personnes et affiche ceux qu'elles ont en commun, puis ceux que seule la première connaît. 3) Écris une fonction min_max(liste) qui renvoie un tuple (plus petit, plus grand) et récupère les deux valeurs en une ligne.",
+["Quelle structure ne permet pas de modifier ses éléments ?|Le tuple|La liste|Le dictionnaire|Un tuple est immuable : après sa création, on ne peut ni changer, ni ajouter, ni retirer un élément.","Que contient set([1, 2, 2, 3, 3, 3]) ?|1, 2 et 3 une seule fois chacun|Les six nombres|Seulement le nombre 3|Un ensemble ne garde qu'un exemplaire de chaque élément, donc les doublons disparaissent.","Que donne {1, 2, 3} & {2, 3, 4} ?|{2, 3}|{1, 4}|{1, 2, 3, 4}|Le symbole & donne l'intersection : les éléments présents dans les deux ensembles.","Que fait x, y = (4, 9) ?|x vaut 4 et y vaut 9|x et y valent 4|Cela provoque une erreur|C'est le déballage d'un tuple : chaque variable reçoit l'élément qui est à la même place.","Pour garder les doublons et l'ordre, on choisit…|une liste|un ensemble|un dictionnaire sans clé|Seule la liste garde l'ordre d'insertion et accepte les éléments répétés.","Pour retrouver le prix d'un article par son nom, le mieux est…|un dictionnaire|un tuple|un ensemble|Un dictionnaire associe une clé (le nom) à une valeur (le prix) et la retrouve directement."]),
+L("p19", "Compréhensions de listes et tri", 40, R`## Écrire en une ligne
+Une compréhension de liste construit une nouvelle liste à partir d'une autre, sans boucle de plusieurs lignes.
+~~~
+nombres = [1, 2, 3, 4, 5, 6]
+
+carres = []
+for n in nombres:
+    carres.append(n * n)
+
+carres = [n * n for n in nombres]   # même résultat
+~~~
+@flux Pour chaque élément > Condition éventuelle > Valeur à garder
+## Avec une condition
+~~~
+pairs = [n for n in nombres if n % 2 == 0]
+print(pairs)       # [2, 4, 6]
+~~~
+## Transformer des textes
+~~~
+noms = ["  amina ", "JOSUE", "grace"]
+propres = [n.strip().capitalize() for n in noms]
+print(propres)     # ['Amina', 'Josue', 'Grace']
+~~~
+## Dictionnaires en compréhension
+~~~
+longueurs = {n: len(n) for n in propres}
+~~~
+## Trier
+sorted() renvoie une nouvelle liste triée, sort() trie la liste elle-même.
+~~~
+prix = [15000, 7000, 20000]
+print(sorted(prix))                  # croissant
+print(sorted(prix, reverse=True))    # décroissant
+~~~
+Pour trier selon un critère, on donne une fonction à [[key]] :
+~~~
+clients = [("Amina", 31), ("Josue", 24), ("Grace", 28)]
+par_age = sorted(clients, key=lambda c: c[1])
+~~~
+[[lambda]] crée une petite fonction sans nom, utile pour un usage unique.
+## Quand ne pas l'utiliser
+! Si la ligne devient difficile à lire, écris une vraie boucle. La clarté passe avant la brièveté.
+@retenir Une compréhension crée une liste en une expression ; if filtre les éléments ; sorted ne modifie pas la liste d'origine`,
+"1) À partir d'une liste de dix nombres, crée la liste de leurs doubles puis celle des nombres supérieurs à 10. 2) Nettoie une liste de noms mal écrits (espaces, majuscules). 3) Trie une liste de tuples (nom, note) par note décroissante et affiche le podium.",
+["Que donne [n * 2 for n in [1, 2, 3]] ?|[2, 4, 6]|[1, 2, 3]|[3, 6, 9]|Pour chaque n, on garde n * 2 : 2, 4 et 6.","Que donne [n for n in [1, 2, 3, 4] if n > 2] ?|[3, 4]|[1, 2]|[2, 3, 4]|Le if ne garde que les éléments plus grands que 2.","Quelle différence entre sorted() et sort() ?|sorted renvoie une nouvelle liste et sort trie la liste d'origine|Aucune|sort renvoie une nouvelle liste et sorted trie l'originale|sorted(liste) laisse la liste intacte et en crée une autre. liste.sort() la modifie sur place.","À quoi sert key dans sorted ?|Choisir le critère de tri|Chiffrer la liste|Donner un mot de passe|La fonction key indique sur quelle valeur de chaque élément comparer.","Que fait sorted([3, 1, 2], reverse=True) ?|[3, 2, 1]|[1, 2, 3]|[2, 1, 3]|reverse=True inverse l'ordre et trie du plus grand au plus petit.","Quand préférer une boucle classique ?|Quand la compréhension devient illisible|Toujours|Jamais|Un code lisible vaut mieux qu'un code court : on n'abuse pas des compréhensions."]),
+L("p21", "Fonctions avancées et portée des variables", 45, R`## Variables locales et globales
+Une variable créée dans une fonction n'existe que dans cette fonction : c'est sa portée.
+~~~
+taux = 0.16          # variable globale
+
+def ttc(prix):
+    total = round(prix * (1 + taux), 2)   # total est locale
+    return total
+
+print(ttc(100))
+print(total)         # NameError : total n'existe qu'à l'intérieur
+~~~
+! Évite de modifier une variable globale depuis une fonction. Passe des paramètres et renvoie des résultats.
+## Paramètres nommés et valeurs par défaut
+~~~
+def facture(client, montant, devise="FC"):
+    return f"{client} doit {montant} {devise}"
+
+print(facture("Amina", 15000))
+print(facture(montant=20, client="Josue", devise="USD"))
+~~~
+## Nombre variable d'arguments
+~~~
+def moyenne(*notes):
+    return sum(notes) / len(notes)
+
+print(moyenne(12, 15, 9))
+~~~
+[[*notes]] rassemble les arguments dans un tuple. De même, [[**options]] rassemble des paramètres nommés dans un dictionnaire.
+## Documenter sa fonction
+~~~
+def moyenne(*notes):
+    """Renvoie la moyenne des notes données."""
+    return sum(notes) / len(notes)
+
+help(moyenne)
+~~~
+## Le piège de la liste par défaut
+~~~
+def ajouter(x, liste=[]):      # à éviter
+    liste.append(x)
+    return liste
+~~~
+La liste par défaut est créée une seule fois et garde les valeurs d'un appel à l'autre. On écrit plutôt :
+~~~
+def ajouter(x, liste=None):
+    if liste is None:
+        liste = []
+    liste.append(x)
+    return liste
+~~~
+@retenir Une variable locale disparaît à la fin de la fonction ; *args reçoit un nombre variable d'arguments ; Ne mets jamais une liste vide comme valeur par défaut`,
+"1) Écris une fonction prix_ttc(prix, taux=0.16) et appelle-la avec et sans le taux. 2) Écris maximum(*valeurs) qui renvoie le plus grand nombre reçu. 3) Ajoute une docstring à chacune et affiche-la avec help().",
+["Où existe une variable créée dans une fonction ?|Seulement dans cette fonction|Partout dans le programme|Dans tous les fichiers|C'est sa portée locale : elle disparaît quand la fonction se termine.","Que fait *notes dans def moyenne(*notes) ?|Rassemble les arguments reçus dans un tuple|Multiplie les notes|Copie une liste|L'étoile permet d'appeler la fonction avec autant d'arguments qu'on veut.","Que renvoie print(facture(montant=5, client='Amina')) si les paramètres sont (client, montant) ?|Le résultat normal, car l'ordre n'importe pas avec des noms|Une erreur|Rien|Avec des arguments nommés, Python associe chaque valeur au bon paramètre.","Pourquoi éviter liste=[] comme valeur par défaut ?|La même liste est réutilisée à chaque appel|C'est interdit par Python|Elle est trop lente|La valeur par défaut est créée une seule fois, donc elle garde les ajouts précédents.","Une docstring sert à…|documenter la fonction|exécuter la fonction|supprimer la fonction|Cette phrase entre triples guillemets explique ce que fait la fonction et apparaît dans help().","Quelle bonne pratique pour une fonction ?|Utiliser des paramètres et renvoyer un résultat|Modifier plein de variables globales|Ne jamais utiliser return|Une fonction qui reçoit ses données en paramètres est plus facile à tester et à réutiliser."]),
+L("p20", "pip et environnements virtuels", 35, R`## Pourquoi un environnement virtuel ?
+Chaque projet peut avoir besoin de bibliothèques différentes, parfois dans des versions différentes. Un environnement virtuel est un dossier isolé qui contient les bibliothèques d'un seul projet.
+@flux Créer > Activer > Installer > Travailler > Figer la liste
+## Créer et activer
+Dans le dossier du projet, ouvre le Terminal :
+~~~
+python -m venv .venv
+~~~
+Active-le :
+~~~
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Linux ou macOS
+source .venv/bin/activate
+~~~
+Le terminal affiche alors [[(.venv)]] au début de la ligne.
+! Si PowerShell refuse, ouvre le Terminal en administrateur et autorise les scripts avec Set-ExecutionPolicy RemoteSigned, ou utilise l'invite de commandes classique.
+## Installer des bibliothèques
+~~~
+pip install requests
+pip list
+pip uninstall requests
+~~~
+## Partager la liste des dépendances
+~~~
+pip freeze > requirements.txt
+pip install -r requirements.txt
+~~~
+Le fichier requirements.txt permet à quelqu'un d'autre de recréer le même environnement en une commande.
+## Bonnes pratiques
+- Un environnement par projet
+- Ne jamais copier le dossier .venv : on le recrée avec requirements.txt
+- Désactive-le avec la commande deactivate
+@retenir venv isole les bibliothèques d'un projet ; requirements.txt liste les dépendances ; deactivate quitte l'environnement`,
+"Crée un dossier tp_pip, un environnement virtuel, installe requests, vérifie avec pip list puis génère requirements.txt. Supprime .venv, recrée-le et réinstalle tout avec pip install -r requirements.txt.",
+["À quoi sert un environnement virtuel ?|Isoler les bibliothèques d'un projet|Accélérer l'ordinateur|Protéger contre les virus|Chaque projet garde ses propres bibliothèques sans gêner les autres.","Quelle commande crée un environnement nommé .venv ?|python -m venv .venv|pip create .venv|python new venv|Le module venv de Python crée le dossier de l'environnement.","Que fait pip freeze > requirements.txt ?|Enregistre la liste des bibliothèques installées|Supprime toutes les bibliothèques|Gèle l'ordinateur|La liste est écrite dans un fichier qu'on peut partager.","Comment recréer l'environnement chez un collègue ?|pip install -r requirements.txt|Copier le dossier .venv|Réinstaller Windows|Le fichier requirements.txt contient les noms et versions à réinstaller.","Que montre (.venv) devant la ligne du terminal ?|L'environnement est activé|Une erreur|Le PC est infecté|C'est l'indicateur que les commandes pip et python utilisent cet environnement.","Quelle commande quitte l'environnement ?|deactivate|exit pip|stop venv|deactivate désactive l'environnement dans le terminal courant."]),
+L("p22", "Les expressions régulières", 45, R`## Chercher un motif
+Une expression régulière décrit la forme d'un texte : un numéro de téléphone, une adresse e-mail, une date... Python les gère avec le module [[re]].
+~~~
+import re
+
+texte = "Contact : +243 894 734 108 ou amina@example.com"
+print(re.findall(r"\d+", texte))
+~~~
+## Les symboles essentiels
+@table | Symbole | Signification ; \d | un chiffre ; \w | une lettre, un chiffre ou _ ; \s | un espace ; . | n'importe quel caractère ; + | un ou plusieurs ; * | zéro ou plusieurs ; ? | zéro ou un ; [a-z] | une lettre minuscule ; ^ et $ | début et fin du texte
+## Les fonctions de re
+@cartes search = trouve la première correspondance ; findall = renvoie toutes les correspondances ; match = vérifie le début du texte ; sub = remplace ce qui correspond ; fullmatch = vérifie tout le texte
+## Valider un code postal ou un numéro
+~~~
+import re
+
+def numero_valide(numero):
+    return re.fullmatch(r"\+243\d{9}", numero) is not None
+
+print(numero_valide("+243894734108"))   # True
+print(numero_valide("0894734108"))      # False
+~~~
+[[\d{9}]] veut dire exactement neuf chiffres.
+## Extraire des morceaux avec les groupes
+~~~
+m = re.search(r"(\d{2})/(\d{2})/(\d{4})", "Né le 05/03/2006")
+if m:
+    jour, mois, annee = m.groups()
+    print(jour, mois, annee)
+~~~
+## Remplacer
+~~~
+print(re.sub(r"\s+", " ", "trop    d'espaces   ici"))
+~~~
+! Préfixe toujours le motif par r devant les guillemets pour que le antislash soit lu tel quel.
+@retenir Une regex décrit la forme d'un texte ; fullmatch valide un texte entier ; Les groupes entre parenthèses extraient des morceaux`,
+"1) Écris une fonction qui vérifie qu'un mot de passe contient au moins une majuscule, un chiffre et huit caractères. 2) Extrais toutes les adresses e-mail d'un texte. 3) Remplace tous les numéros de téléphone d'un message par ***.",
+["Que cherche \\d+ ?|Un ou plusieurs chiffres|Une lettre|Un espace|\\d désigne un chiffre et + veut dire un ou plusieurs.","Quelle fonction renvoie toutes les correspondances ?|findall|search|sub|findall renvoie la liste de tout ce qui correspond au motif.","Pourquoi écrire r devant le motif ?|Pour que le antislash soit pris tel quel|Pour le chiffrer|Pour le rendre plus rapide|Un motif brut évite que Python interprète les antislash.","Que vérifie fullmatch ?|Que tout le texte correspond au motif|Seulement le début|Seulement la fin|fullmatch exige que le motif couvre le texte entier, ce qui convient à la validation.","Que veut dire \\d{9} ?|Exactement neuf chiffres|Neuf lettres|Au moins neuf chiffres|Le nombre entre accolades fixe le nombre de répétitions.","Que fait re.sub(r'\\s+', ' ', texte) ?|Remplace les suites d'espaces par un seul espace|Supprime tous les mots|Compte les espaces|sub remplace ce qui correspond au motif par le texte donné."]),
+L("p23", "Bases de données avec SQLite", 60, R`## Pourquoi une base de données ?
+Un fichier JSON suffit pour un petit projet. Quand les données grossissent, il faut les chercher, les trier et les relier vite : on utilise une base de données. SQLite est livrée avec Python et tient dans un seul fichier.
+@flux Connexion > Curseur > Requête SQL > Valider > Fermer
+## Créer une table
+~~~
+import sqlite3
+
+connexion = sqlite3.connect("atelier.db")
+curseur = connexion.cursor()
+curseur.execute("""
+    CREATE TABLE IF NOT EXISTS reparations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        client TEXT NOT NULL,
+        panne TEXT,
+        prix INTEGER
+    )
+""")
+connexion.commit()
+~~~
+## Ajouter des données
+Utilise toujours des points d'interrogation, jamais du texte collé dans la requête :
+~~~
+curseur.execute(
+    "INSERT INTO reparations (client, panne, prix) VALUES (?, ?, ?)",
+    ("Amina", "Écran cassé", 45000)
+)
+connexion.commit()
+~~~
+! Coller les saisies dans la requête avec un f-string ouvre la porte aux injections SQL.
+## Lire des données
+~~~
+curseur.execute("SELECT client, prix FROM reparations WHERE prix > ? ORDER BY prix DESC", (10000,))
+for ligne in curseur.fetchall():
+    print(ligne)
+~~~
+## Modifier et supprimer
+~~~
+curseur.execute("UPDATE reparations SET prix = ? WHERE id = ?", (50000, 1))
+curseur.execute("DELETE FROM reparations WHERE id = ?", (1,))
+connexion.commit()
+~~~
+## Les mots SQL à connaître
+@cartes SELECT = lire des lignes ; INSERT = ajouter une ligne ; UPDATE = modifier ; DELETE = supprimer ; WHERE = filtrer ; ORDER BY = trier
+## Fermer proprement
+~~~
+connexion.close()
+~~~
+@retenir SQLite stocke tout dans un fichier ; commit enregistre les changements ; Les points d'interrogation protègent des injections`,
+"Crée atelier.db avec une table clients (nom, téléphone). Ajoute cinq clients, affiche-les triés par nom, modifie un numéro puis supprime un client. Tout doit passer par des requêtes avec points d'interrogation.",
+["Quel module Python gère SQLite ?|sqlite3|sqlbase|database|Le module sqlite3 est fourni avec Python.","Que fait connexion.commit() ?|Enregistre les changements dans la base|Supprime la base|Ferme Python|Sans commit, les modifications ne sont pas écrites définitivement.","Quelle instruction lit des lignes ?|SELECT|INSERT|DELETE|SELECT interroge la table et renvoie les lignes demandées.","Pourquoi utiliser des points d'interrogation ?|Pour éviter les injections SQL|Pour aller plus vite|Pour afficher le résultat|La base traite les valeurs comme des données et non comme du code SQL.","Que fait WHERE prix > 10000 ?|Garde seulement les lignes dont le prix dépasse 10000|Trie par prix|Supprime les lignes|WHERE filtre les lignes selon une condition.","Quel risque pour UPDATE ou DELETE sans WHERE ?|Toutes les lignes sont modifiées ou supprimées|Rien ne se passe|Une erreur d'affichage|Sans condition, la commande s'applique à toute la table."]),
+L("p24", "Tester son code", 40, R`## Pourquoi tester ?
+Un test est un petit programme qui vérifie qu'une fonction donne le bon résultat. Quand tu modifies ton code, les tests te disent tout de suite si tu as cassé quelque chose.
+## assert, le test le plus simple
+~~~
+def ttc(prix, taux=0.16):
+    return round(prix * (1 + taux), 2)
+
+assert ttc(100) == 116
+assert ttc(0) == 0
+print("Tous les tests passent")
+~~~
+Si une condition est fausse, Python s'arrête avec une AssertionError.
+## unittest
+Python fournit un module de tests complet :
+~~~
+import unittest
+
+def moyenne(notes):
+    if not notes:
+        raise ValueError("liste vide")
+    return sum(notes) / len(notes)
+
+class TestMoyenne(unittest.TestCase):
+    def test_normal(self):
+        self.assertEqual(moyenne([10, 20]), 15)
+
+    def test_vide(self):
+        with self.assertRaises(ValueError):
+            moyenne([])
+
+if __name__ == "__main__":
+    unittest.main()
+~~~
+Lance le fichier avec [[python test_moyenne.py]].
+@flux Écrire le test > Le voir échouer > Écrire le code > Le voir passer
+## Que tester ?
+- Un cas normal
+- Les cas limites : zéro, liste vide, très grand nombre
+- Les erreurs prévues
+@cartes assertEqual = vérifie l'égalité ; assertTrue = vérifie qu'une condition est vraie ; assertRaises = vérifie qu'une erreur est bien levée
+@retenir Un test vérifie un résultat attendu ; Teste aussi les cas limites ; Relance tous les tests après chaque modification`,
+"Écris une fonction est_majeur(age) puis cinq tests : un cas normal, l'âge limite 18, zéro, un âge négatif et un texte. Corrige la fonction jusqu'à ce que tout passe.",
+["À quoi sert un test ?|Vérifier qu'une fonction donne le bon résultat|Rendre le code plus joli|Réduire la taille du fichier|Il compare le résultat obtenu avec le résultat attendu.","Que lève assert 2 + 2 == 5 ?|Une AssertionError|Un SyntaxError|Rien|Quand la condition est fausse, assert arrête le programme avec cette erreur.","Quel module de tests est fourni avec Python ?|unittest|testing|checker|unittest permet d'écrire des classes de tests et de les lancer.","Que vérifie assertRaises ?|Qu'une erreur attendue est bien levée|Que le code est rapide|Que le fichier existe|On teste aussi les erreurs : la fonction doit refuser les mauvaises données.","Qu'appelle-t-on un cas limite ?|Une valeur extrême comme 0 ou une liste vide|Une erreur de frappe|Une boucle infinie|Les bogues se cachent souvent aux limites.","Quand relancer les tests ?|Après chaque modification du code|Jamais|Une fois par an|Les relancer souvent révèle tout de suite une régression."]),
+L("p25", "Projet guidé : carnet de contacts en ligne de commande", 120, R`## Cahier des charges
+Tu vas écrire un programme de gestion de contacts qui enregistre ses données dans un fichier JSON. Il utilise tout ce que tu as appris : fonctions, dictionnaires, fichiers, erreurs, tri et expressions régulières.
+@flux Menu > Choix > Fonction > Sauvegarde > Retour au menu
+## Fonctionnalités
+- Ajouter un contact : nom, téléphone, e-mail
+- Afficher tous les contacts, triés par nom
+- Rechercher par nom
+- Modifier ou supprimer un contact
+- Valider le téléphone et l'e-mail avec re
+## Étape 1 : le stockage
+~~~
+import json
+from pathlib import Path
+
+FICHIER = Path("contacts.json")
+
+def charger():
+    if not FICHIER.exists():
+        return []
+    with open(FICHIER, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def sauvegarder(contacts):
+    with open(FICHIER, "w", encoding="utf-8") as f:
+        json.dump(contacts, f, ensure_ascii=False, indent=2)
+~~~
+## Étape 2 : la validation
+~~~
+import re
+
+def email_valide(texte):
+    return re.fullmatch(r"[\w.+-]+@[\w-]+\.[\w.]+", texte) is not None
+
+def telephone_valide(texte):
+    return re.fullmatch(r"\+?\d{9,13}", texte) is not None
+~~~
+## Étape 3 : ajouter et rechercher
+~~~
+def ajouter(contacts):
+    nom = input("Nom : ").strip()
+    tel = input("Téléphone : ").strip()
+    mail = input("E-mail : ").strip()
+    if not nom:
+        print("Le nom est obligatoire.")
+        return
+    if not telephone_valide(tel) or not email_valide(mail):
+        print("Téléphone ou e-mail invalide.")
+        return
+    contacts.append({"nom": nom, "tel": tel, "mail": mail})
+    sauvegarder(contacts)
+    print("Contact ajouté.")
+
+def chercher(contacts):
+    mot = input("Nom à chercher : ").strip().lower()
+    trouves = [c for c in contacts if mot in c["nom"].lower()]
+    for c in sorted(trouves, key=lambda c: c["nom"].lower()):
+        print(c["nom"], "-", c["tel"], "-", c["mail"])
+    if not trouves:
+        print("Aucun résultat.")
+~~~
+## Étape 4 : le menu
+~~~
+def menu():
+    contacts = charger()
+    while True:
+        print("1 Ajouter  2 Chercher  3 Quitter")
+        choix = input("Choix : ").strip()
+        if choix == "1":
+            ajouter(contacts)
+        elif choix == "2":
+            chercher(contacts)
+        elif choix == "3":
+            break
+        else:
+            print("Choix inconnu.")
+
+if __name__ == "__main__":
+    menu()
+~~~
+## À toi d'ajouter
+- L'affichage de tous les contacts
+- La modification et la suppression
+- Une fonction de tests pour email_valide et telephone_valide
+## Vérification finale
+Ton programme gère un fichier absent, une saisie vide et un mauvais choix de menu sans planter. Il ne contient que des données fictives.
+@retenir Découpe le programme en petites fonctions ; Valide toutes les saisies ; Teste chaque fonction avant de passer à la suivante`,
+"Réalise le projet complet dans un dossier contacts, avec un environnement virtuel. Ajoute l'affichage de tous les contacts, la modification, la suppression et une suite de tests unittest. Utilise uniquement des contacts fictifs.",
+["Pourquoi séparer charger() et sauvegarder() ?|Chaque fonction a une seule tâche, donc elle se teste facilement|Pour agrandir le programme|C'est obligatoire en Python|Des petites fonctions précises sont plus faciles à comprendre, tester et réutiliser.","Que renvoie charger() si le fichier n'existe pas ?|Une liste vide|Une erreur|None|Au premier lancement, il n'y a encore aucun contact : le programme doit démarrer quand même.","À quoi sert re.fullmatch dans la validation ?|Vérifier que toute la saisie respecte le format|Chercher dans un fichier|Trier les contacts|fullmatch accepte seulement un texte entièrement conforme au motif.","Comment trier les contacts sans tenir compte des majuscules ?|sorted avec key=lambda c: c['nom'].lower()|Les supprimer|Les mettre dans un tuple|La clé de tri transforme chaque nom en minuscules pour la comparaison.","Pourquoi mettre if __name__ == '__main__' ?|Pour lancer le menu seulement quand le fichier est exécuté directement|Pour accélérer|Pour cacher le code|Ainsi le fichier peut aussi être importé dans les tests sans lancer le menu.","Quelles données utiliser pour tes essais ?|Des contacts fictifs|Les contacts de vrais clients|Ceux de ta famille sans demander|Les données personnelles se protègent : on teste avec de fausses données."]));
 // Leçons supplémentaires, modules et visuels.
 // Visuels : @flux a > b · @cartes titre = texte ; … · @table a | b ; … · @touches Ctrl+C = Copier ; … · @fiches question = réponse ; … · @retenir a ; …
 const A = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
@@ -671,11 +1216,11 @@ c3:"@cartes Urgence = on te presse ; Cadeau = trop beau ; Secret = on demande un
 };
 // Modules : chaque liste d'identifiants forme un chapitre
 const MODULES = {
-bases:[["L'ordinateur","b1 b5 b6 b7 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14"],["Réseau et Internet","b4 b12 b13"]],
-bureautique:[["Documents","u1 u2 u6 u7"],["Tableur","u3 u4 u8 u9"],["Présentation","u5"]],
-python:[["Démarrer","p1 p2 p3 p4"],["Structurer","p5 p6 p9 p10"],["Aller plus loin","p7 p11 p12 p8 p13"]],
-restauration:[["Diagnostic","r5 r1 r8 r2"],["Système et entretien","r6 r3 r4 r7"]],
-cybersecurite:[["Fondations","c1 c2 c3 c7"],["Défense","c5 c4 c6 c8"]]
+bases:[["L'ordinateur","b1 b5 b6 b7 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14"],["Réseau et Internet","b4 b12 b13 b16"]],
+bureautique:[["Documents","u1 u2 u6 u7"],["Tableur","u3 u4 u8 u9 u10"],["Présentation","u5"]],
+python:[["Démarrer","p1 p2 p3 p4"],["Structurer","p5 p6 p9 p10 p18 p19 p21"],["Aller plus loin","p7 p11 p12 p16 p17 p20 p22 p23 p24 p8 p13 p25"]],
+restauration:[["Diagnostic","r5 r1 r8 r2"],["Système et entretien","r6 r3 r4 r7 r9 r10"]],
+cybersecurite:[["Fondations","c1 c2 c3 c7"],["Défense","c5 c4 c6 c8 c10 c11"]]
 };
 for (const [k, mods] of Object.entries(MODULES)) {
   const par = Object.fromEntries(DOMAINES[k].lecons.map(l => [l.id, l]));
@@ -686,7 +1231,7 @@ const CFG = window.CONFIG || {};
 const EN_LIGNE = Boolean(CFG.apiKey && CFG.projectId);
 // Récupération par e-mail : désactivée par défaut. Pour l'activer, ajoute recuperation: true dans config.js.
 const RECUP = EN_LIGNE && CFG.recuperation === true;
-const MSG_CONN = "Nom d'utilisateur" + (RECUP ? " (ou e-mail)" : "") + " ou mot de passe incorrect." + (RECUP ? " Si tu as lié un e-mail, connecte-toi avec lui." : "");
+const MSG_CONN = "Compte non reconnu. Vérifie ton nom d'utilisateur" + (RECUP ? " (ou e-mail)" : "") + " et ton mot de passe." + (RECUP ? " Si tu as lié un e-mail, connecte-toi avec lui." : "");
 let jeton = null, minuterie = null, etatSync = "";
 const FAUX = "@najksoft-academy.example";
 const lie = c => Boolean(c.email) && !c.email.endsWith(FAUX);
@@ -865,6 +1410,73 @@ async function supprimerEnLigne() {
   } catch (e) { montrerSync("Suppression impossible : " + e.message + " Déconnecte-toi puis reconnecte-toi."); }
 }
 addEventListener("online", () => envoyerEnLigne());
+// Explications affichées après correction du quiz. Une phrase par question, dans l'ordre du quiz de chaque leçon.
+const EXPL = {
+b1:["La RAM est une mémoire temporaire : elle a besoin de courant pour garder son contenu. Le disque et la clé USB conservent les données hors tension.","Windows est le logiciel qui fait le lien entre toi, les programmes et le matériel : c'est un système d'exploitation.","Les fichiers sont gardés durablement sur le disque (SSD ou HDD). Le processeur calcule, l'écran affiche.","Le menu du système ferme proprement les programmes et enregistre les données. Couper le courant peut abîmer des fichiers."],
+b5:["La carte mère est la grande carte sur laquelle tous les composants se branchent : c'est elle qui les relie.","Le processeur exécute les instructions et fait les calculs. Les photos se stockent sur le disque.","Un SSD n'a pas de pièce mécanique et lit les données bien plus vite qu'un disque dur ou un CD.","Le ventilateur et le dissipateur évacuent la chaleur du processeur. La RAM et le clavier ne refroidissent rien.","Quand tu lances un programme, il est copié du stockage vers la RAM, où le processeur le trouve rapidement."],
+b6:["Le scanner envoie une image vers l'ordinateur : c'est un périphérique d'entrée.","L'imprimante reçoit des données de l'ordinateur et les sort sur papier : c'est une sortie.","L'écran tactile affiche (sortie) et reçoit tes doigts (entrée) : il fait les deux.","Le micro capte ta voix et l'envoie au PC. Afficher et imprimer sont des sorties."],
+b7:["Un octet est un groupe de 8 bits. C'est l'unité de base pour mesurer la taille des données.","1 To vaut 1 000 Go, donc plus que 1 Go ou 900 Mo.","Une photo prend quelques millions d'octets, donc quelques Mo. Un To serait gigantesque et un bit minuscule.","8 Go divisés par 2 Go par film donnent 4 films.","Les débits se mesurent en bits : 8 Mb/s font 8 millions de bits, soit 1 million d'octets, donc environ 1 Mo/s."],
+b8:["Le câble HDMI transporte l'image et le son en même temps. Il ne donne pas de courant ni de réseau.","La prise RJ45 reçoit le câble Ethernet : elle sert au réseau.","Éjecter la clé termine les écritures en cours. L'arracher peut corrompre les fichiers.","Le connecteur USB-C se branche dans les deux sens. L'USB-A et le VGA ont un sens précis."],
+b2:["L'extension .exe désigne un programme exécutable. .jpg est une image et .txt un texte.","Ctrl + X coupe : le contenu part de sa place pour être collé ailleurs. Ctrl + C copie sans enlever.","Un dossier est un contenant qui permet de ranger des fichiers et d'autres dossiers.","Seule la dernière extension compte : .exe. Le fichier est donc un programme déguisé en image."],
+b3:["Le double-clic ouvre un fichier ou un programme. Un simple clic sélectionne.","La touche Suppr efface le caractère à droite du curseur. Retour arrière efface à gauche.","Alt + Tab fait défiler les fenêtres ouvertes pour passer de l'une à l'autre.","Les petits reliefs sur F et J aident à placer les index sans regarder le clavier."],
+b9:["Un fichier supprimé va d'abord dans la Corbeille, d'où on peut le restaurer.","Win + L verrouille la session : il faut le mot de passe pour revenir.","Win + E ouvre l'Explorateur de fichiers, l'outil pour parcourir tes dossiers.","Alt + F4 ferme la fenêtre active. Il ne copie ni n'agrandit rien.","Maj + Suppr efface définitivement sans passer par la Corbeille : on ne peut plus restaurer simplement."],
+b10:["Le site officiel de l'éditeur est la source la plus sûre : les autres liens peuvent cacher un virus.","Le raccourci n'est qu'un lien vers le programme. Le supprimer laisse le programme installé.","Un crack contourne la licence : c'est illégal et il contient souvent des virus.","Paramètres puis Applications retire le programme proprement, avec ses fichiers d'installation."],
+b11:["Ctrl + P ouvre la fenêtre d'impression dans presque tous les logiciels.","L'aperçu montre le résultat avant d'imprimer : on évite de gaspiller du papier.","Une imprimante muette vient souvent du courant, du câble ou du papier. Le fond d'écran n'y est pour rien.","Numériser, c'est passer d'un document papier à un fichier numérique avec un scanner."],
+b14:["Au démarrage, le BIOS ou l'UEFI vérifie le matériel avant de lancer le système, puis le Bureau.","Ctrl + Maj + Échap ouvre directement le Gestionnaire des tâches pour fermer un programme bloqué.","Enregistrer avant de redémarrer évite de perdre le travail non sauvegardé.","Sans son, on regarde d'abord un geste simple : volume coupé ou mauvaise sortie audio."],
+b4:["Chrome est un navigateur : il affiche les pages web. Google est un moteur de recherche.","Les guillemets demandent à trouver la phrase exacte, mot pour mot.","Un objet court et précis dit tout de suite le sujet. Les majuscules passent pour des cris.","Une pièce jointe inattendue peut cacher un virus : on vérifie l'expéditeur avant de l'ouvrir."],
+b12:["Le routeur (la box) relie tes appareils entre eux et à Internet.","Le câble Ethernet n'est pas gêné par les murs ni les interférences : c'est le plus stable.","Une adresse IP sert à retrouver un appareil précis sur un réseau.","Le Web est l'ensemble des sites accessibles par Internet. Internet est le réseau, pas le Web."],
+b13:["Le cloud, ce sont des ordinateurs distants (serveurs) qui gardent tes fichiers via Internet.","La règle 3-2-1 conseille 3 copies, sur 2 supports, dont 1 ailleurs : c'est une règle de sauvegarde.","La clé USB se lit sans connexion. Le cloud et l'e-mail ont besoin d'Internet.","Avec une seule copie, une panne ou un vol te fait tout perdre. Il en faut plusieurs."],
+b16:["Le DNS fonctionne comme un annuaire : il convertit un nom de site en adresse IP.","ipconfig est la commande Windows qui affiche ta configuration réseau, dont l'adresse IP.","Les adresses commençant par 192.168 sont réservées aux réseaux locaux, pas à Internet.","ping envoie un petit message et mesure si l'appareil répond, et en combien de temps."],
+u1:["Ctrl + S enregistre le document. Pense à l'utiliser souvent.","Le bouton d'alignement place le texte proprement. Les espaces donnent un résultat instable.","L'objet annonce le sujet dès le début du courrier pour que le lecteur comprenne vite.","A4 est le format de papier courant (21 × 29,7 cm)."],
+u2:["La table des matières automatique lit les styles de titre. Sans eux, elle ne trouve rien.","Ctrl + Entrée force le début d'une nouvelle page.","Le PDF garde la mise en page identique chez tout le monde. Un .exe est un programme.","Une liste numérotée montre qu'il y a un ordre à suivre."],
+u6:["Tirer par un coin garde les proportions. Tirer un côté déforme l'image.","L'en-tête est une zone répétée automatiquement en haut de chaque page.","Le pied de page se répète en bas : c'est l'endroit habituel pour numéroter.","Un tableau aligne proprement lignes et colonnes, bien mieux que des espaces."],
+u7:["Le publipostage fusionne un modèle avec une liste pour fabriquer plusieurs documents personnalisés.","Une liste de contacts se tient bien dans un tableur : une ligne par personne.","L'aperçu permet de repérer une erreur avant d'imprimer en série.","Un champ est un emplacement du modèle remplacé automatiquement par les données de la liste."],
+u3:["Une cellule qui commence par = est lue comme une formule à calculer.","Dans B3, la lettre donne la colonne (B) et le chiffre la ligne (3).","SOMME(A1:A3) additionne toutes les cellules de A1 à A3.","Les signes $ bloquent la colonne et la ligne : l'adresse ne bouge pas à la recopie."],
+u4:["SI teste une condition et choisit entre deux résultats.","Une courbe montre comment une valeur évolue dans le temps. Les secteurs montrent des parts.","Si tu ne sélectionnes qu'une cellule, les autres colonnes ne suivent pas et les lignes se mélangent.","NB.SI compte seulement les cellules qui respectent ton critère."],
+u8:["Avec $A$1, ni la colonne ni la ligne ne changent quand on recopie la formule.","RECHERCHEV cherche la valeur dans la première colonne de la plage, puis lit la colonne demandée.","FAUX demande de trouver exactement la valeur, sans approximation.","Dans $A1, le $ est devant A : seule la colonne A est fixe, la ligne peut changer."],
+u9:["SOMME additionne les prix. MOYENNE donne le prix moyen, pas le total.","NB.SI compte le nombre de cellules qui valent « terminé ».","Un bilan par formules se met à jour tout seul et évite les erreurs de recopie.","On teste avec des données fictives pour ne pas exposer de vrais clients."],
+u10:["La courbe relie des points dans le temps et montre la tendance. Un secteur ne montre pas d'évolution.","Un graphique en secteurs montre la part de chaque élément dans un total.","Avec les en-têtes sélectionnés, le graphique reprend les noms comme légendes.","Un titre clair dit ce que le graphique montre. Trop de couleurs le rendent illisible."],
+u5:["Une idée par diapositive reste claire et se retient mieux.","F5 lance le diaporama depuis le début.","Un texte court et lisible se lit de loin. Un texte dense ou minuscule fatigue.","On parle au public, pas à l'écran : le contact aide à convaincre."],
+p1:["Les fichiers Python se terminent par .py, ce qui permet à l'ordinateur de les reconnaître.","VS Code est un éditeur : il sert à écrire le code. Le langage, c'est Python.","On lance le programme avec le mot python suivi du nom du fichier.","print affiche du texte à l'écran. Il n'envoie rien à l'imprimante."],
+p2:["Un nombre avec un point décimal est de type float. Les entiers sont de type int.","Un nom de variable ne commence pas par un chiffre et n'a pas d'espace : prix_total est valide.","L'opérateur // donne la division entière : 7 // 2 = 3.","Entre guillemets, ce sont des textes : « 2 » + « 3 » les colle et donne « 23 »."],
+p3:["input() renvoie toujours du texte. Pour un nombre, on le convertit avec int().","Un seul = affecte une valeur. Pour comparer, on utilise ==.","elif est la contraction de « else if » : sinon si.","and exige que les deux conditions soient vraies. Ici 2 > 4 est faux, donc le tout est faux."],
+p4:["range(3) commence à 0 et s'arrête avant 3 : 0, 1, 2.","break interrompt immédiatement la boucle.","while répète tant que la condition est vraie. Dès qu'elle devient fausse, la boucle s'arrête.","Ctrl + C interrompt un programme qui tourne sans fin dans le terminal."],
+p5:["Les indices commencent à 0 : le premier élément est à l'indice 0.","append ajoute un élément à la fin d'une liste.","Un dictionnaire range des paires clé-valeur pour retrouver une valeur par sa clé.","len compte les éléments : la liste en a trois."],
+p6:["On définit une fonction avec def, suivi de son nom et de ses paramètres.","return renvoie un résultat à celui qui appelle la fonction. Il n'affiche rien.","Écrire quantite=1 donne une valeur utilisée quand on ne fournit pas l'argument.","Avec les valeurs 100 et 2, la fonction calcule 100 × 2 = 200."],
+p9:["upper() renvoie le texte en majuscules, lower() en minuscules.","len compte les caractères : « abc » en contient 3.","strip() retire les espaces au début et à la fin du texte.","On compte à partir de 0 : le caractère d'indice 0 de « Goma » est G."],
+p10:["import charge un module pour utiliser ses fonctions.","randint(1, 6) donne un entier de 1 à 6, bornes comprises. 7 et 0 sont hors de la plage.","Le module datetime gère les dates et les heures.","Si ton fichier s'appelle random.py, Python l'importe à la place du vrai module : cela casse le programme."],
+p7:["try essaie le code et except attrape l'erreur pour que le programme ne plante pas.","Le mode « a » (append) écrit à la suite du contenu existant sans l'effacer.","with referme le fichier tout seul, même s'il y a une erreur.","Diviser par zéro est impossible : Python lève une ZeroDivisionError."],
+p11:["Une classe est un modèle qui décrit comment créer des objets.","__init__ s'exécute à la création d'un objet pour lui donner ses valeurs de départ.","self représente l'objet sur lequel on travaille, à l'intérieur de la classe.","Une méthode est une fonction définie dans une classe : elle agit sur l'objet."],
+p12:["Un nom inconnu ou mal écrit provoque une NameError.","On ne peut pas additionner un texte et un nombre : c'est une TypeError.","La dernière ligne du message d'erreur donne le type de l'erreur et sa cause.","Il manque le deux-points après if, for ou def : c'est une SyntaxError."],
+p16:["JSON est un format texte pour stocker des données lisibles par les programmes.","json.dump écrit des données dans un fichier. json.load fait l'inverse : il lit.","La norme JSON impose les guillemets doubles pour les clés.","with referme automatiquement le fichier, même si le programme rencontre une erreur."],
+p17:["Le code 200 veut dire que la requête a réussi.","404 signifie que la page ou la ressource demandée n'existe pas.","Sans timeout, ton programme peut attendre indéfiniment un serveur qui ne répond plus.","La méthode .json() transforme la réponse JSON en dictionnaires et listes Python."],
+p8:["json.dump écrit les données dans un fichier pour les retrouver à la prochaine ouverture.","Quand le fichier n'existe pas encore, on renvoie une liste vide pour que le programme démarre normalement.","Une réparation a plusieurs informations nommées (client, panne, prix) : un dictionnaire les range bien.","Tester chaque fonction séparément permet de trouver l'erreur tout de suite."],
+p13:["Plus un mot de passe est long, plus il est difficile à deviner.","isdigit() renvoie vrai si le texte est un chiffre.","Un programme de contrôle ne doit jamais enregistrer le mot de passe saisi : ce serait un risque.","any(...) renvoie vrai dès qu'au moins un élément remplit la condition."],
+r5:["Le bracelet antistatique évacue l'électricité statique qui pourrait griller un composant.","Une photo avant le démontage te permet de remettre chaque câble au bon endroit.","La pâte thermique comble les micro-vides entre le processeur et son dissipateur pour mieux transmettre la chaleur.","La fiche client garde la trace de l'état du PC, des travaux et du prix."],
+r1:["On commence par écouter le client et observer : cela oriente le diagnostic sans rien casser.","Changer plusieurs choses d'un coup empêche de savoir ce qui était la cause.","Un PC ouvert et branché présente un risque d'électrocution et de court-circuit.","L'alimentation garde du courant dangereux même débranchée : on ne l'ouvre pas."],
+r8:["Il faut un accord clair sur le prix avant de commencer pour éviter les conflits.","Les photos et fichiers du client sont privés : on n'y touche que si c'est nécessaire.","Tester avec le client prouve que la panne est réparée et évite les malentendus.","L'honnêteté préserve la confiance. Facturer sans réparer ou inventer est une faute."],
+r2:["On sauvegarde avant d'intervenir : après un formatage, c'est trop tard.","Ouvrir quelques fichiers de la copie prouve qu'ils sont lisibles.","Les données d'un client sont personnelles : on les garde confidentielles.","Formater efface les données. Sans sauvegarde préalable, elles sont perdues."],
+r6:["L'UEFI (ou le BIOS) se lance avant le système pour préparer le démarrage.","Une partition est une zone du disque, comme une pièce dans une maison.","Windows utilise surtout le système de fichiers NTFS.","Un disque chiffré demande la clé de récupération si on ne peut pas le déverrouiller normalement."],
+r3:["Une clé créée avec l'outil officiel garantit un système authentique et non piégé.","Après l'installation, les mises à jour et les pilotes assurent un fonctionnement correct.","Supprimer une partition efface tout ce qu'elle contient : on sauvegarde avant.","Le menu de démarrage te laisse choisir d'où le PC démarre : disque, clé USB..."],
+r4:["Le Gestionnaire des tâches, onglet Démarrage, permet de désactiver des programmes inutiles.","La poussière bouche les ventilateurs et provoque la surchauffe.","Un SSD charge le système et les programmes bien plus vite qu'un disque dur.","Toucher du métal avant évacue l'électricité statique de ton corps."],
+r7:["Déconnecter le PC empêche le virus de se propager ou d'envoyer des données.","Un PC infecté peut voler les nouveaux mots de passe : on les change depuis un appareil sain.","Si le virus résiste, réinstaller le système est la solution la plus sûre.","Deux antivirus actifs en même temps se gênent et ralentissent la machine."],
+r9:["Un PC ouvert et branché présente un risque d'électrocution et de court-circuit, donc on l'éteint et on le débranche.","Toucher une partie métallique évacue l'électricité statique de ton corps.","Une barrette DDR4 n'entre pas dans un emplacement DDR3 ou DDR5 : il faut le bon type.","Changer un disque peut effacer les données : la sauvegarde évite de tout perdre."],
+r10:["Chaque écriture peut écraser les fichiers perdus : on cesse donc d'utiliser le disque.","La Corbeille garde les fichiers supprimés récemment et permet de les restaurer.","Un disque qui claque est abîmé : chaque tentative peut empirer la situation. Seul un spécialiste doit s'en occuper.","Installer l'outil sur le même disque pourrait écrire sur l'emplacement des fichiers à récupérer."],
+c1:["L'intégrité garantit que les données ne sont pas modifiées sans autorisation.","Sans autorisation écrite, tester un réseau est illégal : l'accord vient toujours avant.","La disponibilité garantit que le service est utilisable quand on en a besoin.","Entrer dans un réseau sans l'accord de son propriétaire est illégal, même par jeu."],
+c2:["Si un compte est piraté, un mot de passe différent protège tous les autres.","La double vérification ajoute une seconde preuve : un mot de passe volé ne suffit plus.","Le code SMS ne sert qu'à toi. Quelqu'un qui le demande veut prendre ton compte.","Plus une phrase de passe est longue et imprévisible, plus elle est difficile à deviner."],
+c3:["Les arnaqueurs jouent sur l'urgence. On vérifie par un autre moyen, par exemple un appel.","L'adresse réelle du lien montre où il mène. Le texte affiché peut mentir.","Aucun service sérieux ne demande ton mot de passe : refuse toujours.","Un gain sans avoir participé est l'appât classique des arnaques."],
+c7:["Une pièce d'identité publiée permet l'usurpation d'identité.","Une lampe n'a aucune raison de lire tes contacts : c'est le signe d'une application suspecte.","Publier la photo de quelqu'un demande son accord : c'est le respect de sa vie privée.","Désactiver la localisation inutile évite d'être suivi."],
+c5:["Un rançongiciel chiffre tes fichiers et demande de l'argent pour les rendre.","Un cheval de Troie se présente comme un logiciel utile pour que tu l'installes.","Une sauvegarde hors ligne reste intacte même si le PC est chiffré. Payer n'est pas garanti.","Un ver se copie tout seul d'un ordinateur à l'autre, sans action de l'utilisateur."],
+c4:["WPA3 et WPA2 sont solides. WEP est cassé en quelques minutes et « aucun » laisse le réseau ouvert.","WPS permet de se connecter avec un code court qui peut être deviné : on le désactive.","Une sauvegarde hors ligne ne peut pas être chiffrée par un rançongiciel.","Le mot de passe d'usine est connu ou prévisible : on le change tout de suite."],
+c6:["Chiffrement symétrique : la même clé chiffre et déchiffre.","La clé privée doit rester secrète : celui qui l'a peut lire tes messages.","Le hachage est à sens unique : on ne retrouve pas la donnée à partir de l'empreinte.","HTTPS protège la connexion, pas l'honnêteté du site : un site frauduleux peut l'utiliser."],
+c8:["On commence par isoler pour limiter les dégâts et constater ce qui s'est passé.","Les preuves aident à comprendre l'attaque : on les conserve.","Changer les accès et fermer les sessions chasse le pirate du compte.","Après un incident, on tire une leçon pour qu'il ne se reproduise pas."],
+c10:["ls liste les fichiers du dossier. pwd montre le dossier courant et cat affiche un fichier.","chmod 600 donne lecture et écriture au propriétaire seulement.","grep cherche un mot ou un motif dans un fichier.","Dans les droits Linux, x signifie exécution, r lecture et w écriture."],
+c11:["Une injection se produit quand une saisie est prise pour une commande par le système.","Avec une faille XSS, un attaquant fait exécuter son code dans le navigateur des visiteurs.","Valider les saisies et utiliser des requêtes préparées empêche qu'une saisie soit lue comme une commande.","Tester seulement ses propres sites ou des laboratoires prévus reste légal."]
+};
+for (const d of Object.values(DOMAINES)) for (const l of d.lecons) {
+  const e = EXPL[l.id];
+  if (e) l.quiz = l.quiz.map((q, i) => e[i] ? q.split("|").slice(0, 4).join("|") + "|" + e[i] : q);
+}
 // Espace formateur : lit les dossiers de tous les élèves (autorisé seulement par les règles Firestore).
 let eleves = null, chargementEleves = false, erreurEleves = "", chargeA = 0;
 let recherche = "", tri = "activite", filtreDomaine = "";
@@ -1102,8 +1714,8 @@ function domaine(c, k) {
 const melange = t => t.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 let sujet = [];
 const questions = liste => liste.map((q, i) => {
-  const [question, ...rep] = q.split("|");
-  return `<fieldset><legend>${i + 1}. ${esc(question)}</legend>${melange(rep.map((r, j) => [r, j])).map(([r, j]) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${esc(r)}</span></label>`).join("")}</fieldset>`;
+  const [question, ...reste] = q.split("|"), rep = reste.slice(0, 3), expl = reste.slice(3).join("|") || "La bonne réponse est : " + rep[0] + ". Relis la partie du cours qui en parle.";
+  return `<fieldset data-expl="${esc(expl)}"><legend>${i + 1}. ${esc(question)}</legend>${melange(rep.map((r, j) => [r, j])).map(([r, j]) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${esc(r)}</span></label>`).join("")}</fieldset>`;
 }).join("");
 function examen(c, k) {
   sujet = melange(DOMAINES[k].lecons.flatMap(l => l.quiz)).slice(0, 20);
@@ -1187,7 +1799,9 @@ function envoyer(f) {
     l.quiz.forEach((q, i) => {
       const choisi = f.querySelector(`[name=q${i}]:checked`);
       f.querySelectorAll(`[name=q${i}]`).forEach(r => r.parentElement.classList.toggle("juste", r.value === "0"));
-      if (choisi.value === "0") score++; else choisi.parentElement.classList.add("faux");
+      const fs = choisi.closest("fieldset"), ok = choisi.value === "0";
+      if (ok) score++; else choisi.parentElement.classList.add("faux");
+      fs.insertAdjacentHTML("beforeend", `<p class="expl${ok ? " ok" : ""}"><strong>${ok ? "Exact. " : "Pas tout à fait. "}</strong>${fs.dataset.expl.replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]))}</p>`);
     });
     if (ex) { const c = moi(), k = f.dataset.domaine; c.examens = c.examens || {}; const n = Math.round(score * 20 / sujet.length); c.examens[k] = Math.max(n, c.examens[k] || 0); sauver(); }
     else noter({ score: Math.max(score, etat(moi(), l.id).score || 0) });
@@ -1197,7 +1811,7 @@ function envoyer(f) {
     const b = f.querySelector("[data-envoi]"); delete b.dataset.envoi; b.dataset.action = "refaire"; b.textContent = "Recommencer le quiz"; b.className = "simple grand";
     return;
   }
-  const erreur = t => { const z = f.querySelector("#erreur"); z.className = "alerte"; z.textContent = t; z.scrollIntoView({ block: "nearest" }); };
+  const erreur = t => { const z = f.querySelector("#erreur"); z.className = "alerte err"; z.textContent = t; z.scrollIntoView({ block: "nearest" }); };
   if (f.id === "oubli") return envoiOubli(f, erreur);
   if (f.id === "lien") return envoiLien(f, erreur);
   const domaines = [...f.querySelectorAll("[name=domaine]:checked")].map(x => x.value);
@@ -1215,8 +1829,8 @@ function envoyer(f) {
     return entrerEnLigne(f, nom, mdp, domaines, erreur);
   }
   if (f.id === "connexion") {
-    if (!trouve) return erreur("Aucun compte « " + nom + " » sur cet appareil. Touche « Créer un compte ».");
-    if (trouve.cle !== empreinte(trouve.id + mdp)) return erreur("Mot de passe incorrect.");
+    if (!trouve) return erreur(MSG_CONN);
+    if (trouve.cle !== empreinte(trouve.id + mdp)) return erreur(MSG_CONN);
     data.actif = trouve.id;
   } else {
     if (mdp.length < 6) return erreur("Le mot de passe doit avoir au moins 6 caractères.");
