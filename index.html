@@ -1562,6 +1562,277 @@ GitHub peut afficher gratuitement un site statique depuis ton dépôt, c'est ce 
 @retenir Un commit est une version enregistrée ; Git travaille sur ton PC et GitHub en ligne ; N'envoie jamais de mot de passe ou de clé secrète`,
 "Crée un dossier de projet avec une page HTML, initialise Git, fais trois commits avec de bons messages, crée un dépôt GitHub et envoie-le. Ajoute ensuite un fichier .gitignore et fais un quatrième commit.",
 ["Que fait git commit ?|Enregistre une version avec un message|Supprime le projet|Ouvre GitHub|Un commit est un point de sauvegarde dans l'historique.","Quelle commande prépare un fichier pour le commit ?|git add|git log|git clone|git add place le fichier dans la zone qui sera enregistrée.","Quelle différence entre Git et GitHub ?|Git est l'outil et GitHub est un site qui héberge les projets|Ce sont deux sites|Git est un navigateur|Git fonctionne sur ton PC. GitHub stocke les dépôts en ligne.","Que fait git clone ?|Copie un projet existant sur ton PC|Efface l'historique|Chiffre un dossier|Clone télécharge tout le dépôt avec son historique.","Peut-on mettre un mot de passe dans un dépôt public ?|Non, tout le monde pourrait le voir|Oui, c'est pratique|Seulement la nuit|Même supprimé, il reste dans l'historique du dépôt.","À quoi sert un fichier .gitignore ?|Lister les fichiers qu'on n'envoie pas|Accélérer Git|Créer un site|Il évite d'envoyer des secrets ou des fichiers inutiles."]));
+// Lot 7 : bureautique approfondie. Les fonctions sont données avec les noms français d'Excel et de LibreOffice.
+const A7 = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A7("bureautique",
+L("u12", "Rédiger un CV et une lettre de motivation", 45, R`## Un CV, une page, un but
+Un recruteur lit un CV en quelques secondes. Le tien doit montrer rapidement qui tu es, ce que tu sais faire et comment te joindre.
+@flux Identité > Profil > Compétences > Expérience > Formation
+## Les rubriques
+@cartes Identité = nom, téléphone, e-mail professionnel, ville ; Profil = deux lignes sur ce que tu cherches et ce que tu apportes ; Compétences = logiciels, langues, savoir-faire concrets ; Expérience = stages, projets, travaux réalisés, du plus récent au plus ancien ; Formation = diplômes et formations suivies
+## Les règles de mise en forme
+- Une page, police lisible (Calibri, Arial), taille 10 à 12
+- Titres de rubriques en gras, tous du même style
+- Beaucoup d'espace blanc, des listes courtes
+- Des verbes d'action : installé, réparé, formé, créé
+- Pas de faute : relis à voix haute
+## Débutant sans expérience ?
+Mets en avant tes projets : un site créé, un PC réparé pour un voisin, une formation suivie, un programme écrit. Chiffre quand tu peux : « 12 ordinateurs remis en service ».
+## Ton adresse e-mail
+Utilise une adresse sérieuse : prenom.nom@... et non un pseudo de jeu. Une photo n'est pas obligatoire.
+## La lettre de motivation
+@flux Accroche > Ce que je sais faire > Pourquoi vous > Demande de rencontre
+- Un paragraphe : pourquoi cette entreprise
+- Un paragraphe : ce que tu apportes, avec un exemple
+- Un paragraphe : ton envie de te présenter
+Adapte la lettre à chaque offre. Une lettre copiée partout se voit tout de suite.
+## Les styles dans Word
+Crée un style pour les titres de rubriques et un pour le texte : si tu changes la couleur d'un titre, tout change. Aligne avec les tabulations ou un tableau sans bordures, jamais avec des espaces.
+## Exporter
+Enregistre en PDF : la mise en forme reste identique sur tous les écrans. Nomme le fichier [[CV_Prenom_Nom.pdf]].
+! Ne mets jamais ton numéro de pièce d'identité, ton adresse complète ni ta date de naissance précise si l'offre ne les demande pas.
+@retenir Un CV tient sur une page ; Chiffre tes réalisations ; Exporte en PDF avec un nom de fichier clair`,
+"Rédige ton CV en une page à partir d'un modèle vide, avec des styles pour les titres. Écris ensuite une lettre de motivation pour une offre réelle (stage ou petit emploi), relis-la à voix haute et exporte les deux en PDF.",
+["Combien de pages pour un CV de débutant ?|Une|Cinq|Dix|Une page force à garder l'essentiel et se lit en quelques secondes.","Que mettre quand on n'a pas d'expérience ?|Ses projets et formations|Rien|Des informations inventées|Un site créé ou un PC réparé montre tes compétences réelles.","Pourquoi exporter en PDF ?|La mise en forme reste identique partout|Pour rendre le fichier modifiable|Pour le rendre plus lourd|Chaque lecteur voit le même document, sans décalage.","Que doit contenir une lettre de motivation ?|Pourquoi cette entreprise et ce que tu apportes|Ta vie entière|Une copie d'une autre lettre|Adaptée à l'offre, elle montre que tu as lu l'annonce.","Quelle adresse e-mail choisir ?|prenom.nom@...|pseudo_de_jeu@...|toutlemonde@...|Une adresse sérieuse donne une bonne première impression.","Pourquoi utiliser des styles ?|Pour changer la mise en forme de tous les titres d'un coup|Pour alourdir le fichier|Pour cacher du texte|Un style appliqué partout garde le document cohérent."]),
+L("u13", "Tableur : fonctions de texte et de date", 45, R`## Nettoyer des données
+Les données réelles sont souvent désordonnées : espaces en trop, majuscules mélangées, dates mal écrites. Les fonctions de texte les remettent en ordre.
+## Les fonctions de texte
+Chaque exemple suppose que le texte se trouve en A2.
+- [[=MAJUSCULE(A2)]] met en majuscules, [[=MINUSCULE(A2)]] en minuscules
+- [[=NOMPROPRE(A2)]] met la première lettre de chaque mot en majuscule
+- [[=SUPPRESPACE(A2)]] retire les espaces en trop
+- [[=NBCAR(A2)]] compte les caractères
+- [[=GAUCHE(A2;3)]] garde les trois premiers caractères
+- [[=DROITE(A2;4)]] garde les quatre derniers
+- [[=CONCAT(A2;" ";B2)]] assemble des textes (ici avec un espace)
+## Un exemple
+Une liste de noms mal saisis : « amani   KAMBALE ». La formule suivante la remet au propre :
+~~~
+=NOMPROPRE(SUPPRESPACE(A2))
+~~~
+Résultat : Amani Kambale.
+@flux Texte brut > SUPPRESPACE > NOMPROPRE > Texte propre
+## Les dates
+Pour le tableur, une date est un nombre : le nombre de jours depuis 1900. C'est ce qui permet de calculer avec.
+- [[=AUJOURDHUI()]] donne la date du jour
+- [[=JOURS(B2;A2)]] compte les jours entre deux dates
+- [[=ANNEE(A2)]], [[=MOIS(A2)]], [[=JOUR(A2)]] extraient une partie de la date
+- [[=DATEDIF(A2;AUJOURDHUI();"Y")]] calcule un âge en années
+- [[=NB.JOURS.OUVRES(A2;B2)]] compte les jours travaillés
+## Afficher une date comme on veut
+~~~
+=TEXTE(A2;"jj/mm/aaaa")
+=TEXTE(A2;"mmmm aaaa")
+~~~
+## Les erreurs classiques
+- Une date saisie comme texte ne se calcule pas : vérifie qu'elle s'aligne à droite
+- Les formats changent selon la langue : jj/mm/aaaa en français
+- Une formule qui affiche ##### veut dire que la colonne est trop étroite
+! Ne tape pas les valeurs calculées à la main : utilise des formules pour que tout se mette à jour.
+@cartes Texte = nettoyer et assembler ; Date = calculer des durées et des âges ; TEXTE = choisir l'affichage ; Formule = se met à jour toute seule
+@retenir Une date est un nombre pour le tableur ; Nettoie les textes avec SUPPRESPACE et NOMPROPRE ; Utilise des formules plutôt que des valeurs tapées`,
+"Crée une liste de dix personnes avec nom mal écrit, prénom et date de naissance. Avec des formules, mets les noms au propre, assemble prénom et nom dans une colonne, calcule l'âge et le nombre de jours avant le prochain anniversaire.",
+["Que fait SUPPRESPACE ?|Retire les espaces en trop|Supprime la cellule|Ajoute des espaces|Elle laisse un seul espace entre les mots et enlève ceux du début et de la fin.","Que renvoie =GAUCHE(A2;3) ?|Les trois premiers caractères|Les trois derniers|La cellule A3|GAUCHE extrait le début du texte.","Que fait =AUJOURDHUI() ?|Donne la date du jour|Donne l'heure seulement|Efface la date|La date se met à jour chaque fois qu'on ouvre le fichier.","Comment calculer un âge ?|DATEDIF avec la date de naissance et AUJOURDHUI|Taper l'âge à la main|Soustraire des noms|DATEDIF avec Y compte les années complètes.","Pourquoi une date ne se calcule-t-elle parfois pas ?|Elle est enregistrée comme du texte|Le PC est trop lent|La colonne est colorée|Le tableur ne calcule qu'avec de vraies dates, qui sont des nombres.","Que veut dire ##### dans une cellule ?|La colonne est trop étroite|Le fichier est infecté|La formule est fausse|On élargit la colonne et la valeur apparaît."]),
+L("u14", "Tableur : les tableaux croisés dynamiques", 50, R`## Résumer des milliers de lignes
+Un tableau croisé dynamique (TCD) résume une grande liste en quelques clics : totaux par ville, ventes par mois, nombre de réparations par technicien. Il fait en quelques secondes ce que des dizaines de formules feraient.
+## Préparer les données
+Pour que le TCD fonctionne, la liste doit être propre.
+- Une ligne d'en-têtes, avec un nom différent par colonne
+- Une ligne par enregistrement
+- Pas de ligne vide ni de cellule fusionnée
+- Les nombres sont de vrais nombres et les dates de vraies dates
+Exemple de liste :
+@table | Date | Technicien | Type | Montant ; 03/12 | Amina | Windows | 20000 ; 04/12 | Josué | Nettoyage | 15000 ; 05/12 | Amina | Virus | 12000 ; 06/12 | Grace | Windows | 20000
+## Créer le tableau
+@flux Sélectionner la liste > Insertion > Tableau croisé dynamique > Choisir les champs
+Quatre zones reçoivent les champs.
+@cartes Lignes = les catégories affichées à gauche ; Colonnes = les catégories affichées en haut ; Valeurs = ce qu'on calcule, par exemple la somme des montants ; Filtres = pour limiter à une période ou un technicien
+## Exemples de questions
+- Quel technicien rapporte le plus ? Technicien en lignes, Montant en valeurs.
+- Quel service se vend le mieux ? Type en lignes, Nombre de réparations en valeurs.
+- Comment évolue le chiffre d'affaires ? Mois en lignes, Montant en valeurs.
+## Changer le calcul
+Clic droit sur une valeur : tu peux choisir somme, nombre, moyenne, maximum. Pour une proportion, choisis « afficher les valeurs » en pourcentage du total.
+## Actualiser
+Quand les données changent, le TCD ne se recalcule pas tout seul : clic droit, Actualiser.
+## Ajouter un graphique
+Sélectionne le TCD puis Insertion, Graphique : il suit les modifications du tableau.
+! Ne tape jamais de données à l'intérieur d'un TCD : c'est un affichage, pas une zone de saisie.
+@retenir Un TCD résume une liste propre ; Il faut une ligne d'en-têtes et pas de cellule fusionnée ; Il faut actualiser après un changement des données`,
+"Saisis ou génère au moins 40 lignes de ventes fictives. Crée un TCD des montants par technicien, un autre des montants par mois avec un graphique, puis ajoute une ligne de données et actualise.",
+["À quoi sert un TCD ?|Résumer rapidement une grande liste|Écrire une lettre|Retoucher une photo|Il calcule des totaux par catégorie sans formules à écrire.","Quelle zone contient le calcul ?|Valeurs|Filtres|Lignes|On y place par exemple le montant à additionner.","Que faut-il avant de créer un TCD ?|Une liste propre avec des en-têtes|Fusionner toutes les cellules|Mettre du texte partout|Les cellules fusionnées et les lignes vides perturbent le tableau.","Que faire après avoir modifié les données ?|Actualiser le tableau|Le supprimer|Redémarrer le PC|Le TCD ne se met pas à jour automatiquement.","Peut-on saisir des données dans un TCD ?|Non, c'est un affichage|Oui, comme dans une cellule normale|Seulement en gras|Les modifications se font dans la liste de départ.","Comment compter le nombre de réparations par type ?|Type en lignes et une colonne en valeurs avec le calcul Nombre|Taper les nombres à la main|Utiliser un traitement de texte|Choisir le calcul Nombre donne le nombre de lignes par type."]),
+L("u15", "Tableur : saisie contrôlée et mise en forme conditionnelle", 40, R`## Éviter les erreurs dès la saisie
+Un fichier est aussi fiable que ses données. La validation des données empêche de saisir n'importe quoi.
+@flux Sélectionner les cellules > Données > Validation des données > Choisir la règle
+## Les règles utiles
+@cartes Liste déroulante = on choisit parmi des valeurs prévues ; Nombre entier = bornes minimum et maximum ; Date = période autorisée ; Longueur du texte = pour un code ou un numéro
+## Créer une liste déroulante
+- Dans une colonne séparée, écris les choix : En attente, En cours, Terminé
+- Sélectionne les cellules à contrôler
+- Données, Validation des données, Autoriser : Liste
+- Source : sélectionne la plage des choix
+Plus de fautes de frappe, et tes formules NB.SI comptent juste.
+## Messages d'aide et d'erreur
+Dans la même fenêtre, écris un message d'aide (« Choisis un statut ») et un message d'erreur clair (« Valeur non autorisée »).
+## La mise en forme conditionnelle
+Elle change l'apparence d'une cellule selon sa valeur. Tu repères d'un coup d'œil ce qui compte.
+@flux Sélectionner > Accueil > Mise en forme conditionnelle > Nouvelle règle
+Exemples :
+- Montants supérieurs à 50000 en vert
+- Dates dépassées en rouge
+- Statut « Terminé » en gris
+- Barres de données pour comparer des montants
+## Avec une formule
+Pour colorer toute une ligne selon une cellule, utilise une règle à formule :
+~~~
+=$D2="Terminé"
+~~~
+Le signe $ devant D bloque la colonne : chaque ligne teste sa propre cellule D.
+## Protéger les formules
+Verrouille les cellules de formules : Révision, Protéger la feuille. Seules les cellules de saisie restent modifiables, on évite d'écraser une formule par erreur.
+! Choisis des couleurs lisibles et pas trop nombreuses : une feuille arc-en-ciel est difficile à lire.
+@retenir La validation limite ce qu'on peut saisir ; La mise en forme conditionnelle met en évidence l'important ; Protège les cellules de formules`,
+"Crée un suivi de réparations avec une liste déroulante de statuts, un contrôle de date, une mise en forme qui grise les lignes terminées, des montants élevés en gras et une feuille protégée sauf les cellules de saisie.",
+["À quoi sert une liste déroulante ?|Limiter les saisies aux valeurs prévues|Cacher la colonne|Trier les données|Elle évite les fautes de frappe et rend les comptages fiables.","Que fait la mise en forme conditionnelle ?|Change l'apparence selon la valeur de la cellule|Supprime les cellules vides|Crée un graphique|On repère les valeurs importantes d'un coup d'œil.","Pourquoi écrire $D2 dans une règle à formule ?|Bloquer la colonne D pour tester chaque ligne|Ajouter des dollars|Arrondir|Le signe dollar fixe la colonne pendant la recopie.","Pourquoi protéger la feuille ?|Pour éviter d'écraser des formules par erreur|Pour la rendre plus lourde|Pour supprimer les données|Les cellules de saisie restent modifiables, les formules restent intactes.","Que doit dire un message d'erreur de validation ?|Ce qui est autorisé|Rien|Un reproche vague|Un message clair aide la personne à corriger sa saisie.","Quel risque avec trop de couleurs ?|La feuille devient illisible|Le PC chauffe|Le fichier est supprimé|Trop de couleurs empêchent de voir ce qui est vraiment important."]),
+L("u17", "L'e-mail professionnel et la communication écrite", 40, R`## Un message efficace
+Un bon e-mail professionnel est court, clair, poli et demande une action précise.
+@flux Objet > Formule d'appel > Message > Demande précise > Formule de politesse > Signature
+## L'objet
+Il doit dire le sujet en quelques mots : « Devis réparation PC portable » plutôt que « Bonjour » ou « Urgent ».
+## Le corps du message
+- Une salutation adaptée : « Bonjour Madame Kavira, »
+- Une idée par paragraphe
+- Des phrases courtes
+- Ce que tu attends et pour quand : « Pouvez-vous me confirmer votre accord avant vendredi ? »
+## Exemple
+~~~
+Objet : Devis pour la remise en état de 5 ordinateurs
+
+Bonjour Monsieur Mumbere,
+
+Suite à notre visite du 18 décembre, vous trouverez ci-joint le devis pour la remise en état des cinq ordinateurs de votre bureau.
+
+Pouvez-vous me confirmer votre accord avant vendredi 24 décembre ? Nous pourrions alors intervenir dès lundi.
+
+Cordialement,
+Amina Kambale
+NAJK_SOFT
++243 000 000 000
+~~~
+## Le ton
+@cartes Formel = avec un inconnu ou un supérieur, vouvoiement ; Neutre = avec un collègue, ton poli et direct ; À éviter = majuscules partout, points d'exclamation multiples, abréviations de SMS
+## Copie, copie cachée, répondre à tous
+- À : les personnes concernées
+- Cc : celles qui doivent être informées
+- Cci : copie cachée, pour ne pas montrer les adresses de chacun dans un envoi groupé
+- Réponds à tous seulement si tout le monde a besoin de ta réponse
+## Les pièces jointes
+- Nomme le fichier clairement : Devis_NAJKSOFT_2026-12.pdf
+- Mentionne la pièce jointe dans le texte et vérifie qu'elle est bien jointe avant d'envoyer
+- Compresse les gros fichiers ou envoie un lien de partage
+## Avant d'envoyer
+Relis le destinataire, l'objet et le contenu. Un e-mail envoyé ne se reprend pas toujours.
+## La confidentialité
+N'envoie jamais de mot de passe par e-mail. Méfie-toi d'un message qui te demande des informations sensibles, même si l'expéditeur paraît connu.
+@retenir L'objet dit le sujet ; Une demande précise avec une date ; Cci protège les adresses des destinataires`,
+"Rédige trois e-mails fictifs : une demande de devis, une relance polie sans réponse depuis une semaine, et une réponse à une réclamation. Pour chacun : objet clair, une demande précise, pièce jointe mentionnée.",
+["Que doit contenir l'objet ?|Le sujet du message en quelques mots|Rien|Seulement Urgent|Un objet précis aide à classer et retrouver le message.","À quoi sert Cci ?|Envoyer une copie sans montrer l'adresse aux autres|Chiffrer le message|Supprimer le message|Il protège les adresses dans un envoi groupé.","Qu'est-ce qu'une demande précise ?|Une action avec une date|Une plainte générale|Un long récit|Le destinataire sait quoi faire et pour quand.","Quand répondre à tous ?|Quand tout le monde a besoin de la réponse|Toujours|Jamais|Sinon on remplit inutilement les boîtes de réception.","Peut-on envoyer un mot de passe par e-mail ?|Non|Oui, c'est rapide|Seulement en majuscules|Un e-mail peut être lu ou transféré : on passe par un autre canal.","Que vérifier avant d'envoyer ?|Destinataire, objet, contenu et pièce jointe|Seulement la couleur|Rien|Une erreur d'adresse peut exposer des informations."]),
+L("u18", "Collaborer en ligne : documents partagés", 40, R`## Travailler à plusieurs
+Les outils en ligne comme Google Docs, Sheets et Slides ou Microsoft 365 permettent de travailler à plusieurs sur le même fichier, en même temps, depuis un téléphone ou un PC.
+@flux Créer > Partager > Commenter > Valider > Exporter
+## Partager correctement
+Quand tu partages, choisis le niveau d'accès :
+@cartes Lecteur = peut lire seulement ; Commentateur = peut lire et écrire des commentaires ; Éditeur = peut modifier le contenu
+Donne le niveau minimum nécessaire. Préfère inviter des personnes par e-mail plutôt que de créer un lien ouvert à tous.
+! Un lien « toutes les personnes disposant du lien » peut circuler sans que tu le saches. Évite-le pour des documents privés.
+## Commentaires et suggestions
+- Un commentaire se fait sur une partie précise du texte
+- Le mode suggestion propose une modification que l'auteur accepte ou refuse
+- Mentionne une personne avec @ pour la prévenir
+## L'historique des versions
+Le document garde les anciennes versions : Fichier, Historique des versions. Tu peux voir qui a modifié quoi et restaurer une version précédente. Une erreur n'est jamais définitive.
+## Bien s'organiser
+- Un seul document de référence, pas dix copies avec des noms différents
+- Un nom de fichier clair : Rapport_Atelier_2026-12
+- Des dossiers partagés par projet
+- Un responsable par section
+## Le travail hors ligne
+Active l'accès hors connexion pour continuer sans Internet. Les modifications se synchronisent au retour de la connexion.
+## Export
+Télécharge en PDF, Word, Excel ou PowerPoint si on te demande un fichier.
+## Les règles de la collaboration
+- Ne supprime pas le travail des autres : propose
+- Réponds aux commentaires qui te concernent
+- Ne partage pas un document avec des données personnelles sans nécessité
+@retenir Donne le niveau d'accès minimal ; L'historique permet de restaurer une version ; Un seul document de référence`,
+"Crée un document partagé avec un camarade (en lecteur, commentateur ou éditeur selon le cas). Faites chacun trois modifications, ajoutez des commentaires, utilisez le mode suggestion, puis restaurez une ancienne version.",
+["Quel niveau d'accès donner par défaut ?|Le minimum nécessaire|Toujours éditeur|Aucun mot de passe|Moins d'accès, c'est moins de risque de modification ou de fuite.","À quoi sert l'historique des versions ?|Revenir à un état précédent|Compter les mots|Supprimer le document|Une erreur ou une suppression peut être annulée.","Que fait le mode suggestion ?|Propose une modification que l'auteur valide|Efface tout|Chiffre le texte|L'auteur garde la décision finale.","Pourquoi éviter le lien ouvert à tous ?|Il peut circuler sans contrôle|Il est trop long|Il ne marche pas|Plus personne ne maîtrise qui voit le document.","Comment prévenir une personne dans un commentaire ?|La mentionner avec @|L'appeler par texto|Écrire en majuscules|La mention envoie une notification à la personne.","Pourquoi garder un seul document de référence ?|Éviter les versions contradictoires|Gagner de la place|Éviter d'utiliser Internet|Dix copies créent confusion et erreurs."]),
+L("u19", "Protéger ses documents", 35, R`## Un document peut contenir plus que ce qu'on voit
+Avant d'envoyer ou de publier un fichier, il faut penser à ce qu'il révèle et à qui pourra le lire.
+@flux Vérifier le contenu > Nettoyer > Protéger > Envoyer
+## Les métadonnées
+Un fichier garde des informations cachées : auteur, dates de création, historique de modifications, commentaires, parfois la société. Avant d'envoyer, inspecte-le : Fichier, Informations, Vérifier l'absence de problèmes, Inspecter le document.
+## Les macros
+Une macro est un petit programme dans un document Office. Les macros servent à automatiser, mais elles servent aussi à propager des virus. Si un document reçu te demande d'activer les macros, refuse, sauf si tu connais l'expéditeur et si tu attendais ce fichier.
+## Protéger par mot de passe
+Dans Word et Excel : Fichier, Informations, Protéger le document, Chiffrer avec un mot de passe.
+- Choisis une phrase de passe longue
+- Ne l'envoie pas dans le même message que le fichier
+- Si tu l'oublies, les données sont perdues
+## Le PDF
+Pour envoyer un document final, utilise le PDF : le contenu n'est pas modifiable facilement et la mise en forme reste identique. Pour masquer du texte, n'utilise pas un rectangle noir par-dessus : le texte reste dessous. Utilise l'outil de caviardage d'un éditeur PDF.
+@cartes Métadonnées = auteur et historique cachés dans le fichier ; Macros = programmes qui peuvent contenir un virus ; Chiffrement = rend le fichier illisible sans mot de passe ; Caviardage = efface vraiment une information
+## Sauvegarder
+Applique la règle 3-2-1 : trois copies, sur deux supports, dont une ailleurs. Garde aussi les anciennes versions importantes.
+## Données personnelles
+Un document avec des noms, numéros de téléphone ou adresses doit être partagé seulement avec ceux qui en ont besoin, puis supprimé quand il n'est plus utile.
+## Les bons réflexes
+- Nom de fichier sans information sensible
+- Pas de mot de passe dans un document
+- Suppression sûre des fichiers qui n'ont plus d'usage
+@retenir Inspecte un document avant de l'envoyer ; Refuse les macros inconnues ; Un rectangle noir ne cache pas vraiment un texte`,
+"Prends un document Word de test avec commentaires et historique. Inspecte-le, supprime les informations cachées, protège-le par mot de passe, exporte-le en PDF et vérifie qu'on ne peut pas retrouver un passage que tu as masqué.",
+["Que peuvent contenir les métadonnées ?|L'auteur, les dates et l'historique|Seulement le titre|Rien|Ces informations invisibles peuvent révéler des choses que tu ne voulais pas partager.","Que faire d'une demande d'activer les macros ?|Refuser sauf source de confiance attendue|Toujours accepter|Redémarrer|Une macro peut exécuter du code malveillant.","Un rectangle noir sur un texte le cache-t-il vraiment ?|Non, le texte reste dessous|Oui, toujours|Seulement en PDF|Il faut un outil de caviardage pour effacer vraiment.","Que se passe-t-il si on oublie le mot de passe d'un fichier chiffré ?|Les données sont perdues|On les retrouve en cliquant|Le fichier s'ouvre|Le chiffrement est conçu pour qu'on ne puisse pas s'en passer.","Pourquoi envoyer un PDF plutôt qu'un fichier Word ?|Il est plus difficile à modifier et la mise en forme reste fixe|Il est plus lourd|Il contient des macros|Le destinataire voit exactement ce que tu as prévu.","Où envoyer le mot de passe d'un fichier chiffré ?|Par un autre canal|Dans le même e-mail|Dans le nom du fichier|Si quelqu'un intercepte l'e-mail, il aurait fichier et clé."]),
+L("u20", "Projet guidé : dossier de présentation d'une startup", 150, R`## L'objectif
+Tu prépares le dossier d'une petite entreprise fictive de services informatiques pour convaincre un partenaire ou une banque. Le dossier réunit trois documents qui se complètent : un document écrit, un budget dans un tableur et une présentation.
+@flux Étude du projet > Document écrit > Budget > Présentation > Relecture
+## Livrable 1 : le document écrit (5 pages)
+Structure avec des styles de titre et une table des matières automatique :
+- Résumé en dix lignes
+- Le besoin des clients et les services proposés
+- L'équipe et ses compétences
+- Les concurrents et ce qui te distingue
+- Le plan pour les douze premiers mois
+- Les risques et comment les gérer
+Mets des pages numérotées, un en-tête avec le nom de l'entreprise et un tableau comparant tes services.
+## Livrable 2 : le budget (tableur)
+Crée trois feuilles : Hypothèses, Dépenses, Prévisions.
+@table | Feuille | Contenu ; Hypothèses | prix des services, nombre de clients par mois ; Dépenses | loyer, Internet, matériel, publicité ; Prévisions | recettes, dépenses et solde par mois
+Règles à respecter :
+- Aucun nombre tapé dans une formule : tout vient de la feuille Hypothèses
+- Totaux avec SOMME, solde avec une soustraction, mois avec un tableau recopié
+- Mise en forme conditionnelle : solde négatif en rouge
+- Un graphique qui montre recettes et dépenses par mois
+- Cellules de formules protégées
+## Livrable 3 : la présentation (8 à 10 diapositives)
+@cartes Titre = nom et slogan ; Problème = ce que vivent les clients ; Solution = tes services ; Marché = pour qui ; Équipe = qui fait quoi ; Budget = un graphique, pas un tableau ; Plan = les étapes à venir ; Demande = ce que tu attends du partenaire
+Une idée par diapositive, un graphique du budget et peu de texte. Prépare des notes pour chaque diapositive.
+## Livrable 4 : la remise
+- Les trois fichiers avec des noms clairs
+- Un PDF du document et de la présentation
+- Aucune donnée personnelle réelle dans les fichiers
+- Les métadonnées inspectées et nettoyées
+## Relecture
+Fais relire le dossier par une autre personne. Demande-lui : comprend-elle ce que vend l'entreprise, à qui, et combien ça coûte ? Corrige ce qui n'est pas clair.
+## Critères de réussite
+- Les chiffres du document, du budget et de la présentation sont identiques
+- Aucune faute d'orthographe
+- Le budget change quand on modifie une hypothèse
+- La présentation tient en dix minutes
+@retenir Un dossier solide a des chiffres cohérents partout ; Le budget part des hypothèses ; Fais relire par quelqu'un d'autre`,
+"Réalise le dossier complet : document de 5 pages, classeur de budget à trois feuilles avec graphique, présentation de 8 à 10 diapositives avec notes, puis exports PDF. Présente-le à voix haute en dix minutes à quelqu'un.",
+["Pourquoi mettre les prix dans une feuille Hypothèses ?|Pour tout recalculer en changeant une seule valeur|Pour alourdir le fichier|Pour cacher les chiffres|Les formules pointent vers les hypothèses, donc le budget reste cohérent.","Que montrer plutôt qu'un tableau dans la présentation ?|Un graphique|Un paragraphe|Une photo floue|Un graphique se comprend en quelques secondes.","Que vérifier entre les trois documents ?|Que les chiffres soient identiques partout|Que les couleurs soient les mêmes|Que les polices soient pareilles|Des chiffres différents font perdre la confiance du lecteur.","Quelle fonction additionne les dépenses ?|SOMME|NB.SI|NOMPROPRE|SOMME totalise une plage de cellules.","Pourquoi faire relire le dossier ?|Une personne extérieure repère ce qui n'est pas clair|Pour gagner du temps|Pour partager la responsabilité|Tu connais trop ton sujet pour voir tes propres oublis.","Que faire avant d'envoyer le dossier ?|Inspecter et nettoyer les métadonnées|Ajouter des mots de passe dans le texte|Supprimer le budget|Les informations cachées ne doivent pas fuiter."]));
 // Leçons supplémentaires, modules et visuels.
 // Visuels : @flux a > b · @cartes titre = texte ; … · @table a | b ; … · @touches Ctrl+C = Copier ; … · @fiches question = réponse ; … · @retenir a ; …
 const A = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
@@ -1756,7 +2027,7 @@ c3:"@cartes Urgence = on te presse ; Cadeau = trop beau ; Secret = on demande un
 // Modules : chaque liste d'identifiants forme un chapitre
 const MODULES = {
 bases:[["L'ordinateur","b1 b5 b6 b19 b7 b20 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14 b22 b23"],["Réseau et Internet","b4 b12 b13 b16 b24 b25"],["Penser comme un informaticien","b21 b26"]],
-bureautique:[["Documents","u1 u2 u6 u7"],["Tableur","u3 u4 u8 u9 u10"],["Présentation","u5"]],
+bureautique:[["Documents","u1 u2 u6 u7 u12"],["Tableur","u3 u4 u8 u9 u10 u13 u14 u15"],["Présentation","u5"],["Communiquer et collaborer","u17 u18 u19"],["Projet de synthèse","u20"]],
 python:[["Démarrer","p1 p2 p3 p4"],["Structurer","p5 p6 p9 p10 p18 p19 p21"],["Aller plus loin","p7 p11 p12 p16 p17 p20 p22 p23 p24 p8 p13 p25"]],
 restauration:[["Diagnostic","r5 r1 r8 r2"],["Système et entretien","r6 r3 r4 r7 r9 r10"]],
 cybersecurite:[["Fondations","c1 c2 c3 c7"],["Réseaux","c12 c4 c14"],["Défense","c5 c6 c16 c15 c8"],["Linux et surveillance","c10 c13 c17"],["Pratique","c11 c18 c20"]]
