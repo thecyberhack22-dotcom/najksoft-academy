@@ -111,6 +111,22 @@ button:disabled{opacity:.6;cursor:wait}
 .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .puces span{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--fg);border-radius:99px;padding:6px 12px;font-size:.85rem}
 .puces .i{width:16px;height:16px;color:var(--accent)}
+
+.profil{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:6px}.profil h2{margin:0;font-size:1.1rem}.profil small{color:var(--muted)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font:700 1.4rem "Space Grotesk",Inter,sans-serif;flex:none}
+.titreBloc{margin:24px 0 10px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button.petit{padding:8px 14px;font-size:.9rem;margin-top:6px}
+.liste{display:grid;gap:8px}
+button.rangee{display:flex;justify-content:flex-start;width:100%;gap:12px;background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:none;border-radius:12px;padding:8px 12px;text-align:left;font-weight:600;min-height:52px}
+button.rangee .rond{width:36px;height:36px}.rangee .lib{flex:1;min-width:0}.rangee>.i:last-child{color:var(--muted)}
+button.rangee.danger{color:var(--err)}button.rangee.danger .rond{background:var(--errbg);color:var(--err)}button.rangee.danger[data-sur]{background:var(--errbg);border-color:var(--err)}
+.statut{display:flex;align-items:center;gap:8px;margin:10px 2px 0;color:var(--muted);font-size:.88rem}
+#domaines legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button.seg{flex-direction:column;gap:4px;background:var(--card);color:var(--muted);border:1px solid var(--line);box-shadow:none;padding:10px 6px;font-size:.85rem}
+button.seg.on{color:var(--accent);border:2px solid var(--accent);background:var(--soft)}
+.titreBloc.danger{color:var(--err)}
+form#mdpform .champ{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1848,6 +1864,305 @@ Fais relire le dossier par une autre personne. Demande-lui : comprend-elle ce qu
 @retenir Un dossier solide a des chiffres cohérents partout ; Le budget part des hypothèses ; Fais relire par quelqu'un d'autre`,
 "Réalise le dossier complet : document de 5 pages, classeur de budget à trois feuilles avec graphique, présentation de 8 à 10 diapositives avec notes, puis exports PDF. Présente-le à voix haute en dix minutes à quelqu'un.",
 ["Pourquoi mettre les prix dans une feuille Hypothèses ?|Pour tout recalculer en changeant une seule valeur|Pour alourdir le fichier|Pour cacher les chiffres|Les formules pointent vers les hypothèses, donc le budget reste cohérent.","Que montrer plutôt qu'un tableau dans la présentation ?|Un graphique|Un paragraphe|Une photo floue|Un graphique se comprend en quelques secondes.","Que vérifier entre les trois documents ?|Que les chiffres soient identiques partout|Que les couleurs soient les mêmes|Que les polices soient pareilles|Des chiffres différents font perdre la confiance du lecteur.","Quelle fonction additionne les dépenses ?|SOMME|NB.SI|NOMPROPRE|SOMME totalise une plage de cellules.","Pourquoi faire relire le dossier ?|Une personne extérieure repère ce qui n'est pas clair|Pour gagner du temps|Pour partager la responsabilité|Tu connais trop ton sujet pour voir tes propres oublis.","Que faire avant d'envoyer le dossier ?|Inspecter et nettoyer les métadonnées|Ajouter des mots de passe dans le texte|Supprimer le budget|Les informations cachées ne doivent pas fuiter."]));
+// Lot 8 : restauration de machines. Installation, réparation et diagnostic par symptôme.
+const A8 = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
+
+A8("restauration",
+L("r13", "Le PC ne démarre pas : la méthode pas à pas", 50, R`## Ne touche à rien au hasard
+Un PC qui ne démarre pas se diagnostique en suivant la chaîne de démarrage, du plus simple au plus compliqué. À chaque étape, tu te demandes : jusqu'où le PC arrive-t-il ?
+@flux Courant > Carte mère > Écran > Test matériel > Disque > Système
+## Étape 1 : le courant
+- La prise murale fonctionne-t-elle ? Teste avec une lampe ou un autre appareil
+- Rallonge, multiprise et câble sont-ils en bon état ?
+- Portable : branche le chargeur et regarde le voyant. Retire la batterie si possible
+- Maintiens le bouton d'alimentation 30 secondes, débranché, pour vider l'électricité résiduelle
+## Étape 2 : signes de vie
+@table | Ce que tu observes | Cause probable ; Aucune lumière ni bruit | alimentation, câble, bouton ou carte mère ; Ventilateurs qui tournent et écran noir | écran, câble vidéo, RAM ; Bips au démarrage | un composant est signalé en défaut, souvent la RAM ; Logo du fabricant puis erreur | disque ou système ; Redémarrages en boucle | système endommagé ou mise à jour ratée
+## Étape 3 : l'écran
+Teste un autre câble ou un autre écran. Sur un PC de bureau, branche l'écran sur la carte graphique si elle existe, pas sur la carte mère.
+## Étape 4 : la RAM
+Éteins, débranche, ouvre le boîtier, retire la barrette et remets-la bien jusqu'au clic. Teste chaque barrette seule, dans chaque emplacement.
+## Étape 5 : les périphériques
+Débranche tout : clés USB, disques externes, imprimante. Un périphérique défectueux peut bloquer le démarrage.
+## Étape 6 : le BIOS
+Entre dans le BIOS (touche Suppr, F2 ou F10 selon la marque). Vérifie que le disque est détecté. S'il n'apparaît pas, le disque ou son câble est en cause. S'il apparaît, le problème vient probablement du système.
+## Étape 7 : réinitialiser le BIOS
+Retire la pile ronde (CR2032) de la carte mère pendant une minute, puis remets-la. Les réglages reviennent à leur état d'origine.
+## Noter les résultats
+Écris ce que tu as essayé et le résultat de chaque test. Tu ne répètes pas les mêmes essais et tu peux expliquer au client ce qui a été fait.
+! Éteins et débranche toujours avant d'ouvrir. Touche une partie métallique du boîtier pour te décharger.
+@retenir Suis la chaîne : courant, écran, RAM, disque, système ; Change un seul élément à la fois ; Note chaque test et son résultat`,
+"Prends un PC qui fonctionne (avec accord du propriétaire) et prépare une fiche de diagnostic pour chaque étape de la méthode. Simule ensuite une panne en débranchant l'écran et en retirant une barrette de RAM sur une machine de test, puis retrouve la cause en suivant ta fiche.",
+["Par où commencer pour un PC qui ne s'allume pas ?|Par le courant|Par le système|Par le disque|On vérifie d'abord le plus simple : prise, câble, chargeur.","Que montrent des ventilateurs qui tournent avec un écran noir ?|Que le PC reçoit du courant et que le problème est ailleurs|Que le disque est mort|Que le PC est éteint|Il faut alors tester l'écran, le câble vidéo et la RAM.","Que signalent souvent des bips au démarrage ?|Un composant en défaut, souvent la RAM|Une mise à jour|Un virus|Le code de bips dépend de la marque mais indique souvent la mémoire.","Pourquoi tester une barrette de RAM à la fois ?|Pour repérer laquelle est défectueuse|Pour gagner de la place|Pour accélérer le PC|Si le PC démarre avec une barrette et pas avec l'autre, tu as trouvé la coupable.","Que montre un disque absent du BIOS ?|Le disque ou son câble est en cause|Le système est endommagé|Le virus est parti|Si le BIOS ne voit pas le disque, aucun système ne peut démarrer dessus.","Pourquoi ne changer qu'un élément à la fois ?|Pour savoir ce qui a réglé ou causé le problème|Pour économiser du temps|C'est obligatoire|Plusieurs changements en même temps empêchent de trouver la vraie cause."]),
+L("r15", "Un PC lent : trouver la vraie cause", 45, R`## Lent, oui, mais pourquoi ?
+Un PC lent a presque toujours une cause précise. On la cherche avec les outils du système avant de toucher quoi que ce soit.
+@flux Observer > Mesurer > Trouver le coupable > Corriger > Vérifier
+## Étape 1 : le Gestionnaire des tâches
+Ouvre-le avec Ctrl + Maj + Échap. Dans l'onglet Processus, regarde les colonnes UC, Mémoire, Disque et Réseau.
+@cartes Disque à 100 pour cent = souvent un disque dur mécanique saturé ou une mise à jour en cours ; Mémoire à 90 pour cent = pas assez de RAM ou trop de programmes ouverts ; UC à 100 pour cent = un programme gourmand ou un virus ; Rien d'anormal = chercher du côté du démarrage ou du matériel
+## Étape 2 : le démarrage
+Onglet Démarrage du Gestionnaire des tâches : désactive les programmes inutiles qui se lancent à l'allumage. Garde l'antivirus.
+## Étape 3 : la place sur le disque
+Un disque presque plein ralentit tout. Garde au moins 15 pour cent d'espace libre. Utilise Paramètres, Système, Stockage et le nettoyage de disque.
+## Étape 4 : les mises à jour et les virus
+Une mise à jour en cours rend le PC lent un moment : laisse-la finir. Lance une analyse complète avec Sécurité Windows.
+## Étape 5 : le matériel
+@table | Situation | Solution ; Disque dur mécanique | passer à un SSD, c'est le gain le plus fort ; 4 Go de RAM ou moins | passer à 8 Go ; PC très poussiéreux | nettoyer et changer la pâte thermique ; Portable en économie d'énergie | passer en mode performances
+## Étape 6 : la chaleur
+Quand le processeur surchauffe, il ralentit tout seul pour se protéger. Si le ventilateur souffle fort et que le PC devient brûlant, nettoie-le.
+## Ce qu'il ne faut pas faire
+- Installer des « optimiseurs » ou des « nettoyeurs de registre » trouvés sur Internet
+- Désactiver l'antivirus pour gagner en vitesse
+- Supprimer des fichiers système
+## Vérifier le résultat
+Mesure le temps de démarrage avant et après, par exemple avec un chronomètre. Montre la différence au client.
+@retenir Mesure avant de corriger ; Un SSD est la meilleure amélioration d'un vieux PC ; Évite les logiciels qui promettent d'accélérer le PC`,
+"Choisis un PC lent. Chronomètre son démarrage, note l'utilisation du disque, de la RAM et du processeur, applique deux corrections (démarrage, espace disque) et chronomètre à nouveau. Rédige un compte rendu d'une demi-page.",
+["Quel outil ouvre-t-on d'abord pour comprendre la lenteur ?|Le Gestionnaire des tâches|Le Bloc-notes|La Corbeille|Il montre ce qui consomme le processeur, la mémoire et le disque.","Que signale un disque à 100 pour cent en permanence ?|Souvent un disque dur saturé ou une mise à jour|Une souris défectueuse|Un écran cassé|Un disque mécanique lent explique beaucoup de PC qui rament.","Quelle est l'amélioration la plus efficace d'un vieux PC ?|Passer à un SSD|Changer le clavier|Ajouter un fond d'écran|Un SSD charge le système et les programmes bien plus vite.","Pourquoi éviter les nettoyeurs de registre ?|Ils apportent peu et peuvent causer des problèmes|Ils sont trop chers|Ils sont trop rapides|Le gain est faible et le risque d'abîmer le système est réel.","Combien d'espace libre garder sur le disque ?|Au moins 15 pour cent|Aucun|1 pour cent|Un disque presque plein ralentit les écritures et les mises à jour.","Pourquoi un processeur chaud ralentit-il ?|Il réduit sa vitesse pour se protéger|Il est fatigué|Il change de système|Le bridage thermique protège le processeur de la surchauffe."]),
+L("r16", "Écrans bleus et plantages", 45, R`## Que veut dire un écran bleu ?
+Un écran bleu (BSOD) apparaît quand Windows rencontre une erreur grave et s'arrête pour éviter des dégâts. L'écran donne un code d'arrêt qui oriente le diagnostic.
+@flux Noter le code > Chercher les changements récents > Tester RAM et disque > Corriger
+## Noter les informations
+- Le texte du code d'arrêt, par exemple [[MEMORY_MANAGEMENT]]
+- Quand il se produit : au démarrage, en jouant, au branchement d'un appareil
+- Ce qui a changé récemment : mise à jour, nouveau pilote, nouveau matériel
+## Quelques codes fréquents
+@table | Code | Piste ; MEMORY_MANAGEMENT | RAM défectueuse ou mal installée ; INACCESSIBLE_BOOT_DEVICE | disque, pilote de stockage ou système endommagé ; CRITICAL_PROCESS_DIED | fichiers système corrompus ; DRIVER_IRQL_NOT_LESS_OR_EQUAL | pilote défectueux ; SYSTEM_SERVICE_EXCEPTION | pilote ou logiciel incompatible
+## Les causes principales
+@cartes Pilotes = un pilote récent ou défectueux, première cause ; Mémoire = RAM en défaut ; Disque = secteurs endommagés ; Chaleur = surchauffe du processeur ou de la carte graphique ; Fichiers système = corruption après coupure brutale
+## Les tests à faire
+~~~
+mdsched.exe
+~~~
+Cette commande lance le diagnostic de la mémoire Windows : le PC redémarre et teste la RAM. Pour le disque :
+~~~
+chkdsk C: /f
+sfc /scannow
+~~~
+## Corriger
+- Si le problème est apparu après un pilote : démarre en mode sans échec et restaure l'ancien pilote
+- Après une mise à jour : désinstalle-la dans Paramètres, Windows Update, Historique
+- Utilise la Restauration du système pour revenir à une date où tout marchait
+- RAM défectueuse : teste chaque barrette seule et remplace la mauvaise
+## Les journaux
+Windows garde la trace des plantages dans l'Observateur d'événements, Journaux Windows, Système. Cherche les erreurs critiques à l'heure du plantage.
+## Quand c'est le matériel
+Si les écrans bleus ont des codes différents à chaque fois, pense à la RAM, au disque ou à l'alimentation.
+! Un écran bleu isolé n'est pas grave. Des plantages répétés doivent être traités sans attendre : sauvegarde d'abord.
+@retenir Note le code d'arrêt et le contexte ; Les pilotes sont la première cause ; Des codes différents à chaque fois pointent vers le matériel`,
+"Provoque un diagnostic de mémoire avec mdsched.exe sur une machine de test, ouvre l'Observateur d'événements et trouve la dernière erreur critique. Écris une fiche « Écran bleu » qui résume les trois premiers contrôles à faire.",
+["Que montre un écran bleu ?|Une erreur grave qui arrête Windows|Une mise à jour réussie|Un virus obligatoirement|Windows s'arrête pour éviter d'endommager le système.","Que faut-il noter en premier ?|Le code d'arrêt|La couleur|Le fond d'écran|Ce code oriente le diagnostic.","Quelle est la cause la plus fréquente ?|Un pilote|Un câble réseau|Le clavier|Un pilote défectueux ou récent provoque beaucoup de plantages.","Quel outil teste la mémoire ?|mdsched.exe|calc.exe|notepad.exe|L'outil de diagnostic de mémoire Windows redémarre le PC et teste la RAM.","Que faire si le problème est apparu après une mise à jour ?|La désinstaller ou restaurer le système|Réinstaller le BIOS|Changer l'écran|Revenir à un état stable est souvent la solution rapide.","Que suggèrent des codes différents à chaque plantage ?|Un problème matériel comme la RAM ou le disque|Un virus unique|Un bon fonctionnement|Un même code pointe vers un pilote, des codes variés vers du matériel instable."]),
+L("r17", "Pas d'Internet : diagnostiquer un problème réseau", 50, R`## Du plus simple au plus profond
+Quand Internet ne marche pas, on remonte la chaîne : appareil, réseau local, box, Internet, noms de sites.
+@flux Appareil > Wi-Fi ou câble > Box > Internet > DNS
+## Étape 1 : les vérifications simples
+- Le mode avion est-il désactivé ?
+- Le Wi-Fi est-il activé ? Le câble est-il bien branché ?
+- Les autres appareils (téléphone) ont-ils Internet ? Si non, le problème vient de la box ou du fournisseur
+- Redémarre la box : éteins-la 30 secondes puis rallume-la
+## Étape 2 : lire l'adresse IP
+~~~
+ipconfig
+~~~
+@table | Ce que tu lis | Signification ; 192.168.x.x | adresse normale reçue de la box ; 169.254.x.x | le PC n'a pas reçu d'adresse de la box ; Aucune adresse | pas de connexion physique ou Wi-Fi coupé
+## Étape 3 : les tests ping
+~~~
+ping 192.168.1.1
+ping 8.8.8.8
+ping google.com
+~~~
+@cartes Le premier test = ta box répond-elle ? Sinon le problème est local ; Le deuxième test = Internet répond-il sans noms ? Sinon la box ou le fournisseur ; Le troisième test = les noms de sites fonctionnent-ils ? Sinon le DNS est en cause
+## Étape 4 : réparer
+~~~
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+~~~
+Si le problème continue, ouvre l'invite de commandes en administrateur :
+~~~
+netsh winsock reset
+netsh int ip reset
+~~~
+Puis redémarre le PC. Paramètres, Réseau et Internet, Paramètres réseau avancés, Réinitialisation du réseau remet tout à zéro.
+## Étape 5 : le pilote de la carte réseau
+Gestionnaire de périphériques, Cartes réseau : un triangle jaune indique un problème. Mets à jour ou réinstalle le pilote.
+## Le Wi-Fi seulement
+- Rapproche-toi de la box
+- Change de canal ou de bande (2,4 ou 5 GHz) dans la box
+- Oublie le réseau Wi-Fi et reconnecte-toi avec le mot de passe
+## Documenter
+Note l'adresse IP, les résultats des ping et ce qui a réglé le problème.
+@retenir Teste la chaîne de l'appareil vers Internet ; 169.254 signifie que la box n'a pas donné d'adresse ; ping 8.8.8.8 teste Internet sans passer par le DNS`,
+"Sur ta machine, lance ipconfig puis les trois ping de la leçon et note chaque résultat. Désactive ensuite ta carte réseau, observe l'erreur, réactive-la et reprends le diagnostic. Écris l'arbre de décision en cinq lignes.",
+["Que montre une adresse en 169.254 ?|Le PC n'a pas reçu d'adresse de la box|Internet marche parfaitement|Le PC est infecté|C'est une adresse automatique de secours, signe d'un problème de DHCP.","Que teste ping 8.8.8.8 ?|Si Internet répond sans passer par les noms|Le DNS seulement|La RAM|Ce test sépare les problèmes de connexion des problèmes de noms.","Si ping 8.8.8.8 marche mais pas ping google.com, c'est…|un problème de DNS|un câble coupé|un écran cassé|Internet répond, mais les noms ne sont pas traduits en adresses.","Quelle commande vide le cache DNS ?|ipconfig /flushdns|ipconfig /all|ping|Elle efface les anciennes réponses du DNS gardées par le PC.","Que faire quand tous les appareils sont sans Internet ?|Vérifier la box et le fournisseur|Réinstaller Windows|Changer le clavier|Si le téléphone n'a pas Internet non plus, le PC n'est pas en cause.","Pourquoi redémarrer la box ?|Elle peut avoir un blocage temporaire|Pour la mettre à jour|Pour effacer le PC|Un redémarrage règle beaucoup de pannes passagères."]),
+L("r18", "Périphériques, pilotes, son, USB et imprimante", 45, R`## Le Gestionnaire de périphériques
+Clic droit sur Démarrer puis Gestionnaire de périphériques. Il liste le matériel du PC.
+@cartes Triangle jaune = un problème de pilote ; Flèche vers le bas = le périphérique est désactivé ; Inconnu = Windows ne reconnaît pas le matériel
+## Réparer un pilote
+@flux Mise à jour > Désinstaller et redémarrer > Pilote du fabricant > Restaurer l'ancien
+- Clic droit, Mettre à jour le pilote
+- Si ça ne marche pas : désinstalle le périphérique et redémarre, Windows le réinstalle
+- Télécharge le pilote sur le site officiel du fabricant, jamais sur un site inconnu
+- Si un pilote récent cause des problèmes : Propriétés, Pilote, Restaurer le pilote
+## Une clé USB ou un disque externe non reconnu
+- Essaie un autre port, de préférence à l'arrière du PC de bureau
+- Essaie un autre câble
+- Teste sur un autre ordinateur
+- Dans la Gestion des disques (clic droit sur Démarrer), vérifie qu'il apparaît et qu'il a une lettre
+- Un disque externe puissant peut demander un hub alimenté
+## Pas de son
+- Volume, muet, bon périphérique de sortie dans la barre des tâches
+- Clic droit sur le haut-parleur, Dépanner les problèmes audio
+- Services Windows : vérifie que Windows Audio est démarré
+- Teste avec un casque pour isoler le haut-parleur
+## Une imprimante qui n'imprime pas
+@table | Symptôme | Action ; File d'attente bloquée | annuler les documents et relancer ; Imprimante hors ligne | vérifier le câble ou le Wi-Fi et l'imprimante par défaut ; Pas de papier ou bourrage | vérifier le bac ; Pilote absent | installer celui du fabricant
+Pour vider une file bloquée, ouvre l'invite de commandes en administrateur :
+~~~
+net stop spooler
+net start spooler
+~~~
+## Clavier ou souris qui ne répond plus
+Change de port USB, essaie les piles, teste sur un autre PC. Sur portable, vérifie la touche qui désactive le pavé tactile.
+## Écran et affichage
+Win + P change le mode d'affichage (dupliquer, étendre). Vérifie le câble HDMI et la résolution dans Paramètres, Affichage.
+## Bonne pratique
+Quand tu règles un problème, note le modèle exact du périphérique et la version du pilote. Le client en aura besoin plus tard.
+@retenir Un triangle jaune signale un problème de pilote ; Télécharge les pilotes chez le fabricant ; Teste sur un autre appareil pour isoler la panne`,
+"Prépare un atelier de dépannage avec quatre pannes simulées : un périphérique désactivé, un son coupé, une imprimante en pause et un port USB à essayer. Résous chacune en ouvrant le bon outil et note les étapes.",
+["Que signifie un triangle jaune dans le Gestionnaire de périphériques ?|Un problème de pilote|Un virus|Un nouvel écran|Windows signale que le matériel ne fonctionne pas correctement.","Où télécharger un pilote ?|Sur le site du fabricant|Sur un site de pilotes gratuits inconnu|Dans un e-mail|Les sites inconnus peuvent cacher des programmes malveillants.","Que faire si une clé USB n'est pas reconnue ?|Changer de port, de câble et tester sur un autre PC|Formater tout de suite|Jeter le PC|Ces tests séparent un problème de port d'un problème de clé.","Que fait net stop spooler puis net start spooler ?|Redémarre le service d'impression|Efface Windows|Éteint le PC|C'est la façon de vider une file d'impression bloquée.","Pour isoler une panne de son, on…|teste avec un casque|change le disque|réinstalle Windows|Si le casque marche, le problème vient plutôt du haut-parleur.","Que permet Win + P ?|Choisir le mode d'affichage des écrans|Ouvrir un programme|Imprimer|Dupliquer, étendre ou changer l'écran principal."]),
+L("r11", "Installer Windows pas à pas avec une clé USB", 70, R`## Avant de commencer
+@flux Sauvegarder > Préparer la clé > Démarrer dessus > Installer > Configurer
+## Prépare tout
+- Sauvegarde les données du client sur un support externe : une installation propre efface le disque
+- Vérifie la configuration : Windows 11 demande un processeur récent, 4 Go de RAM, 64 Go de stockage, UEFI avec Secure Boot et TPM 2.0
+- Windows 10 ne reçoit plus de mises à jour gratuites depuis octobre 2025 : privilégie Windows 11 quand le PC le permet
+- Note si possible la clé ou la licence liée au PC
+- Prépare une clé USB de 8 Go minimum, qui sera effacée
+- Garde sous la main les pilotes réseau, au cas où Windows ne détecte pas le Wi-Fi
+## Créer la clé d'installation
+Télécharge sur le site officiel de Microsoft l'Outil de création de média, lance-le, choisis la langue et la version, puis « Clé USB ». Il télécharge Windows et prépare la clé. Rufus est une alternative gratuite et connue.
+## Démarrer sur la clé
+Branche la clé, allume le PC et appuie plusieurs fois sur la touche du menu de démarrage. Elle dépend de la marque.
+@table | Marque | Touches courantes ; Dell | F12 ; HP | Échap puis F9 ; Lenovo | F12 ou bouton Novo ; Asus | Échap ou F8 ; Acer | F12
+Choisis la clé USB (parfois nommée UEFI) dans le menu.
+## Les écrans d'installation
+- Langue et clavier
+- Installer maintenant
+- Clé de produit : si tu possèdes une licence, entre-la. Sinon, tu pourras activer plus tard avec une licence valable
+- Type : Personnalisé, pour une installation propre
+- Choix du disque : sélectionne les partitions de l'ancien système et supprime-les pour obtenir de l'espace non alloué, puis installe sur cet espace
+! Supprimer des partitions efface leur contenu. Vérifie bien le disque choisi, surtout s'il y en a deux.
+- Le PC redémarre plusieurs fois : retire la clé USB au premier redémarrage
+## La configuration initiale
+Région, clavier, réseau, compte. Un compte Microsoft est demandé sur beaucoup de versions. Choisis un mot de passe solide.
+## Après l'installation
+@cartes Windows Update = installe toutes les mises à jour disponibles ; Pilotes = vérifie le Gestionnaire de périphériques et installe ceux qui manquent ; Sécurité = laisse Sécurité Windows activé ; Logiciels = installe le nécessaire depuis les sites officiels ; Activation = utilise une licence authentique
+## À ne pas faire
+- Utiliser une version piratée ou un « crack » : risque de virus et problème légal
+- Installer sur un disque contenant des données non sauvegardées
+- Éteindre le PC pendant l'installation
+@retenir Sauvegarde avant d'effacer ; Utilise l'outil officiel de Microsoft ; Après l'installation, mets à jour et installe les pilotes`,
+"Dans une machine virtuelle (VirtualBox), installe Windows en suivant toutes les étapes. Note la touche de démarrage de trois marques, la configuration minimale de Windows 11 et rédige une checklist en 12 points pour une installation chez un client.",
+["Pourquoi sauvegarder avant d'installer ?|L'installation propre efface le disque|Windows l'exige|Pour accélérer|Supprimer les partitions détruit leur contenu.","Où télécharger l'outil de création de média ?|Sur le site officiel de Microsoft|Sur un site de crack|Par e-mail|Les sources officielles évitent les virus.","Que faut-il pour accéder au menu de démarrage ?|Appuyer sur la bonne touche au démarrage|Débrancher l'écran|Retirer la RAM|La touche dépend de la marque.","Quel type d'installation choisir pour repartir de zéro ?|Personnalisé|Mise à niveau|Aucune|Il permet de choisir et d'effacer les partitions.","Quand retirer la clé USB ?|Au premier redémarrage|Au début|Jamais|Sinon le PC redémarre sur la clé au lieu de continuer.","Que faire après l'installation ?|Mettre à jour et installer les pilotes|Éteindre l'antivirus|Installer un crack|Les mises à jour et pilotes complètent un système propre."]),
+L("r14", "Réparer Windows : mode sans échec et outils de récupération", 55, R`## Quand Windows ne démarre plus bien
+Windows propose des outils de réparation intégrés. Il faut savoir les trouver et les utiliser dans le bon ordre.
+@flux Sans échec > Restauration > Réparation du démarrage > Réparation des fichiers > Réinitialisation
+## Accéder à l'environnement de récupération
+Après trois démarrages ratés, Windows ouvre tout seul l'écran de récupération. Sinon :
+- Dans Windows : maintiens Maj et clique sur Redémarrer
+- Avec la clé d'installation : choisis « Réparer l'ordinateur » au lieu d'installer
+Ensuite : Dépannage, puis Options avancées.
+## Les options avancées
+@cartes Restauration du système = revient à un point antérieur sans toucher aux documents ; Réparation du démarrage = corrige les fichiers de démarrage ; Paramètres de démarrage = permet d'ouvrir le mode sans échec ; Désinstaller les mises à jour = retire la dernière mise à jour qui pose problème ; Invite de commandes = outils manuels
+## Le mode sans échec
+Windows démarre avec le minimum de pilotes et de programmes. Si le PC fonctionne en mode sans échec, le problème vient d'un pilote ou d'un programme. Tu peux alors le désinstaller.
+## Les commandes de réparation
+Dans l'invite de commandes (en administrateur) :
+~~~
+sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth
+chkdsk C: /f
+~~~
+@table | Commande | Rôle ; sfc /scannow | vérifie et répare les fichiers système ; DISM | répare l'image Windows utilisée par sfc ; chkdsk C: /f | vérifie et corrige les erreurs du disque
+Depuis l'environnement de récupération, pour le démarrage :
+~~~
+bootrec /fixmbr
+bootrec /fixboot
+bootrec /rebuildbcd
+~~~
+## Réinitialiser le PC
+Dépannage, Réinitialiser ce PC : tu peux conserver tes fichiers ou tout supprimer. C'est la dernière solution avant de réinstaller.
+## Méthode
+- Commence par l'option la moins destructive
+- Sauvegarde les données dès que possible, par exemple depuis l'invite de commandes ou un système sur clé USB
+- Note chaque action et son résultat
+! Ne lance jamais une réinitialisation complète sans accord du client.
+@retenir Utilise les outils du moins destructif au plus destructif ; Le mode sans échec isole les pilotes et programmes ; sfc et DISM réparent les fichiers système`,
+"Sur une machine virtuelle, provoque un problème (désinstalle un pilote ou installe un programme douteux), démarre en mode sans échec, utilise la restauration du système, puis lance sfc /scannow. Rédige l'ordre des outils du moins au plus destructif.",
+["Que fait le mode sans échec ?|Démarre Windows avec le minimum de pilotes|Efface le disque|Installe Linux|Il aide à isoler un pilote ou programme fautif.","Quelle commande répare les fichiers système ?|sfc /scannow|ping|dir|Elle vérifie les fichiers protégés de Windows.","Quelle est l'option la moins destructive ?|La restauration du système|La réinitialisation complète|La réinstallation|Elle revient à un état antérieur sans toucher tes documents.","À quoi sert DISM ?|Réparer l'image Windows utilisée par sfc|Compter les fichiers|Réseau|Elle fournit des fichiers sains à sfc.","Que fait chkdsk C: /f ?|Vérifie et corrige le disque|Efface C|Change le thème|Cherche et corrige les erreurs du système de fichiers.","Que faire avant une réinitialisation complète ?|Obtenir l'accord du client et sauvegarder|Rien|Brancher une souris|Une réinitialisation peut effacer les données et réglages."]),
+L("r12", "Installer Linux : essayer, installer, cohabiter avec Windows", 60, R`## Pourquoi apprendre à installer Linux ?
+Linux est gratuit, léger et pratique pour redonner vie à un vieux PC. Il est aussi indispensable pour la cybersécurité et les serveurs. Ubuntu est la distribution la plus simple pour débuter.
+@flux Télécharger > Créer la clé > Essayer > Installer
+## Préparer la clé
+- Télécharge l'image ISO sur le site officiel d'Ubuntu
+- Crée la clé avec Rufus ou balenaEtcher
+- Démarre dessus avec la touche du menu de démarrage
+## Essayer sans rien installer
+Au démarrage, choisis « Essayer Ubuntu » : il tourne depuis la clé sans toucher au disque. Teste le Wi-Fi, le son, l'écran et le clavier. Si tout marche, tu peux installer.
+## Les trois façons d'installer
+@cartes Linux seul = efface le disque, c'est la solution la plus simple et la plus rapide ; Double démarrage = Windows et Linux sur le même disque avec un choix au démarrage ; Machine virtuelle = Linux dans une fenêtre dans Windows, sans risque
+## Le double démarrage
+- Sauvegarde Windows avant tout
+- Réduis la partition Windows depuis Windows (Gestion des disques, Réduire le volume) pour libérer 30 à 50 Go
+- Désactive le démarrage rapide de Windows
+- Dans l'installateur, choisis « Installer à côté de Windows »
+- Au démarrage, un menu te propose Ubuntu ou Windows
+! Une erreur de partition peut faire perdre des données. Ne le fais pas chez un client sans sauvegarde.
+## Les premières commandes
+~~~
+sudo apt update
+sudo apt upgrade
+sudo apt install vlc
+~~~
+## Si Windows ne démarre plus après l'installation
+Reviens dans le BIOS et mets le gestionnaire de démarrage Windows en premier, ou répare le démarrage avec la clé d'installation Windows.
+## Redonner vie à un vieux PC
+Sur une machine de 4 Go de RAM ou moins, utilise une version légère comme Xubuntu ou Lubuntu.
+@retenir Essaie Linux avant de l'installer ; Sauvegarde avant un double démarrage ; Une version légère redonne vie à un vieux PC`,
+"Installe Ubuntu dans une machine virtuelle, mets-le à jour, installe un programme en ligne de commande puis écris les trois façons d'installer Linux avec avantages et risques de chacune.",
+["Que permet « Essayer Ubuntu » ?|Tester sans toucher au disque|Effacer Windows|Installer un virus|Le système tourne depuis la clé USB.","Quelle option efface tout le disque ?|Linux seul|Machine virtuelle|Double démarrage|Elle remplace complètement l'ancien système.","Quel est le risque du double démarrage ?|Une erreur de partition peut faire perdre des données|Il est illégal|Il casse l'écran|C'est pourquoi on sauvegarde avant.","Quelle commande met à jour Ubuntu ?|sudo apt update puis sudo apt upgrade|ipconfig|ping|Update actualise la liste, upgrade installe les mises à jour.","Pour un vieux PC avec 4 Go de RAM, quelle version choisir ?|Une version légère comme Xubuntu|La plus lourde|Aucune|Elle consomme moins de mémoire.","Comment pratiquer Linux sans risque ?|Dans une machine virtuelle|Sur le PC du client|Sans sauvegarde|Une VM se restaure en cas d'erreur."]),
+L("r19", "Surchauffe, alimentation et batterie", 45, R`## La chaleur, ennemie des composants
+Un PC trop chaud ralentit, plante ou s'éteint. Un portable qui chauffe est un symptôme à traiter.
+@flux Mesurer > Nettoyer > Vérifier la ventilation > Remplacer
+## Mesurer
+Des outils gratuits comme HWMonitor affichent les températures. Repères au repos et en charge :
+@table | Composant | Température normale | Zone à surveiller ; Processeur au repos | 30 à 50 degrés | plus de 60 degrés ; Processeur en charge | 60 à 80 degrés | plus de 90 degrés ; Disque | 30 à 45 degrés | plus de 55 degrés
+## Les causes de surchauffe
+- Poussière dans le ventilateur et les grilles
+- Pâte thermique sèche (PC de plus de 3 ou 4 ans)
+- Ventilateur bloqué ou en panne
+- Portable posé sur un lit, un canapé ou les genoux
+- Pièce très chaude
+## Nettoyer
+Éteins, débranche et retire la batterie. Utilise une bombe d'air sec par courtes rafales, en bloquant le ventilateur avec un doigt ou un cure-dent pour qu'il ne tourne pas trop vite. Ne passe jamais l'aspirateur sur les composants.
+## Changer la pâte thermique
+Retire le dissipateur, nettoie l'ancienne pâte avec de l'alcool isopropylique, applique une petite quantité (un grain de riz) de nouvelle pâte et remets le dissipateur en serrant en croix.
+## Les signes d'une alimentation défaillante
+- Le PC s'éteint ou redémarre sans raison, surtout en charge
+- Il ne s'allume plus, sans aucun signe de vie
+- Odeur de brûlé, bruit de claquement
+! Ne démonte jamais le bloc d'alimentation d'un PC de bureau : il garde du courant dangereux même débranché. Remplace-le entier.
+## La batterie d'un portable
+~~~
+powercfg /batteryreport
+~~~
+Cette commande crée un rapport qui compare la capacité d'origine et la capacité actuelle. En dessous de 60 pour cent, la batterie est usée.
+@cartes Chargeur = vérifie le voyant et la tension indiquée ; Batterie usée = autonomie très courte, remplace-la ; Batterie gonflée = danger, arrête de l'utiliser et fais-la remplacer ; Prise du chargeur = jeu ou chaleur anormale, à réparer
+! Une batterie gonflée peut prendre feu. Ne la perce pas et ne la charge plus.
+@retenir Nettoie régulièrement la poussière ; Mesure les températures avant de conclure ; Ne démonte jamais une alimentation et remplace une batterie gonflée`,
+"Installe un outil de température sur un PC, note les valeurs au repos puis sous charge (vidéo ou jeu pendant 5 minutes). Si c'est un portable, génère le rapport de batterie et calcule le pourcentage de capacité restante.",
+["Quel signe indique une surchauffe ?|Le PC ralentit ou s'éteint|L'écran change de couleur|Le clavier clique|La protection thermique réduit les performances ou coupe le PC.","Comment nettoyer la poussière ?|Avec de l'air sec en courtes rafales|Avec de l'eau|Avec un aspirateur sur la carte|L'aspirateur peut créer de l'électricité statique.","Quelle quantité de pâte thermique ?|Un petit grain|Une couche épaisse|Tout le tube|Trop de pâte isole au lieu de conduire la chaleur.","Peut-on ouvrir une alimentation de PC ?|Non, elle garde du courant dangereux|Oui, c'est facile|Oui, avec un tournevis|Les condensateurs restent chargés même débranchés.","Que fait powercfg /batteryreport ?|Crée un rapport sur l'état de la batterie|Efface la batterie|Charge plus vite|Il compare la capacité d'origine et actuelle.","Que faire d'une batterie gonflée ?|Arrêter de l'utiliser et la remplacer|La percer|La charger la nuit|Elle présente un risque d'incendie."]));
 // Leçons supplémentaires, modules et visuels.
 // Visuels : @flux a > b · @cartes titre = texte ; … · @table a | b ; … · @touches Ctrl+C = Copier ; … · @fiches question = réponse ; … · @retenir a ; …
 const A = (dom, ...l) => DOMAINES[dom].lecons.push(...l);
@@ -2044,7 +2359,7 @@ const MODULES = {
 bases:[["L'ordinateur","b1 b5 b6 b19 b7 b20 b8"],["Utiliser Windows","b2 b3 b9 b10 b11 b14 b22 b23"],["Réseau et Internet","b4 b12 b13 b16 b24 b25"],["Penser comme un informaticien","b21 b26"]],
 bureautique:[["Documents","u1 u2 u6 u7 u12"],["Tableur","u3 u4 u8 u9 u10 u13 u14 u15"],["Présentation","u5"],["Communiquer et collaborer","u17 u18 u19"],["Projet de synthèse","u20"]],
 python:[["Démarrer","p1 p2 p3 p4"],["Structurer","p5 p6 p9 p10 p18 p19 p21"],["Aller plus loin","p7 p11 p12 p16 p17 p20 p22 p23 p24 p8 p13 p25"]],
-restauration:[["Diagnostic","r5 r1 r8 r2"],["Système et entretien","r6 r3 r4 r7 r9 r10"]],
+restauration:[["Diagnostic","r5 r1 r13 r15 r16 r17 r18 r8 r2"],["Installer et réparer le système","r6 r3 r11 r14 r12"],["Entretien et matériel","r4 r7 r19 r9 r10"]],
 cybersecurite:[["Fondations","c1 c2 c3 c7"],["Réseaux","c12 c4 c14"],["Défense","c5 c6 c16 c15 c8"],["Linux et surveillance","c10 c13 c17"],["Pratique","c11 c18 c20"]]
 };
 for (const [k, mods] of Object.entries(MODULES)) {
@@ -2444,6 +2759,12 @@ const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(data)
 function sauver() { ecrireLocal(); if (EN_LIGNE) planifier(); }
 
 const ICONES = {
+  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  telecharger: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  retour2: '<path d="M4 4v6h6M4 10a8 8 0 1 1 2 6"/>',
+  sortie: '<path d="M10 4H5v16h5M15 8l5 4-5 4M20 12H9"/>',
+  corbeille: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+  chevron: '<path d="M9 6l6 6-6 6"/>',
   groupe: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-4 3.5-6 7-6s6.2 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3.4 2.4 4 6"/>',
   retour: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   ecran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
@@ -2656,13 +2977,49 @@ function entree(h) {
   <p class="actions">${!neuf && RECUP ? '<a href="#oubli">Mot de passe oublié ?</a> · ' : ""}${neuf ? 'Déjà inscrit ? <a href="#connexion">Se connecter</a>' : 'Nouveau ? <a href="#inscription">Créer un compte</a>'}</p>`;
 }
 
-const compte = c => `<h1>Mon compte</h1><p>${esc(c.nom)}</p><form id="domaines">${choix(c)}<p id="erreur" role="alert"></p><button type="button" data-envoi>Enregistrer</button></form>
+const rangee = (action, icone, texte, classe = "") => `<button type="button" class="rangee ${classe}" data-action="${action}"><span class="rond">${ic(icone)}</span><span class="lib">${texte}</span>${ic("chevron")}</button>`;
+const apparence = () => [["", "ecran", "Auto"], ["light", "soleil", "Clair"], ["dark", "lune", "Sombre"]].map(([v, i, t]) => `<button type="button" class="seg ${(data.theme || "") === v ? "on" : ""}" data-theme-choix="${v}">${ic(i)}<span>${t}</span></button>`).join("");
+const compte = c => `<h1>Mon compte</h1>
+<div class="profil"><span class="avatar" aria-hidden="true">${esc((c.nom[0] || "?").toUpperCase())}</span><div><h2>${esc(c.nom)}</h2><small>${xp(c)} points · ${toutes.filter(l => reussie(c, l.id)).length} leçons validées</small></div></div>
+<p class="statut">${ic(EN_LIGNE ? "coche" : "info")} ${EN_LIGNE ? "Compte en ligne : ta progression te suit sur tous tes appareils." : "Compte gardé sur cet appareil seulement."}</p>
+<h3 class="titreBloc">Mes domaines</h3><form id="domaines">${choix(c)}<p id="erreur" role="alert"></p><button type="button" class="petit" data-envoi>${ic("coche")} Enregistrer</button></form>
+<h3 class="titreBloc">Apparence</h3><div class="segments" role="group" aria-label="Apparence">${apparence()}</div>
+<h3 class="titreBloc">Mot de passe</h3><form id="mdpform"><div class="champ"><label for="ancien">Mot de passe actuel</label><input type="password" id="ancien" autocomplete="current-password"></div>
+<div class="champ"><label for="nouveau">Nouveau mot de passe (8 caractères minimum)</label><input type="password" id="nouveau" autocomplete="new-password"></div>
+<div class="champ"><label for="confirmation">Répète le nouveau mot de passe</label><input type="password" id="confirmation" autocomplete="new-password"></div>
+<p id="erreur" role="alert"></p><button type="button" class="petit" data-envoi>${ic("cadenas")} Changer le mot de passe</button></form>
 ${sectionMail(c)}
-<div class="actions"><button class="simple" data-action="sortir">Se déconnecter</button><button class="simple" data-action="supprimer">Supprimer mon compte</button></div>`;
+<h3 class="titreBloc">Mes données</h3><div class="liste">${rangee("exporter", "telecharger", "Télécharger mes données")}</div>
+<h3 class="titreBloc">Session</h3><div class="liste">${rangee("sortir", "sortie", "Se déconnecter")}</div>
+<h3 class="titreBloc danger">Zone danger</h3><div class="liste">${rangee("reinit", "retour2", "Recommencer ma progression à zéro", "danger")}${rangee("supprimer", "corbeille", "Supprimer mon compte", "danger")}</div>`;
+
+async function changerMdp(f, erreur) {
+  const c = moi(), ancien = f.querySelector("#ancien").value, neuf = f.querySelector("#nouveau").value;
+  if (!ancien) return erreur("Écris ton mot de passe actuel.");
+  if (neuf.length < 8) return erreur("Le nouveau mot de passe doit avoir au moins 8 caractères.");
+  if (neuf !== f.querySelector("#confirmation").value) return erreur("Les deux nouveaux mots de passe sont différents.");
+  if (neuf === ancien) return erreur("Le nouveau mot de passe doit être différent de l'ancien.");
+  const fini = () => { f.querySelectorAll("input").forEach(i => { i.value = ""; }); info(f, "Mot de passe changé."); };
+  if (!EN_LIGNE) {
+    if (c.cle !== empreinte(c.id + ancien)) return erreur("Mot de passe actuel incorrect.");
+    c.cle = empreinte(c.id + neuf); sauver(); return fini();
+  }
+  const bouton = f.querySelector("[data-envoi]"); bouton.disabled = true;
+  try {
+    const r = await authentifier("signInWithPassword", { email: c.email || c.nom.toLowerCase() + FAUX, password: ancien, returnSecureToken: true });
+    const u = await authentifier("update", { idToken: r.idToken, password: neuf, returnSecureToken: true });
+    jeton = { uid: c.id, valeur: u.idToken, fin: Date.now() + 50 * 60000 }; c.renouveler = u.refreshToken; ecrireLocal(); fini();
+  } catch (e) { erreur(e.message === MSG_CONN ? "Mot de passe actuel incorrect." : e.message); }
+  bouton.disabled = false;
+}
+function exporterDonnees() {
+  const c = moi(), blob = new Blob([JSON.stringify({ nom: c.nom, domaines: c.domaines, fait: c.fait, examens: c.examens || {}, exporte: new Date().toISOString() }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mes-donnees-najksoft-academy.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 
 function afficher() {
   const h = route, c = moi();
-  if (data.theme) document.documentElement.dataset.theme = data.theme;
+  if (data.theme) document.documentElement.dataset.theme = data.theme; else delete document.documentElement.dataset.theme;
   nav.hidden = !c;
   if (!c) { vue.innerHTML = entree(h); return; }
   const l = toutes.find(x => "lecon-" + x.id === h && c.domaines.includes(x.domaine) && ouverte(c, x));
@@ -2699,6 +3056,7 @@ function envoyer(f) {
   const erreur = t => { const z = f.querySelector("#erreur"); z.className = "alerte err"; z.textContent = t; z.scrollIntoView({ block: "nearest" }); };
   if (f.id === "oubli") return envoiOubli(f, erreur);
   if (f.id === "lien") return envoiLien(f, erreur);
+  if (f.id === "mdpform") return changerMdp(f, erreur);
   const domaines = [...f.querySelectorAll("[name=domaine]:checked")].map(x => x.value);
   if (f.id !== "connexion" && !domaines.length) return erreur("Choisis au moins un domaine.");
   if (f.id === "domaines") { moi().domaines = domaines; sauver(); return aller("accueil"); }
@@ -2731,11 +3089,17 @@ vue.addEventListener("click", ev => {
   const b = ev.target.closest("button");
   if (!b) return;
   if ("envoi" in b.dataset) envoyer(b.closest("form"));
+  else if ("themeChoix" in b.dataset) { data.theme = b.dataset.themeChoix; sauver(); afficher(); }
   else if (b.dataset.onglet) { onglet = b.dataset.onglet; afficher(); scrollTo(0, 0); }
   else if (b.dataset.action === "refaire") { ev.preventDefault(); afficher(); scrollTo(0, 0); }
   else if (b.dataset.action === "sortir") { if (EN_LIGNE) return sortirEnLigne(); data.actif = null; sauver(); aller("connexion"); }
+  else if (b.dataset.action === "exporter") exporterDonnees();
+  else if (b.dataset.action === "reinit") {
+    if (!b.dataset.sur) { b.dataset.sur = 1; (b.querySelector(".lib") || b).textContent = "Touche encore : tout sera effacé"; return; }
+    const c = moi(); c.fait = {}; c.examens = {}; sauver(); aller("accueil");
+  }
   else if (b.dataset.action === "supprimer") {
-    if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = "Confirmer la suppression"; return; }
+    if (!b.dataset.sur) { b.dataset.sur = 1; (b.querySelector(".lib") || b).textContent = "Touche encore pour confirmer"; return; }
     if (EN_LIGNE) return supprimerEnLigne();
     data.comptes = data.comptes.filter(c => c.id !== data.actif); data.actif = null; sauver(); aller("connexion");
   }
